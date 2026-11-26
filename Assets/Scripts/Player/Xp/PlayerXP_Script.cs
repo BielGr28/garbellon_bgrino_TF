@@ -1,53 +1,98 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(PlayerController))]
 public class PlayerXP_Script : MonoBehaviour
 {
 
     [Header("PLAYER XP")]
-    public float CurrentXP = 0.0f;
-    public float XPToLvlUp = 100.0f;
+    public float XPMultiplier;
+    public float currentXP;
+
+    public float XPToLvlUp;
+
+    public int currentLevel = 0;
 
 
     [Header("PLAYER COMPONENTS")]
-    private PlayerController _playerController;
-    private WeaponController _weaponController;
 
+    [SerializeField] UpgradesManager _upgradesManager;
+    [SerializeField] WeaponController _weaponController;
+    [SerializeField] PlayerHealth _playerHealth;
+
+    [Header("XP INTERFACE")]
+    [SerializeField] TextMeshProUGUI levelText;
+    [SerializeField] TextMeshProUGUI experienceText;
+    [SerializeField] Image experienceBar;
+ 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _playerController = this.GetComponent<PlayerController>();
-        _weaponController = this.GetComponentInChildren<WeaponController>();
+
+        //XPCurve();
+        GainXP(100.0f);
 
     }
 
     // Update is called once per frame
     void Update()
     {
-        Debug.Log($"CURRENT XP: {CurrentXP} // XP TO LvL UP: {XPToLvlUp}");
+        //Debug.Log($"CURRENT XP: {CurrentXP} // XP TO LvL UP: {XPToLvlUp}");
+       
     }
 
     public void GainXP(float xpToGet)
     {
-        CurrentXP += xpToGet;
-        if(CurrentXP >= XPToLvlUp)
+        currentXP += xpToGet;
+        if(currentXP >= XPToLvlUp)
         {
             LevelUp();
         }
+        //UpdateInterface();
     }
 
 
     private void LevelUp()
     {
-        //Calculate xp level curve.
-        XPToLvlUp = XPToLvlUp * 1.2f;
-        
+        UpdateXPValues();
+        IncreaseHealthStats();
+
+        _upgradesManager.ShowUpgradesUI();
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        _weaponController.canShoot = false;
+        Time.timeScale = 0.0f;
     }
 
-    private void ShowUpgradeMenu()
+    private void IncreaseHealthStats()
     {
-        
+        float healthMultiplier = 1.05f;
+
+        float currentHealthPercentage = _playerHealth.currentHealth / _playerHealth.maxHealth;
+
+        _playerHealth.maxHealth *= healthMultiplier;
+        _playerHealth.currentHealth = _playerHealth.maxHealth * currentHealthPercentage;
+        _playerHealth.UpdateUI();
     }
 
+    void UpdateXPValues()
+    {
+        currentLevel++;
+        XPToLvlUp *= XPMultiplier;
+        float calculatedXp = XPToLvlUp - currentXP;
+        currentXP = calculatedXp;
+
+        //UpdateInterface();
+    }
+
+    /*void UpdateInterface()
+    {
+        levelText.text = $"{currentLevel}";
+        experienceText.text =  $"{currentXP} / {XPToLvlUp}";
+        experienceBar.fillAmount = currentXP/XPToLvlUp;
+    }*/
 }

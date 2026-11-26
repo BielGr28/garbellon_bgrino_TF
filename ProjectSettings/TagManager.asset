@@ -7,6 +7,10 @@ TagManager:
   - CinemachineTarget
   - explosionJump
   - Enemy
+  - CrossHair
+  - Medkit
+  - Shield
+  - CinemachineCamera
   layers:
   - Default
   - TransparentFX

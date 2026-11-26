@@ -1,0 +1,111 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class Shotgun : Weapon
+{
+    public override WeaponType WeaponType => WeaponType.SHOTGUN;
+    public override WeaponController _weaponController => GetComponentInParent<WeaponController>();
+
+    public override string WeaponName => "Shotgun";
+
+    public override float Damage { get; set; }
+    public override int TotalAmmo { get; set; }
+    public override int CurrentAmmo { get; set ; }
+    public override float ReloadSpeed { get; set; }
+    public override float FireRate { get; set; }
+    public override float Precision { get; set; }
+    public override float MaxDamageRange { get; set; }
+    public override GameObject Croshair => GameObject.FindGameObjectWithTag("CrossHair");
+    public override Animator _animator => GetComponent<Animator>();
+
+    public override Sprite Icon {set;get;}
+
+    public float BulletSpread;
+    public int BulletsPerShot = 6;
+
+    public Transform PSPoint;
+
+    [Header("VFX ELEMENTS")]
+    [SerializeField] private Sprite _shotgunIcon;
+    [SerializeField] private Animator _shotgunAnimator;
+    [SerializeField] private GameObject _shootingPS;
+    [SerializeField] private GameObject _impactPS;
+
+    [SerializeField] private AudioSource _audioSource; 
+    [SerializeField] private AudioClip _shootingClip;
+    [SerializeField] private AudioClip _reloadingClip;
+
+   /* public override void SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange)
+    {
+        Damage = damage;
+        TotalAmmo = totalAmmo;
+        CurrentAmmo = TotalAmmo;
+        ReloadSpeed = reloadSpeed;
+        FireRate = fireRate;
+        Precision = precision;
+        MaxDamageRange = maxRange;
+    }*/
+
+    void Awake()
+    {
+        SetDefaultStats(4.0f,10,1.5f,0.8f,10f,7.0f);
+        Icon = _shotgunIcon;
+    }
+
+    public override void Special(){}
+    public override void Shoot()
+    {
+        Debug.Log("bithc");
+        if(CurrentAmmo > 0)
+        {
+            RaycastHit hit;
+
+            //_audioSource.clip = _shootingClip;
+            //_audioSource.Play();
+
+            _animator.SetTrigger(AN_SHOOT);
+            //CroshairState(Croshair);
+
+            for(int i = 0; i < BulletsPerShot; i++)
+            {
+                Debug.Log("Spawn Bullet");
+                float xOffsett =  Random.Range(-BulletSpread, BulletSpread);
+                float yOffsett =  Random.Range(-BulletSpread, BulletSpread);
+                if(Physics.Raycast(Camera.main.ViewportPointToRay(new Vector3(0.5f + xOffsett, 0.5f + yOffsett,0.0f)),out hit, Range))
+                {
+                    //Vector3 startPos = new Vector3(PSPoint.position.x + xOffsett, PSPoint.position.y + yOffsett,0.0f);
+                    SetLineRenderer(_shootingPS.GetComponent<LineRenderer>(),PSPoint,hit.point);
+                    GameObject bulletTrail;
+
+                    bulletTrail = GameObject.Instantiate(_shootingPS,PSPoint.position,Quaternion.identity);
+                    GameObject.Destroy(bulletTrail,0.15f);
+                    
+                    GameObject bulletImpact;
+                    bulletImpact = GameObject.Instantiate(_impactPS,hit.point + hit.normal * 0.01f, Quaternion.FromToRotation(Vector3.forward,-hit.normal));
+                    GameObject.Destroy(bulletImpact,0.15f);
+
+                    if(hit.collider.CompareTag("Enemy"))
+                    {
+                        float distanceToTarget = Vector3.Distance(PSPoint.position,hit.point);
+                    //float multiplier = _weaponController.generalUpgrades.damageMultiplier;
+                        Debug.Log($"DISTANCE: {distanceToTarget} || DAMAGE: {CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)}");
+                        //hit.collider.GetComponent<Enemy_Health>().EnemyDamaged(Damage);
+                    }
+                }
+            }
+
+            CurrentAmmo -= 1;
+            UpdateWeaponUI(CurrentAmmo);
+            IEnumerator coroutine = ShootingDelay(FireRate);
+            StartCoroutine(coroutine);
+        }
+        else
+        {
+            Debug.Log("OUT OF AMMO");
+            Reload();
+        }    
+    }
+
+
+}
