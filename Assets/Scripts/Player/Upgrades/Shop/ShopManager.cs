@@ -50,7 +50,7 @@ public class ShopManager : MonoBehaviour
         //Fill only the first 2 items.
         for(int i = 0; i < 2; i++)
         {
-            int randomUpgrade = Random.Range(0,availableShopUpgrades.Count);
+            int randomUpgrade = Random.Range(0,availableShopUpgrades.Count-1);
             Upgrades upgradeItem = availableShopUpgrades[randomUpgrade];
             XPSO_Holder currentItem = ShopHolders[i];
 
@@ -87,13 +87,10 @@ public class ShopManager : MonoBehaviour
                 selectedWeaponName.Equals(weaponController.WeaponsList[1].GetComponentInChildren<Weapon>(true).WeaponName))
             {
                 finalItem = weaponTierUp;
-                //Debug.Log($"Has Weapon ({weaponController.WeaponsList[1].GetComponentInChildren<Weapon>(true).WeaponName})");
-                //Debug.Log("Has Weapon");
             }
             else
             {
                 finalItem = selectedWeapon;
-                //Debug.Log($"Doesnt Have Weapon ({selectedWeaponName}) || Second Weapon Is ({weaponController.WeaponsList[1].GetComponentInChildren<Weapon>(true).WeaponName})");
             }
             
         }

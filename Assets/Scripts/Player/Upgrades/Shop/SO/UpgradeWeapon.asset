@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradesWeapon
   upgradeName: Better Weapon
   upgradeIcon: {fileID: 0}
-  upgradeDescription: Upgrades Weapon Stats
+  upgradeDescription: Upgrades Weapon Stats by 25%
   upgradeType: 1
   upgradeRarity: 4
-  unlockLevel: 5
+  unlockLevel: 0
+  shopCost: 30

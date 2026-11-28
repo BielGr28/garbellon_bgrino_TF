@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuyWeapon
   upgradeName: Buy Sniper
   upgradeIcon: {fileID: 21300000, guid: 264e75c7bdfd8a1439539ffc49c46e78, type: 3}
-  upgradeDescription: Ondia un Sniper
+  upgradeDescription: Get Sniper
   upgradeType: 3
   upgradeRarity: 3
   unlockLevel: 0

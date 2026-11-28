@@ -1565,6 +1565,8 @@ MonoBehaviour:
   WeaponsInShop:
   - {fileID: 11400000, guid: 19afb0961434c264383299306264f986, type: 2}
   - {fileID: 11400000, guid: f73291b896e8f0549a349cecbc034178, type: 2}
+  - {fileID: 11400000, guid: 75277874a40d2ff41a4b30db7b712b95, type: 2}
+  - {fileID: 11400000, guid: 1a219f357546f334188b8d6cbd3104cd, type: 2}
   weaponTierUp: {fileID: 11400000, guid: 53da82c5eabd5c645b6c9c3b2584dc8a, type: 2}
   ShopUI: {fileID: 1852785406}
 --- !u!1 &1623291301
@@ -2463,6 +2465,18 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1615730954}
+    - target: {fileID: 1571870146305637738, guid: c98737733fc582d46bb50133527493f9, type: 3}
+      propertyPath: m_Color.a
+      value: 0.7882353
+      objectReference: {fileID: 0}
+    - target: {fileID: 1571870146305637738, guid: c98737733fc582d46bb50133527493f9, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1571870146305637738, guid: c98737733fc582d46bb50133527493f9, type: 3}
+      propertyPath: m_Color.g
+      value: 0.67998123
+      objectReference: {fileID: 0}
     - target: {fileID: 2787062964314650536, guid: c98737733fc582d46bb50133527493f9, type: 3}
       propertyPath: m_IsActive
       value: 1

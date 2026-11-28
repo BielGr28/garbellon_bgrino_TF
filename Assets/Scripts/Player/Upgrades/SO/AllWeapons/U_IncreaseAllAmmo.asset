@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: U_IncreaseAllAmmo
   m_EditorClassIdentifier: Assembly-CSharp::U_IncreaseWeaponsAmmo
   upgradeName: Re-stock
-  upgradeIcon: {fileID: 0}
+  upgradeIcon: {fileID: 21300000, guid: 55a489972f5f0844fad8c05169f2a725, type: 3}
   upgradeDescription: Increase al weapons Ammo by 10%
   upgradeType: 2
   upgradeRarity: 1

@@ -18,5 +18,6 @@ MonoBehaviour:
   upgradeType: 1
   upgradeRarity: 3
   unlockLevel: 4
+  shopCost: 10
   FRIncreasePercentage: 0.5
   AMMODecreasePercentage: 0.75

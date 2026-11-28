@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62e61219be00d014b954e77771b63d96, type: 3}
   m_Name: BuyPistol
   m_EditorClassIdentifier: Assembly-CSharp::BuyWeapon
-  upgradeName: Buy Pistol
+  upgradeName: Pistol
   upgradeIcon: {fileID: 21300000, guid: e6cfbf299289bbc408f8ad370be99c50, type: 3}
-  upgradeDescription: Ondia un Pistol
+  upgradeDescription: Get Pistol
   upgradeType: 3
   upgradeRarity: 3
   unlockLevel: 0
-  shopCost: 20
+  shopCost: 5
   weaponToGet: {fileID: 7337801557067129043, guid: e2f825220ca83fe4f99da4653b54eda3, type: 3}

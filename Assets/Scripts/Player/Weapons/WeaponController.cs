@@ -88,7 +88,7 @@ public class WeaponController : MonoBehaviour
 
         if(_debugAction.WasPressedThisFrame())
         {
-            Debug.Log($" Weapon {weapon.WeaponName}\n Damage: {weapon.Damage}\n Fire Rate: {weapon.FireRate}\n Ammo: {weapon.TotalAmmo}");
+           // Debug.Log($" Weapon {weapon.WeaponName}\n Damage: {weapon.Damage}\n Fire Rate: {weapon.FireRate}\n Ammo: {weapon.TotalAmmo}");
         }
     }
 

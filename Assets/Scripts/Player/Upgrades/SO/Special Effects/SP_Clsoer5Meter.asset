@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SP_Clsoer5Meter
   m_EditorClassIdentifier: Assembly-CSharp::U_GetEspecialAbility
   upgradeName: Close COmbat
-  upgradeIcon: {fileID: 0}
+  upgradeIcon: {fileID: 21300000, guid: 22490d40431de224bb3dcc0af10e3cd2, type: 3}
   upgradeDescription: Increase damage when enemies are closer than 5 meters
   upgradeType: 2
   upgradeRarity: 3

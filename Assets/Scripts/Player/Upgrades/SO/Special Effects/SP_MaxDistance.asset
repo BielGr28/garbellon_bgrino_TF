@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SP_MaxDistance
   m_EditorClassIdentifier: Assembly-CSharp::U_GetEspecialAbility
   upgradeName: Legolas couldn't do it
-  upgradeIcon: {fileID: 0}
+  upgradeIcon: {fileID: 21300000, guid: 5ebcdf3e21a347e428d018d40c801bf4, type: 3}
   upgradeDescription: Increase damage when enemies are at max range.
   upgradeType: 2
   upgradeRarity: 3

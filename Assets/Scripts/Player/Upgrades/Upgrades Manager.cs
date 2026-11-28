@@ -86,20 +86,25 @@ public class UpgradesManager : MonoBehaviour
         //Fill the list with all the Upgrades with the same or lower level than the player.
         for(int i = 0;  i < upgradesList.LevelUpUpgrades.Count; i++)
         {
-            //Debug.Log($"Current Level: {_playerXp.currentLevel} || Upgrade Level: {upgradesList.LevelUpUpgrades[i].unlockLevel}");
             //Check upgrade level and if its already on players list.
             if(upgradesList.LevelUpUpgrades[i].unlockLevel <= _playerXp.currentLevel && !PlayerUpgrades.Contains(upgradesList.LevelUpUpgrades[i]))
             {
-                availableUpgrades.Add(upgradesList.LevelUpUpgrades[i]);
+                //availableUpgrades.Add(upgradesList.LevelUpUpgrades[i]);
+                PlayerUpgrades.Add(upgradesList.LevelUpUpgrades[i]);
             }
         }
-        
-        //Debug.Log($"Holders Count: {UpgradesHolders.Count}  || availableUpgrades Count: {availableUpgrades.Count}");
+        for (int i = 0; i < PlayerUpgrades.Count; i++)
+        {
+            availableUpgrades.Add(PlayerUpgrades[i]);
+        }
+
         //Fill the UI elements with a random Upgrade.
         for (var i = 0; i < UpgradesHolders.Count; i++)
         {
-            int randomUpgrade = Random.Range(0,availableUpgrades.Count);
-
+            
+           // List<Upgrades> playerPossibleUpgrades =
+            int randomUpgrade = Random.Range(0,availableUpgrades.Count-1);
+            //Debug.Log($"Available Upgrades: {availableUpgrades.Count} || Random Number {randomUpgrade}");
             XPSO_Holder currentUpgrade =  UpgradesHolders[i];
             Upgrades upgradeItem = availableUpgrades[randomUpgrade];
 
