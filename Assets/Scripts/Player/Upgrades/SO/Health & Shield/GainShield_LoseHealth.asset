@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: GainShield_LoseHealth
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeGainShield_LoseHealth
   upgradeName: Vital shield
-  upgradeIcon: {fileID: 0}
-  upgradeDescription: 'Lose 15% of your health to gian 50 Shield '
+  upgradeIcon: {fileID: 21300000, guid: 8b5b5e7de8f4ed344bc88e729cac35b2, type: 3}
+  upgradeDescription: 'Lose 15% of your health to gain 50 Shield '
   upgradeType: 0
   upgradeRarity: 2
-  unlockLevel: 2
+  unlockLevel: 0
+  shopCost: 7
   ShieldToGain: 50
   LoseHealth: 0.85

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: IncreaeAmmo
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeIncreaseAmmo
   upgradeName: A little more couldn't hurt
-  upgradeIcon: {fileID: 0}
+  upgradeIcon: {fileID: 21300000, guid: 55a489972f5f0844fad8c05169f2a725, type: 3}
   upgradeDescription: Increase ammo by 15%
   upgradeType: 1
   upgradeRarity: 2
   unlockLevel: 2
+  shopCost: 5
   AMMOIncrease: 1.15

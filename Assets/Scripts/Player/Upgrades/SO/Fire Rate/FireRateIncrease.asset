@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: FireRateIncrease
   m_EditorClassIdentifier: Assembly-CSharp::UpgradesIncreaseFireRate
   upgradeName: Double Tempo
-  upgradeIcon: {fileID: 21300000, guid: 6ead310aae3001047a47027e3b76f20f, type: 3}
+  upgradeIcon: {fileID: 21300000, guid: 4488547959c855b48a1fd03ed7d1181b, type: 3}
   upgradeDescription: Increase current weapon firerate by 10%
   upgradeType: 1
   upgradeRarity: 0
   unlockLevel: 0
+  shopCost: 5
   FRIncreasePercentage: 0.1

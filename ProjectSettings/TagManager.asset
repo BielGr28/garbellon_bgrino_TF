@@ -12,7 +12,8 @@ TagManager:
   - Shield
   - CinemachineCamera
   - StoreZone
-  - bin
+  - UpgradesContainer
+  - SniperZoom
   layers:
   - Default
   - TransparentFX
@@ -24,8 +25,8 @@ TagManager:
   - 
   - 
   - 
-  - Obstacle
-  - Interactable
+  - 
+  - 
   - 
   - 
   - 
