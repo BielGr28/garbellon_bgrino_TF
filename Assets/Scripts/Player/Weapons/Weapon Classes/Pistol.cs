@@ -26,17 +26,16 @@ public class Pistol : Weapon
     public override Sprite Icon {set;get;}
 
     public override Animator _animator => GetComponent<Animator>();
+    public override AudioSource _audioSource => GetComponent<AudioSource>();
 
     public Transform PSPoint;
 
  
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _pistolIcon;
-    [SerializeField] private Animator _pistolAnimator;
     [SerializeField] private GameObject _shootingPS;
     [SerializeField] private GameObject _impactPS;
 
-    [SerializeField] private AudioSource _audioSource; 
     [SerializeField] private AudioClip _shootingClip;
     [SerializeField] private AudioClip _reloadingClip;
 
@@ -110,7 +109,19 @@ public class Pistol : Weapon
         {
             Debug.Log("OUT OF AMMO");
             Reload();
-        }    
+        }  
+
     }
 
+    public override void Reload()
+    {
+        if(CurrentAmmo < TotalAmmo)
+        {
+            _animator.SetTrigger(AN_RELOAD);
+            _audioSource.clip = _reloadingClip;
+            _audioSource.Play();
+            IEnumerator coroutine = ReloadingDelay(ReloadSpeed);
+            StartCoroutine(coroutine);
+        }
+    }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SP_AssalultRifle
   m_EditorClassIdentifier: Assembly-CSharp::U_GetEspecialAbility
   upgradeName: Like Rambo
-  upgradeIcon: {fileID: 0}
+  upgradeIcon: {fileID: 21300000, guid: 6e56f5cc4b5ca624eb106ede7b30ec2b, type: 3}
   upgradeDescription: Increse Assault Rifles damage
   upgradeType: 2
   upgradeRarity: 3

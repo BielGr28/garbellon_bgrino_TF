@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SP_Shotugns
   m_EditorClassIdentifier: Assembly-CSharp::U_GetEspecialAbility
   upgradeName: T-800 favorite
-  upgradeIcon: {fileID: 0}
+  upgradeIcon: {fileID: 21300000, guid: ab6a82e72bb5f3d4eb4ae2745c69d8bd, type: 3}
   upgradeDescription: Increse Shotguns damage
   upgradeType: 2
   upgradeRarity: 3

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HealFullHP
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeHealFullHP
   upgradeName: Like nothing happened
-  upgradeIcon: {fileID: 21300000, guid: ab263d18a17a5bf4084d5f96e78f7c9e, type: 3}
+  upgradeIcon: {fileID: 21300000, guid: dded69e16d0646a43a4c7f7e99783cca, type: 3}
   upgradeDescription: Heal all of your remaining health
   upgradeType: 0
   upgradeRarity: 2

@@ -18,6 +18,7 @@ public class Shotgun : Weapon
     public override float MaxDamageRange { get; set; }
     public override GameObject Croshair => GameObject.FindGameObjectWithTag("CrossHair");
     public override Animator _animator => GetComponent<Animator>();
+    public override AudioSource _audioSource => GetComponent<AudioSource>();
 
     public override Sprite Icon {set;get;}
 
@@ -28,11 +29,9 @@ public class Shotgun : Weapon
 
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _shotgunIcon;
-    [SerializeField] private Animator _shotgunAnimator;
     [SerializeField] private GameObject _shootingPS;
     [SerializeField] private GameObject _impactPS;
 
-    [SerializeField] private AudioSource _audioSource; 
     [SerializeField] private AudioClip _shootingClip;
     [SerializeField] private AudioClip _reloadingClip;
 
@@ -49,7 +48,8 @@ public class Shotgun : Weapon
 
     void Awake()
     {
-        SetDefaultStats(4.0f,10,1.5f,0.2f,10f,7.0f);
+       // _audioSource = GEt
+        SetDefaultStats(4.0f,10,1.5f,0.4f,2f,7.0f);
         Icon = _shotgunIcon;
     }
 
@@ -105,6 +105,18 @@ public class Shotgun : Weapon
             Debug.Log("OUT OF AMMO");
             Reload();
         }    
+    }
+
+    public override void Reload()
+    {
+        if(CurrentAmmo < TotalAmmo)
+        {
+            _animator.SetTrigger(AN_RELOAD);
+            _audioSource.clip = _reloadingClip;
+            _audioSource.Play();
+            IEnumerator coroutine = ReloadingDelay(ReloadSpeed);
+            StartCoroutine(coroutine);
+        }
     }
 
 

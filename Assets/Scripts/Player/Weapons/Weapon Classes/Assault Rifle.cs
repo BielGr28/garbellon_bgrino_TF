@@ -20,6 +20,7 @@ public class AssaultRifle : Weapon
     public override float MaxDamageRange { get; set; }
     public override GameObject Croshair => GameObject.FindGameObjectWithTag("CrossHair");
     public override Animator _animator => GetComponent<Animator>();
+    public override AudioSource _audioSource => GetComponent<AudioSource>();
 
     public override Sprite Icon {set;get;}
 
@@ -27,11 +28,9 @@ public class AssaultRifle : Weapon
     
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _rifleIcon;
-    [SerializeField] private Animator _pistolAnimator;
     [SerializeField] private GameObject _shootingPS;
     [SerializeField] private GameObject _impactPS;
 
-    [SerializeField] private AudioSource _audioSource; 
     [SerializeField] private AudioClip _shootingClip;
     [SerializeField] private AudioClip _reloadingClip;
 
@@ -49,7 +48,7 @@ public class AssaultRifle : Weapon
     void Awake()
     {
         //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange)
-        SetDefaultStats(6.5f,40,1.5f,0.2f,10f, Range);
+        SetDefaultStats(6.5f,40,1.5f,0.2f,2f, Range);
         Icon = _rifleIcon;
     }
 
@@ -101,6 +100,18 @@ public class AssaultRifle : Weapon
             Debug.Log("OUT OF AMMO");
             Reload();
         }    
+    }
+
+    public override void Reload()
+    {
+        if(CurrentAmmo < TotalAmmo)
+        {
+            _animator.SetTrigger(AN_RELOAD);
+            _audioSource.clip = _reloadingClip;
+            _audioSource.Play();
+            IEnumerator coroutine = ReloadingDelay(ReloadSpeed);
+            StartCoroutine(coroutine);
+        }
     }
 
 

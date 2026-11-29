@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SP_Snipers
   m_EditorClassIdentifier: Assembly-CSharp::U_GetEspecialAbility
   upgradeName: Marksman life
-  upgradeIcon: {fileID: 0}
+  upgradeIcon: {fileID: 21300000, guid: a8ec1557f20795c4097c76f050f5e934, type: 3}
   upgradeDescription: Increse Snipers damage
   upgradeType: 2
   upgradeRarity: 3

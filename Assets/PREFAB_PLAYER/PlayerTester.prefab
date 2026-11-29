@@ -414,9 +414,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cb1e2b4b2cc98248aedb9fd8b516c85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponsGeneralUpgrades
-  playerEspecials: 0000000002000000
+  playerEspecials: 
   damageMultiplier: 0
-  totalAmmoMultiplier: 2
+  totalAmmoMultiplier: 0
   fireRateMultiplier: 0
   critChance: 0
   outputDamage: 0

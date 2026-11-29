@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SP_LowHealth
   m_EditorClassIdentifier: Assembly-CSharp::U_GetEspecialAbility
   upgradeName: Against the ropes
-  upgradeIcon: {fileID: 0}
+  upgradeIcon: {fileID: 21300000, guid: d592d78621fc4df4ea802d5d4158f51b, type: 3}
   upgradeDescription: Increase damage when Health is below20%
   upgradeType: 2
   upgradeRarity: 4

@@ -28,6 +28,7 @@ public abstract class Weapon : MonoBehaviour
     private const float MAXDISTANCEDAMAGE = 0.8f;
 
     public abstract Animator _animator{get;}
+    public abstract AudioSource _audioSource {get;}
     public const string AN_SHOOT = "Shoot";
     public const string AN_RELOAD = "Reload";
     public const string AN_SPRINTING = "IsSprinting";
@@ -120,15 +121,8 @@ public abstract class Weapon : MonoBehaviour
     public abstract void Shoot();
     //public abstract void Reload();
 
-    public virtual void Reload()
-    {
-        if(CurrentAmmo < TotalAmmo)
-        {
-            _animator.SetTrigger(AN_RELOAD);
-            IEnumerator coroutine = ReloadingDelay(ReloadSpeed);
-            StartCoroutine(coroutine);
-        }
-    }
+    public abstract void Reload();
+
     public virtual IEnumerator ShootingDelay(float delay)
     {
         _weaponController.canShoot = false;

@@ -21,8 +21,9 @@ public class UpgradesManager : MonoBehaviour
     void Awake()
     {
         upgradesList = GameObject.FindGameObjectWithTag("UpgradesContainer").GetComponentInChildren<UpgradesList>();
-        //playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
-        //weaponController = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>();
+        _playerXp = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<PlayerXP_Script>();
+        playerController = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<PlayerController>();
+        weaponController = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>();
     }
     /*
     // Start is called once before the first execution of Update after the MonoBehaviour is created

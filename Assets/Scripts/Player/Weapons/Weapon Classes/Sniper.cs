@@ -22,6 +22,7 @@ public class Sniper : Weapon
     public override WeaponController _weaponController => GetComponentInParent<WeaponController>();
     public override GameObject Croshair => GameObject.FindGameObjectWithTag("CrossHair");
     public override Animator _animator => GetComponent<Animator>();
+    public override AudioSource _audioSource => GetComponent<AudioSource>();
 
     public override Sprite Icon {set;get;}
 
@@ -34,11 +35,9 @@ public class Sniper : Weapon
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _sniperIcon;
     [SerializeField] private GameObject _sniperCroshair;
-    [SerializeField] private Animator _pistolAnimator;
     [SerializeField] private GameObject _shootingPS;
     [SerializeField] private GameObject _impactPS;
 
-    [SerializeField] private AudioSource _audioSource; 
     [SerializeField] private AudioClip _shootingClip;
     [SerializeField] private AudioClip _reloadingClip;
 
@@ -57,7 +56,7 @@ public class Sniper : Weapon
     {
         _camera = GameObject.FindGameObjectWithTag("CinemachineCamera").GetComponent<CinemachineCamera>();
         _sniperCroshair = GameObject.FindGameObjectWithTag("SniperZoom").transform.gameObject;
-        SetDefaultStats(20.0f,5,1.5f,1.0f,10f, Range);
+        SetDefaultStats(20.0f,5,1.5f,1.0f,2f, Range);
         Icon = _sniperIcon;
         //Debug.Log("ICOOON")
 ;    }
@@ -68,8 +67,8 @@ public class Sniper : Weapon
         {
             RaycastHit hit;
 
-           // _audioSource.clip = _shootingClip;
-           // _audioSource.Play();
+            _audioSource.clip = _shootingClip;
+            _audioSource.Play();
 
            _animator.SetTrigger(AN_SHOOT);
             CroshairState(Croshair);
@@ -121,6 +120,18 @@ public class Sniper : Weapon
 
         _weaponController.isAimming = !_weaponController.isAimming;
        
+    }
+
+    public override void Reload()
+    {
+        if(CurrentAmmo < TotalAmmo)
+        {
+            _animator.SetTrigger(AN_RELOAD);
+            _audioSource.clip = _reloadingClip;
+            _audioSource.Play();
+            IEnumerator coroutine = ReloadingDelay(ReloadSpeed);
+            StartCoroutine(coroutine);
+        }
     }
 
 
