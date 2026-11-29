@@ -1,8 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
-using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.UI;
 
 
@@ -28,14 +25,10 @@ public class Sniper : Weapon
 
     public Transform PSPoint;
     //[SerializeField] private GameObject _sniperCroshair;
-    [SerializeField] CinemachineCamera _camera;
-    public float zoomValue = 35.0f;
-    public float normalFOV = 70.0f;
 
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _sniperIcon;
     [SerializeField] private GameObject _sniperCroshair;
-    [SerializeField] private Animator _pistolAnimator;
     [SerializeField] private GameObject _shootingPS;
     [SerializeField] private GameObject _impactPS;
 
@@ -55,10 +48,10 @@ public class Sniper : Weapon
 
     void Awake()
     {
-        SetDefaultStats(20.0f,5,1.5f,1.0f,10f, Range);
+        _sniperCroshair = GameObject.FindGameObjectWithTag("SniperZoom").transform.gameObject;
+        SetDefaultStats(20.0f,5,1.5f,1.0f,2f, Range);
         Icon = _sniperIcon;
-        Debug.Log("ICOOON");
-        _camera = GameObject.FindGameObjectWithTag("CinemachineCamera").GetComponent<CinemachineCamera>();
+        //Debug.Log("ICOOON")
 ;    }
 
     public override void Shoot()
@@ -67,33 +60,35 @@ public class Sniper : Weapon
         {
             RaycastHit hit;
 
-           _audioSource.clip = _shootingClip;
-           _audioSource.Play();
-            
-            _animator.SetTrigger(AN_SHOOT);
-            CroshairState(Croshair);
+            _audioSource.clip = _shootingClip;
+            _audioSource.Play();
 
+           _animator.SetTrigger(AN_SHOOT);
+            CroshairState(Croshair);
 
             if(Physics.Raycast(Camera.main.ViewportPointToRay(new Vector3(0.5f,0.5f,0.0f)),out hit, Range))
             {
-                //VFX bullet shot
+
                 SetLineRenderer(_shootingPS.GetComponent<LineRenderer>(),PSPoint,hit.point);
-                GameObject bulletTrail = Instantiate(_shootingPS,PSPoint.position,Quaternion.identity);
-                Destroy(bulletTrail,0.2f);
+                GameObject bulletTrail;
+                bulletTrail = GameObject.Instantiate(_shootingPS,PSPoint.position,Quaternion.identity);
+                GameObject.Destroy(bulletTrail,0.2f);
                 
-                //Vfx bullet impact
-                GameObject bulletImpact = Instantiate(_impactPS,hit.point + hit.normal * 0.01f, Quaternion.FromToRotation(Vector3.forward,-hit.normal));
-                Destroy(bulletImpact,0.15f);
-                
+                GameObject bulletImpact;
+                bulletImpact = GameObject.Instantiate(_impactPS,hit.point + hit.normal * 0.01f, Quaternion.FromToRotation(Vector3.forward,-hit.normal));
+                GameObject.Destroy(bulletImpact,0.15f);
+
+
                 EnemyLogic enemy = hit.collider.GetComponentInParent<EnemyLogic>();
                 if(enemy != null)//hit.collider.transform.root.CompareTag("Enemy"))
                 {
                     float distanceToTarget = Vector3.Distance(PSPoint.position,hit.point);
                     //float multiplier = _weaponController.generalUpgrades.damageMultiplier;
-                    //Debug.Log($"DISTANCE: {distanceToTarget} || DAMAGE: {CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)}");
+                    Debug.Log($"DISTANCE: {distanceToTarget} || DAMAGE: {CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)}");
                     
                     hit.collider.GetComponentInParent<Enemy_Health>().EnemyDamaged(Mathf.RoundToInt(CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)), hit);
                 }
+                //Debug.Log(Vector3.Distance(PSPoint.position,hit.point));
             }
 
             CurrentAmmo -= 1;
@@ -110,21 +105,14 @@ public class Sniper : Weapon
     public override void Special()
     {
         
-       _sniperCroshair.SetActive(!_sniperCroshair.activeSelf);
+       _sniperCroshair.GetComponentInChildren<Image>().enabled = !_sniperCroshair.GetComponentInChildren<Image>().enabled;
+       //Croshair.SetActive(!Croshair.activeSelf);
        MeshRenderer[] renderers = GetComponentsInChildren<MeshRenderer>();
        foreach (var render in renderers)
        {
          render.enabled = !render.enabled;
        }
-       if(_camera.Lens.FieldOfView > zoomValue)
-       {
-           _camera.Lens.FieldOfView = zoomValue;
-       }
-       else
-        {
-            _camera.Lens.FieldOfView = normalFOV;
-        }
-       
+        _weaponController.isAimming = !_weaponController.isAimming;
     }
 
     public override void Reload()
@@ -138,4 +126,6 @@ public class Sniper : Weapon
             StartCoroutine(coroutine);
         }
     }
+
+
 }

@@ -1,6 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
-using UnityEditor.Animations;
 using UnityEngine;
 
 using UnityEngine.UI;
@@ -50,7 +48,7 @@ public abstract class Weapon : MonoBehaviour
     public virtual float CalculateDamage(float hitDistance, WeaponGeneralUpgrades generalUpgrades )
     {
         //Damage Applying Efects
-        float damageWithEffects = generalUpgrades.ApplyEspcialEffects(this,hitDistance);
+        float damageWithEffects = generalUpgrades.ApplyEspecialEffects(this,hitDistance);
        
         ESPECIALEFFECTS ignoreDistance = ESPECIALEFFECTS.FURTHERMAXDISTANCE;
         

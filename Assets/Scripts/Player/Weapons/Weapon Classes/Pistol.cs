@@ -1,8 +1,5 @@
 using System.Collections;
-//using System.Numerics;
-using UnityEditor.Animations;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Pistol : Weapon
 {

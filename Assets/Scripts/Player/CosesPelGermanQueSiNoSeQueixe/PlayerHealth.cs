@@ -145,27 +145,15 @@ public class PlayerHealth : MonoBehaviour
     }
 
 
-    /*void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {   
         string tag = other.gameObject.tag;
 
         switch(tag)
         {
-            case "Medkit":
-                float heal = other.gameObject.GetComponent<Medkit>().CalcultateHealingPoints(maxHealth);
-                GainHealth(heal);
-                GameObject.Destroy(other.gameObject);
-            break;
-
-            case "Shield":
-                float shield = other.gameObject.GetComponent<Shield>().CalcultateShieldPoints(maxHealth);
-                GainShield(shield);
-                GameObject.Destroy(other.gameObject);
-            break;
-
             case "StoreZone":
                 other.transform.GetComponentInChildren<ActivateShop>().SetShopItems();
             break;
         }
-    }*/
+    }
 }

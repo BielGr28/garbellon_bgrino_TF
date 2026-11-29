@@ -1,6 +1,3 @@
-using Unity.VisualScripting;
-using UnityEditor;
-using UnityEditorInternal;
 using UnityEngine;
 
 public class EnemyLogic_Dron : EnemyLogic

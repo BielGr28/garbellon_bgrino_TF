@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class State_Attack : State
 {
     public State_Chase _Chase;

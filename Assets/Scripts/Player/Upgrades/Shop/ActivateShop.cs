@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -8,8 +7,7 @@ public class ActivateShop : MonoBehaviour
 
     public void SetShopItems()
     {
-        shopManager.SetShopItems();
-        shopManager.ShowShopUI();        
+        shopManager.SetShopItems();      
         Destroy(this.gameObject);
     }    
 }

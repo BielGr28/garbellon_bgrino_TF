@@ -1,7 +1,5 @@
-using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 //ATTACH TO PLAYER 
 
@@ -16,6 +14,7 @@ public class InteractionManager : MonoBehaviour
     [Header("Interactable references")]
     [SerializeReference] private TextMeshProUGUI promptText;
     [SerializeReference] private StoreManager storeManager;
+    [SerializeField] private ShopManager shopManager;
     
 
     void Awake()
@@ -46,6 +45,7 @@ public class InteractionManager : MonoBehaviour
                 if(StoreManager.isStoreOpened == false && Input.GetKeyDown(KeyCode.F))
                 {
                     storeManager.OpenStore();
+                    //shopManager.SetShopItems();
                 }
                 else if (StoreManager.isStoreOpened == true && Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.Escape))
                 {

@@ -1442,7 +1442,7 @@ MonoBehaviour:
   viewAngle: 220
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 1024
+    m_Bits: 0
   effects:
   - {fileID: 9040842186640271754, guid: 93c3d7c4f8ef94341a168eb5d02e9331, type: 3}
   - {fileID: 2611510148992489175, guid: 63a0f895662e6ab4fb65c53c68920c62, type: 3}
@@ -1464,7 +1464,7 @@ MonoBehaviour:
   prefabs:
   - {fileID: 7351489221007661102, guid: 0715b952f5a83fd409402e54f6516f22, type: 3}
   - {fileID: 6295949140571229052, guid: 9301a5a0f63f0bc4ab8740b887ac056f, type: 3}
-  rareDropChance: 15
+  rareDropChance: 16
   rareDrops:
   - prefab: {fileID: 4025880286624998259, guid: 7b929d90857b2ec42930331aebc83392, type: 3}
     dropWeight: 40
@@ -3408,7 +3408,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 0
   Mute: 0

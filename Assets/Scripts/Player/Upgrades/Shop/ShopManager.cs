@@ -1,35 +1,27 @@
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 public class ShopManager : MonoBehaviour
 {    
     public UpgradesList upgradesList;
-    [SerializeField] PlayerXP_Script playerXP;
+    [SerializeField] LevelXPManager playerXP;
     [SerializeField] PlayerController playerController;
     [SerializeField] WeaponController weaponController;
+    private ResourceManager resourceManager;
 
     [Header("SHOP ITEMS COMPOENENTS")]
-    public List<XPSO_Holder> ShopHolders;
+    [SerializeField] private ItemCardManager[] cardsShop;
     public List<Upgrades> WeaponsInShop;
     public Upgrades weaponTierUp;
-    [SerializeField] GameObject ShopUI;
 
 
     void Awake()
     {
         upgradesList = GameObject.FindGameObjectWithTag("UpgradesContainer").GetComponentInChildren<UpgradesList>();
-        playerXP = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<PlayerXP_Script>();
+        playerXP = GameObject.Find("LevelManager").GetComponent<LevelXPManager>();
         playerController = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<PlayerController>();
         weaponController = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>();
-    }
-
-    //For testing == German canvia-ho per la teva funcio que obra la Ui i listos.
-    public void ShowShopUI()
-    {
-        //SetShopItems();
-        ShopUI.SetActive(true);
-        Time.timeScale = 0.0f;
+        resourceManager = GameObject.Find("ResourceManager").GetComponent<ResourceManager>();
     }
 
     public void SetShopItems()
@@ -52,22 +44,18 @@ public class ShopManager : MonoBehaviour
         {
             int randomUpgrade = Random.Range(0,availableShopUpgrades.Count-1);
             Upgrades upgradeItem = availableShopUpgrades[randomUpgrade];
-            XPSO_Holder currentItem = ShopHolders[i];
+            ItemCardManager currentItem = cardsShop[i];
 
-            currentItem.upgrade = upgradeItem;
-            currentItem.upgradeTitle.text = upgradeItem.upgradeName;
-            currentItem.upgradeDescription.text = upgradeItem.upgradeDescription;
-
-            //cards[i].IntilializeCard(upgradeItem)
+            currentItem.InitializeCard(upgradeItem);
             availableShopUpgrades.RemoveAt(randomUpgrade);
         }
 
         //Sets the last ShopHolder object.
-        SetWeaponToGet(ShopHolders[^1]);
+        SetWeaponToGet(cardsShop[^1]);
 
     }
 
-    void SetWeaponToGet(XPSO_Holder lastShopItem)
+    void SetWeaponToGet(ItemCardManager lastShopItem)
     {
         int randomWeapon = Random.Range(0,WeaponsInShop.Count);
         BuyWeapon selectedWeapon = (BuyWeapon)WeaponsInShop[randomWeapon];
@@ -82,7 +70,6 @@ public class ShopManager : MonoBehaviour
         } 
         else
         {
-            
             if( weaponController.WeaponsList[1].GetComponentInChildren<Weapon>(true) != null &&
                 selectedWeaponName.Equals(weaponController.WeaponsList[1].GetComponentInChildren<Weapon>(true).WeaponName))
             {
@@ -92,51 +79,37 @@ public class ShopManager : MonoBehaviour
             {
                 finalItem = selectedWeapon;
             }
-            
         }
-
-        lastShopItem.upgrade = finalItem;
-        lastShopItem.upgradeIcon = finalItem.upgradeIcon;
-        lastShopItem.upgradeTitle.text = finalItem.upgradeName;
-        lastShopItem.upgradeDescription.text = finalItem.upgradeDescription;
-       
+        lastShopItem.InitializeCard(finalItem);       
     }
 
-    public void ChooseShopItem(XPSO_Holder choosenCard)
+    public void ChooseShopItem(ItemCardManager choosenCard)
     {
-        Upgrades choosenUpgrade = choosenCard.upgrade;
-        //Upgrades choosenUpgrade = choosenCard.currentUpgrade;
+        Upgrades choosenUpgrade = choosenCard.currentUpgrade;
 
-        switch(choosenUpgrade.upgradeType)
+        if(resourceManager.TotalRunCoins() >= choosenUpgrade.shopCost)
         {
-            case UpgradeType.CurrentWepon:
-                //choosenUpgrade.EspecialWeaponEffect(weaponController.CurrentWeapon.GetComponent<WeaponGeneral_Script>());
-                choosenUpgrade.UpgradeCurrentWeapon(weaponController.weapon);
-            break;
+            resourceManager.ResetCoins(choosenUpgrade.shopCost);
+            GameObject.Find("StoreManager").GetComponent<StoreManager>().CloseStore();
 
-             case UpgradeType.Player:
-                choosenUpgrade.UpgradePlayer(playerController);
-            break;
+            switch(choosenUpgrade.upgradeType)
+            {
+                case UpgradeType.CurrentWepon:
+                    choosenUpgrade.UpgradeCurrentWeapon(weaponController.weapon);
+                break;
 
-            case UpgradeType.Weapons:
-                choosenUpgrade.UpgradeAllWeapons(weaponController);
-            break;
+                case UpgradeType.Player:
+                    choosenUpgrade.UpgradePlayer(playerController);
+                break;
 
-            case UpgradeType.WeaponInShop:
-                choosenUpgrade.UpgradeAllWeapons(weaponController);
-            break;
+                case UpgradeType.Weapons:
+                    choosenUpgrade.UpgradeAllWeapons(weaponController);
+                break;
+
+                case UpgradeType.WeaponInShop:
+                    choosenUpgrade.UpgradeAllWeapons(weaponController);
+                break;
+            }
         }
-
-        //Aixo adapta-ho segons com funcioni la teva UI.
-        //En un principi hauria de funcionar de la mateixa manera que la Ui de les millores normals.
-
-        ShopUI.SetActive(false); 
-
-        Cursor.lockState = CursorLockMode.Confined;
-        Cursor.visible = false;
-
-        Time.timeScale = 1.0f;
-        weaponController.canShoot = true;
     }
-
 }

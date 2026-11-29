@@ -10,8 +10,6 @@ public class UpgradesManager : MonoBehaviour
     public UpgradesList upgradesList;
     public List<Upgrades> PlayerUpgrades;
 
-    public List<XPSO_Holder> UpgradesHolders;
-    //[SerializeField] GameObject UpgradesUI;
     [SerializeField] private ItemCardManager[] cards;
 
 
@@ -80,20 +78,17 @@ public class UpgradesManager : MonoBehaviour
             availableUpgrades.Add(PlayerUpgrades[i]);
         }
         
-        Debug.Log($"Holders Count: {UpgradesHolders.Count}  || availableUpgrades Count: {availableUpgrades.Count}");
         //Fill the UI elements with a random Upgrade.
-        for (var i = 0; i < UpgradesHolders.Count; i++)
+        for (var i = 0; i < cards.Length; i++)
         {
             int randomUpgrade = Random.Range(0,availableUpgrades.Count-1);
 
-            //XPSO_Holder currentUpgrade =  UpgradesHolders[i];
             Upgrades upgradeItem = availableUpgrades[randomUpgrade];
 
             cards[i].InitializeCard(upgradeItem);
             
             //Remove the chosen upgrade from the editable list to avoid repeating them.
             availableUpgrades.RemoveAt(randomUpgrade);
-            Debug.Log("Upgrades Count: " + i);
         }
     }     
 }

@@ -13,6 +13,8 @@ public class LevelXPManager : MonoBehaviour
     [Header ("Components")]
     [SerializeField] private ResourceManager resourceManager;
     [SerializeField] private UpgradesManager upgradesManager;
+    [SerializeField] private GameObject playerHpBanner;
+    [SerializeField] private GameObject playerWeaponBanner;
     [Header("UI")]
     [SerializeField] private GameObject levelMenu;
     [SerializeField] private GameObject playerCoinBanner;  //In-game coin display
@@ -65,6 +67,8 @@ public class LevelXPManager : MonoBehaviour
         playerCoinBanner.SetActive(false); 
         playerXPBanner.SetActive(false);
         crosshair.enabled = false;
+        playerHpBanner.SetActive(false); 
+        playerWeaponBanner.SetActive(false); 
 
         //Logic
         Time.timeScale = 0f;
@@ -83,6 +87,8 @@ public class LevelXPManager : MonoBehaviour
         playerCoinBanner.SetActive(true);
         playerXPBanner.SetActive(true);
         crosshair.enabled = true;
+        playerHpBanner.SetActive(true); 
+        playerWeaponBanner.SetActive(true); 
 
         //Logic
         Time.timeScale = 1f;

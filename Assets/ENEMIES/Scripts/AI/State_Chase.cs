@@ -1,4 +1,3 @@
-using UnityEngine;
 
 public class State_Chase : State
 {

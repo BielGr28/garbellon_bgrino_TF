@@ -113,6 +113,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pistol
   PSPoint: {fileID: 3242452038498783613}
   _pistolIcon: {fileID: 21300000, guid: e6cfbf299289bbc408f8ad370be99c50, type: 3}
+  _pistolAnimator: {fileID: 245110126737083874}
   _shootingPS: {fileID: 2482166760690314563, guid: 2620609ac9a3abe4fb50baf1b683a3fb, type: 3}
   _impactPS: {fileID: 6393189473668588994, guid: 63728c094107f394e887a9b7af8a443d, type: 3}
   _shootingClip: {fileID: 8300000, guid: 7e3c296acfdc87440b7956754a0f2dae, type: 3}
@@ -152,7 +153,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0

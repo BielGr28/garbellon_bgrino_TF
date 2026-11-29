@@ -2,6 +2,12 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+public enum CardSource
+{
+    Shop,
+    Levelup
+}
+
 public class ItemCardManager : MonoBehaviour
 {
     [Header("ItemCard Components")]
@@ -9,22 +15,34 @@ public class ItemCardManager : MonoBehaviour
     [SerializeField] private TMP_Text description;
     [SerializeField] private RawImage icon;
     [SerializeField] private RawImage rarityFrame;
+    [SerializeField] private TMP_Text cost;
     [Header("References")]
     private Button interactButton;
     [SerializeField] private Sprite[] rarityPrefabs; //sprite container
     [HideInInspector] public Upgrades currentUpgrade;
     private LevelXPManager levelXP;
+    private StoreManager storeManager;
+    public CardSource currentCardSource;
 
 
     void Awake()
     {
         interactButton = GetComponent<Button>();
         levelXP = GameObject.Find("LevelManager").GetComponent<LevelXPManager>();
+        storeManager = GameObject.Find("StoreManager").GetComponent<StoreManager>();
     }
 
     void Start()
     {
-        interactButton.onClick.AddListener(levelXP.CloseLvlUpMenu);
+        //Sets close function
+        if(currentCardSource == CardSource.Levelup)
+        {
+            interactButton.onClick.AddListener(levelXP.CloseLvlUpMenu);
+        }
+        /*else if(currentCardSource == CardSource.Shop)
+        {
+            interactButton.onClick.AddListener(storeManager.CloseStore);
+        }*/
     }
 
     public void InitializeCard(Upgrades data)
@@ -35,6 +53,15 @@ public class ItemCardManager : MonoBehaviour
         title.text = data.upgradeName;
         description.text = data.upgradeDescription;
         icon.texture = data.upgradeIcon.texture;
+
+        if(currentCardSource == CardSource.Shop)
+        {
+            cost.text = data.shopCost.ToString();
+        }
+        else if (currentCardSource == CardSource.Levelup)
+        {
+            cost.transform.parent.gameObject.SetActive(false);
+        }
 
         UpdateRarityFrame();
     }
@@ -64,4 +91,5 @@ public class ItemCardManager : MonoBehaviour
             break;
         }
     }
+
 }

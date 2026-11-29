@@ -117,6 +117,7 @@ MonoBehaviour:
   normalFOV: 70
   _sniperIcon: {fileID: 21300000, guid: 264e75c7bdfd8a1439539ffc49c46e78, type: 3}
   _sniperCroshair: {fileID: 0}
+  _pistolAnimator: {fileID: 4028114872053805901}
   _shootingPS: {fileID: 2482166760690314563, guid: 2620609ac9a3abe4fb50baf1b683a3fb, type: 3}
   _impactPS: {fileID: 6393189473668588994, guid: 63728c094107f394e887a9b7af8a443d, type: 3}
   _shootingClip: {fileID: 8300000, guid: 339df857d5830ad42816f06464975f64, type: 3}
@@ -156,7 +157,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0
