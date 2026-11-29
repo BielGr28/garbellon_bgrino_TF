@@ -1,19 +1,19 @@
 # TFM 
 
-## PEC2
+## PEC3
 
 >Versió del projecte: 6000.3.6f1 
 
->Per aquesta entrega he classificat el meu contingut implementat al projecte fins al moment en 
-dues carpetes. Podem trobar aquestes en: Assets > ENEMIES & ECONOMY <br />
-Per poder accedir a l'entorn de prova, tenim l'escena dins de Asset > ENEMIES > Scenes i aquí trobarem l'escena de test.
+>Per aquesta entrega s'ha afegit una versió alpha del sistema de moviment, armament  i millores. Els punts ha destacar de cada sistema són els següents: 
 
->Per al testing de la versió lliurada a la PEC2, s'ha implementat un spawner molt bàsic por poder fer proves de funcionament del dron kamikaze
-i els seus subsistemes relacionats.
+- Moviment: Millores en el control de camera i feedback.
 
-*nota: El projecte serà implementat amb el nou Input System. Únicament amb finalitats de testing s'ha afegit algunes accions
-(es mostren en consola en iniciar el joc) amb l'input vell (seran substituïdes).
+- Armament: Afegit les 4 armes finals del projecte,la possibilitat de canviar entre aquestes, animacions i efectes de soroll.
 
->Enllaç video explicacío PEC2 youtube: https://youtu.be/ZVBjf4965rg 
+- Sistema de Millores: Afegida la lògica de les millores tant de nivell com per la botiga, implementades millores especials que afecten la jugabilitat segons condicions especifiques.
 
-©Germán Arbellón Aranda
+
+>En aquesta versió s'han implementat els avenços del company German Arbellon.
+
+>En la proxima entrega es millorara qualsevol error o bug present en aquesta i s'expandira el sistema de millores per a que afectin en més mesura l'experiencia de joc.
+
