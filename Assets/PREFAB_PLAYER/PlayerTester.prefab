@@ -449,7 +449,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6351477177450659065}
+  - {fileID: 1947406619784673554}
   m_Father: {fileID: 5792405214889282492}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7002079414859896809
@@ -483,7 +483,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5792405214889282492}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &3947254387759272393
+--- !u!1001 &8495222815422567458
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -495,10 +495,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pistol
       objectReference: {fileID: 0}
-    - target: {fileID: 7337801557067129043, guid: e2f825220ca83fe4f99da4653b54eda3, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7990384252892753200, guid: e2f825220ca83fe4f99da4653b54eda3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -509,7 +505,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7990384252892753200, guid: e2f825220ca83fe4f99da4653b54eda3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7990384252892753200, guid: e2f825220ca83fe4f99da4653b54eda3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -544,8 +540,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2f825220ca83fe4f99da4653b54eda3, type: 3}
---- !u!4 &6351477177450659065 stripped
+--- !u!4 &1947406619784673554 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7990384252892753200, guid: e2f825220ca83fe4f99da4653b54eda3, type: 3}
-  m_PrefabInstance: {fileID: 3947254387759272393}
+  m_PrefabInstance: {fileID: 8495222815422567458}
   m_PrefabAsset: {fileID: 0}
