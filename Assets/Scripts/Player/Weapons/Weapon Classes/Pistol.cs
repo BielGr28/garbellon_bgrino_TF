@@ -1,8 +1,5 @@
 using System.Collections;
-//using System.Numerics;
-using UnityEditor.Animations;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Pistol : Weapon
 {
@@ -68,8 +65,8 @@ public class Pistol : Weapon
         {
             RaycastHit hit;
 
-           // _audioSource.clip = _shootingClip;
-           // _audioSource.Play();
+           _audioSource.clip = _shootingClip;
+           _audioSource.Play();
             
             _animator.SetTrigger(AN_SHOOT);
             CroshairState(Croshair);

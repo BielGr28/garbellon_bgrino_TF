@@ -62,8 +62,8 @@ public class AssaultRifle : Weapon
         if(CurrentAmmo > 0)
         {
             RaycastHit hit;
-           // _audioSource.clip = _shootingClip;
-            //_audioSource.Play();
+            _audioSource.clip = _shootingClip;
+            _audioSource.Play();
 
             _animator.SetTrigger(AN_SHOOT);
             CroshairState(Croshair);

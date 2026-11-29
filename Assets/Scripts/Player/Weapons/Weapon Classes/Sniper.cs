@@ -1,8 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
-using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.UI;
 
 
@@ -28,10 +25,6 @@ public class Sniper : Weapon
 
     public Transform PSPoint;
     //[SerializeField] private GameObject _sniperCroshair;
-    [SerializeField] CinemachineCamera _camera;
-    public float zoomValue = 35.0f;
-    public float normalFOV = 70.0f;
-
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _sniperIcon;
     [SerializeField] private GameObject _sniperCroshair;
@@ -54,7 +47,6 @@ public class Sniper : Weapon
 
     void Awake()
     {
-        _camera = GameObject.FindGameObjectWithTag("CinemachineCamera").GetComponent<CinemachineCamera>();
         _sniperCroshair = GameObject.FindGameObjectWithTag("SniperZoom").transform.gameObject;
         SetDefaultStats(20.0f,5,1.5f,1.0f,2f, Range);
         Icon = _sniperIcon;
@@ -117,9 +109,7 @@ public class Sniper : Weapon
        {
          render.enabled = !render.enabled;
        }
-
         _weaponController.isAimming = !_weaponController.isAimming;
-       
     }
 
     public override void Reload()
