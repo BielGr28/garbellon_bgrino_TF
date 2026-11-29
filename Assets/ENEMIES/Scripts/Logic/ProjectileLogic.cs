@@ -30,11 +30,15 @@ public class ProjectileLogic : MonoBehaviour
         {
             Debug.Log("Player Hitted!");
 
-            //PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
-            //playerHealth?.TakeDamage(projectileDamage);
+            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+            playerHealth?.TakeDamage(projectileDamage);
             
             Destroy(gameObject);
         }
-    
+        else if(!other.CompareTag("Enemy"))
+        {
+            //No hit player or Enemy -> wall hitted
+            Destroy(gameObject);
+        }    
     }
 }

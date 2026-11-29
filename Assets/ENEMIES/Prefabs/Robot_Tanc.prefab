@@ -418,10 +418,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a18500a0758e544e8c925d0fa2dde25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLogic_Tank
+  player: {fileID: 0}
+  playerCollider: {fileID: 0}
   animator: {fileID: 5491971398565912134}
   audioSource: {fileID: 9074599068513651523}
   mesh: {fileID: 4994955385059188609}
-  viewAngle: 200
+  viewAngle: 220
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 1024
@@ -443,6 +445,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ac0353022212b1499b6bd8eb9593a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
+  bin: {fileID: 0}
   prefabs:
   - {fileID: 7351489221007661102, guid: 0715b952f5a83fd409402e54f6516f22, type: 3}
   - {fileID: 6295949140571229052, guid: 9301a5a0f63f0bc4ab8740b887ac056f, type: 3}

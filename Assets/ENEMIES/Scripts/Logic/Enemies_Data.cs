@@ -16,11 +16,11 @@ public class Enemy_Data : MonoBehaviour
             EnemyType.Ranged,
             new EnemyStatsData 
             { 
-                maxHealth = 200, 
+                maxHealth = 100, 
                 damage = 15, 
                 speed = 6,
-                detectionRange = 15,
-                attackRange = 10,
+                detectionRange = 20,
+                attackRange = 11,
                 XP = 6,
                 Coins = 2
             }
@@ -30,10 +30,10 @@ public class Enemy_Data : MonoBehaviour
             EnemyType.Tank,
             new EnemyStatsData 
             { 
-                maxHealth = 300, 
+                maxHealth = 200, 
                 damage = 10, 
-                speed = 3, 
-                detectionRange = 15,
+                speed = 4, 
+                detectionRange = 20,
                 attackRange = 2.5f,
                 XP = 10,
                 Coins = 3
@@ -44,10 +44,10 @@ public class Enemy_Data : MonoBehaviour
             EnemyType.Kamikaze,
             new EnemyStatsData 
             { 
-                maxHealth = 100, 
+                maxHealth = 50, 
                 damage = 20, 
                 speed = 15,
-                detectionRange = 15,
+                detectionRange = 20,
                 attackRange = 4,  
                 XP = 4,
                 Coins = 1              

@@ -6,7 +6,7 @@ public class DropLootLogic : MonoBehaviour
 {
     [Header("References")]
     private DropsType dropsType;
-    private Collider playerCol;
+    [SerializeField]private Collider playerCol;
     [Header("Drop Effect")]
     [SerializeField] private float jumpHeight = 2f;
     [SerializeField] private float dropDuration = 0.5f;
@@ -22,7 +22,7 @@ public class DropLootLogic : MonoBehaviour
     void Awake()
     {
         dropsType = GetComponent<DropsType>();
-        playerCol = GameObject.FindWithTag("Player").transform.parent.GetComponent<Collider>();
+        playerCol = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider>();
         hasLanded = false; 
         isLooted = false;
     }

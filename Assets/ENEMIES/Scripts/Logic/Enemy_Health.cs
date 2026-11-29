@@ -7,7 +7,7 @@ public class Enemy_Health : MonoBehaviour
     private Enemy_Stats stats;
     private EnemyLogic enemy;
     private LayerMask groundLayer;
-    private Transform bin;
+    [SerializeField] private Transform bin;
 
     [Header("Drops")]
     [SerializeField] private GameObject[] prefabs; //0-xp > 1-coin
@@ -26,7 +26,7 @@ public class Enemy_Health : MonoBehaviour
         stats = GetComponent<Enemy_Stats>();
         enemy = GetComponent<EnemyLogic>();
         groundLayer = LayerMask.GetMask("Ground");
-        bin = GameObject.Find("bin").transform;
+        bin = GameObject.FindGameObjectWithTag("bin").transform;
 
         hasDied = false;
         animTimer = 0f;

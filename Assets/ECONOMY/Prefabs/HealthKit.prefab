@@ -166,9 +166,10 @@ GameObject:
   - component: {fileID: 1803473250601853012}
   - component: {fileID: 194490466884746494}
   - component: {fileID: 8727392656527539566}
+  - component: {fileID: -7653034840617431215}
   m_Layer: 0
   m_Name: HealthKit
-  m_TagString: HealthBox
+  m_TagString: Medkit
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -274,6 +275,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceType
   currentDrop: 2
+  resourceValue: 0
 --- !u!114 &194490466884746494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286,10 +288,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c403ce6fafeb1b4096de058d151504b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropLootLogic
+  playerCol: {fileID: 0}
   jumpHeight: 3
   dropDuration: 1.5
-  detectionRange: 2
-  followSpeed: 4
+  detectionRange: 3
+  followSpeed: 5
 --- !u!114 &8727392656527539566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -303,6 +306,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisableObjectOnTIme
   timeBeforeDisapear: 20
+  currentType: 0
+--- !u!114 &-7653034840617431215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4025880286624998259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae2bf68093a203944b294982749f5f1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Medkit
 --- !u!1 &7063312271280809956
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,7 +2,12 @@ using UnityEngine;
 
 public class EventArea : MonoBehaviour
 {
-    [SerializeField] private GameObject[] barriers; 
+    [SerializeField] private GameObject[] barriers;
+
+    void Awake()
+    {
+        UnlockArea();
+    }
 
     public void LockArea()
     {

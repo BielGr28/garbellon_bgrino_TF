@@ -15,9 +15,10 @@ GameObject:
   - component: {fileID: 8175323011068023316}
   - component: {fileID: 2054375706090587204}
   - component: {fileID: 4582242884949573122}
+  - component: {fileID: -8280672777329069149}
   m_Layer: 0
   m_Name: Shield
-  m_TagString: ShieldBox
+  m_TagString: Shield
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -122,6 +123,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceType
   currentDrop: 3
+  resourceValue: 0
 --- !u!114 &2054375706090587204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,10 +136,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c403ce6fafeb1b4096de058d151504b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropLootLogic
+  playerCol: {fileID: 0}
   jumpHeight: 3
   dropDuration: 1.5
-  detectionRange: 2
-  followSpeed: 4
+  detectionRange: 3
+  followSpeed: 5
 --- !u!114 &4582242884949573122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151,6 +154,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisableObjectOnTIme
   timeBeforeDisapear: 20
+  currentType: 0
+--- !u!114 &-8280672777329069149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588625127742230284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c35fffb56dee40498cc171eacd1302a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shield
 --- !u!1 &4622755961886368080
 GameObject:
   m_ObjectHideFlags: 0

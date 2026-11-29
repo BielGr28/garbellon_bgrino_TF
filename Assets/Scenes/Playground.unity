@@ -130,6 +130,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!1 &250569407 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2787062964314650536, guid: c98737733fc582d46bb50133527493f9, type: 3}
+  m_PrefabInstance: {fileID: 3042934304087032578}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &253343665 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 891230307197740750, guid: c98737733fc582d46bb50133527493f9, type: 3}
@@ -1760,6 +1765,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 8345070700331616361, guid: 09aade0ecefd01e4b8f7661acf64f5c2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8345070700336539099, guid: 09aade0ecefd01e4b8f7661acf64f5c2, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2279,6 +2288,10 @@ PrefabInstance:
       propertyPath: currentIcon
       value: 
       objectReference: {fileID: 1674374224}
+    - target: {fileID: 1981472782900145543, guid: a58e9846718120f488f90acf836594aa, type: 3}
+      propertyPath: _sniperCroshair
+      value: 
+      objectReference: {fileID: 250569407}
     - target: {fileID: 3468216388103028486, guid: a58e9846718120f488f90acf836594aa, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

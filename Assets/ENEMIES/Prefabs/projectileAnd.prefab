@@ -128,6 +128,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisableObjectOnTIme
   timeBeforeDisapear: 6
+  currentType: 0
 --- !u!114 &5506077183466095763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,8 +141,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3daefb135b283134fa9ada2b65ecdadb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileColisions
-  projectileDamage: 0
-  speed: 22
+  speed: 24
 --- !u!54 &7134088948665105547
 Rigidbody:
   m_ObjectHideFlags: 0

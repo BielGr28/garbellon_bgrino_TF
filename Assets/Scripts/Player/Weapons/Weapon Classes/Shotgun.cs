@@ -18,6 +18,7 @@ public class Shotgun : Weapon
     public override float MaxDamageRange { get; set; }
     public override GameObject Croshair => GameObject.FindGameObjectWithTag("CrossHair");
     public override Animator _animator => GetComponent<Animator>();
+    public override AudioSource _audioSource => GetComponent<AudioSource>();
 
     public override Sprite Icon {set;get;}
 
@@ -32,7 +33,6 @@ public class Shotgun : Weapon
     [SerializeField] private GameObject _shootingPS;
     [SerializeField] private GameObject _impactPS;
 
-    [SerializeField] private AudioSource _audioSource; 
     [SerializeField] private AudioClip _shootingClip;
     [SerializeField] private AudioClip _reloadingClip;
 
@@ -56,13 +56,12 @@ public class Shotgun : Weapon
     public override void Special(){}
     public override void Shoot()
     {
-        Debug.Log("bithc");
         if(CurrentAmmo > 0)
         {
             RaycastHit hit;
 
-            //_audioSource.clip = _shootingClip;
-            //_audioSource.Play();
+            _audioSource.clip = _shootingClip;
+            _audioSource.Play();
 
             _animator.SetTrigger(AN_SHOOT);
             //CroshairState(Croshair);
@@ -74,23 +73,23 @@ public class Shotgun : Weapon
                 float yOffsett =  Random.Range(-BulletSpread, BulletSpread);
                 if(Physics.Raycast(Camera.main.ViewportPointToRay(new Vector3(0.5f + xOffsett, 0.5f + yOffsett,0.0f)),out hit, Range))
                 {
+                    //VFX bullet shot
                     //Vector3 startPos = new Vector3(PSPoint.position.x + xOffsett, PSPoint.position.y + yOffsett,0.0f);
                     SetLineRenderer(_shootingPS.GetComponent<LineRenderer>(),PSPoint,hit.point);
-                    GameObject bulletTrail;
+                    GameObject bulletTrail = Instantiate(_shootingPS,PSPoint.position,Quaternion.identity);
+                    Destroy(bulletTrail,0.15f);
 
-                    bulletTrail = GameObject.Instantiate(_shootingPS,PSPoint.position,Quaternion.identity);
-                    GameObject.Destroy(bulletTrail,0.15f);
-                    
-                    GameObject bulletImpact;
-                    bulletImpact = GameObject.Instantiate(_impactPS,hit.point + hit.normal * 0.01f, Quaternion.FromToRotation(Vector3.forward,-hit.normal));
-                    GameObject.Destroy(bulletImpact,0.15f);
+                    //Vfx bullet impact
+                    GameObject bulletImpact = Instantiate(_impactPS,hit.point + hit.normal * 0.01f, Quaternion.FromToRotation(Vector3.forward,-hit.normal));
+                    Destroy(bulletImpact,0.15f);
 
-                    if(hit.collider.CompareTag("Enemy"))
+                    EnemyLogic enemy = hit.collider.GetComponentInParent<EnemyLogic>();
+                    if(enemy != null)//hit.collider.transform.root.CompareTag("Enemy"))
                     {
                         float distanceToTarget = Vector3.Distance(PSPoint.position,hit.point);
-                    //float multiplier = _weaponController.generalUpgrades.damageMultiplier;
-                        Debug.Log($"DISTANCE: {distanceToTarget} || DAMAGE: {CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)}");
-                        //hit.collider.GetComponent<Enemy_Health>().EnemyDamaged(Damage);
+                        //float multiplier = _weaponController.generalUpgrades.damageMultiplier;
+                        //Debug.Log($"DISTANCE: {distanceToTarget} || DAMAGE: {CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)}");
+                        hit.collider.GetComponentInParent<Enemy_Health>().EnemyDamaged(Mathf.RoundToInt(CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)), hit);
                     }
                 }
             }
@@ -107,5 +106,15 @@ public class Shotgun : Weapon
         }    
     }
 
-
+    public override void Reload()
+    {
+        if(CurrentAmmo < TotalAmmo)
+        {
+            _animator.SetTrigger(AN_RELOAD);
+            _audioSource.clip = _reloadingClip;
+            _audioSource.Play();
+            IEnumerator coroutine = ReloadingDelay(ReloadSpeed);
+            StartCoroutine(coroutine);
+        }
+    }
 }

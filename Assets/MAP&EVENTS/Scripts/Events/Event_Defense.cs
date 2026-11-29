@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Event_Defense : GameEvent
 {   
-    [SerializeField] private EnemySpawner spawner;
+    [SerializeField] private List<EnemySpawner> spawners;
     [SerializeField] private List<WaveData> waves;
     
     private List<EnemyLogic> spawnedEnemies = new();
@@ -19,18 +19,40 @@ public class Event_Defense : GameEvent
 
     private IEnumerator DefenseRoutine()
     {
+        //Set Enemies Per Spawn
         foreach (WaveData wave in waves)
         {
-            yield return StartCoroutine(spawner.SpawnWave(wave.enemyCount,wave.spawnDelay,spawnedEnemies));
+            int enemiesPerSpawner = wave.enemyCount / spawners.Count;
+            int remainder = wave.enemyCount % spawners.Count;
+
+            List<Coroutine> routines = new();
+
+            for (int i = 0; i < spawners.Count; i++)
+            {
+                int amount = enemiesPerSpawner;
+
+                if (i < remainder)
+                {                
+                    amount++;
+                }
+                routines.Add(StartCoroutine(spawners[i].SpawnWave(amount,wave.spawnDelay,spawnedEnemies)));
+            }
+
+            foreach (Coroutine routine in routines)
+            {
+                yield return routine;
+            }
 
             yield return new WaitUntil(() =>
             {
-                spawnedEnemies.RemoveAll(e => e == null);
+                spawnedEnemies.RemoveAll(enemy => enemy == null);
+
                 return spawnedEnemies.Count == 0;
             });
 
             yield return new WaitForSeconds(wave.delayBeforeNextWave);
         }
+
         CompleteEvent();
     }
 }

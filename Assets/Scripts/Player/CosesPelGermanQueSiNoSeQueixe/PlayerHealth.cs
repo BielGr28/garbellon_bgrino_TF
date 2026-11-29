@@ -8,9 +8,9 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private InputActionAsset _inputActions;
     private InputAction _debugAction;
     private PlayerController _playerController;
-    private PlayerXP_Script _playerXP;
     private WeaponController _weaponController;
     private CameraController _cameraController;
+    [SerializeField] private LevelXPManager _playerXP;
     [SerializeField] GameObject DeathPanel;
 
     [Header("PLAYER HEALTH ELEMENTS")]
@@ -30,7 +30,6 @@ public class PlayerHealth : MonoBehaviour
         Time.timeScale = 1.0f;
         _debugAction = InputSystem.actions.FindAction("Debugger");
         _playerController = GetComponent<PlayerController>();
-        _playerXP = GetComponent<PlayerXP_Script>();
         _cameraController = GetComponent<CameraController>();
         _weaponController = GetComponentInChildren<WeaponController>();
         UpdateUI();
@@ -146,7 +145,7 @@ public class PlayerHealth : MonoBehaviour
     }
 
 
-    void OnTriggerEnter(Collider other)
+    /*void OnTriggerEnter(Collider other)
     {   
         string tag = other.gameObject.tag;
 
@@ -164,5 +163,5 @@ public class PlayerHealth : MonoBehaviour
                 GameObject.Destroy(other.gameObject);
             break;
         }
-    }
+    }*/
 }

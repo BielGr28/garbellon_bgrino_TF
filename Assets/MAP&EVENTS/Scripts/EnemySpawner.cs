@@ -36,7 +36,7 @@ public class EnemySpawner : MonoBehaviour
         }
     }
     
-    public IEnumerator SpawnOverTime(int totalEnemies,float spawnInterval,List<EnemyLogic> spawnedEnemies)
+    /*public IEnumerator SpawnOverTime(int totalEnemies,float spawnInterval,List<EnemyLogic> spawnedEnemies)
     {
         for (int i = 0; i < totalEnemies; i++)
         {
@@ -44,9 +44,9 @@ public class EnemySpawner : MonoBehaviour
 
             yield return new WaitForSeconds(spawnInterval);
         }
-    }
+    }*/
     
-    public void SpawnInfinite(List<EnemyLogic> spawnedEnemies)
+    public void SpawnSingleEnemy(List<EnemyLogic> spawnedEnemies)
     {
         SpawnRandomEnemy(spawnedEnemies);
     }

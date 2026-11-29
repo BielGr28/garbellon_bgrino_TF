@@ -107,7 +107,6 @@ public class EnemyLogic_Android : EnemyLogic
         aimPredictionFactor = random;
 
         return playerPos + playerC.CurrentMoveDirection * aimPredictionFactor;
-        
     }
     
     public void AttackFinished()

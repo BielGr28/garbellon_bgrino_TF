@@ -83,8 +83,8 @@ public class EnemyLogic_Tank : EnemyLogic
         {
             Debug.Log("Player Hitted!");
 
-            ///PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
-            ///playerHealth?.TakeDamage(stats.damage);
+            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+            playerHealth?.TakeDamage(stats.damage);
         }
         DisableAttackCollider();
     }

@@ -310,6 +310,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropsType
   currentDrop: 1
+  resourceValue: 0
 --- !u!114 &-7601992584717726098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,10 +323,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c403ce6fafeb1b4096de058d151504b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropLootLogic
+  playerCol: {fileID: 0}
   jumpHeight: 3
   dropDuration: 1.5
-  detectionRange: 2
-  followSpeed: 4
+  detectionRange: 3
+  followSpeed: 5
 --- !u!114 &2894711663064911364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -339,3 +341,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisableObjectOnTIme
   timeBeforeDisapear: 10
+  currentType: 0

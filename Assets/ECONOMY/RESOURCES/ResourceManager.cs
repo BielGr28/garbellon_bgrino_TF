@@ -13,12 +13,18 @@ public class ResourceManager : MonoBehaviour
     [Header("Text Display")]
     [SerializeField] private TextMeshProUGUI[] resourceFlowPrefab; //XP-Coin
     private Transform flowXPSlot, flowCoinSlot;
+    [SerializeField] private TextMeshProUGUI gameCoinText;
+
 
 
     void Awake()
     {
         flowXPSlot = GameObject.Find("FlowXPSlot").transform;
         flowCoinSlot = GameObject.Find("FlowCoinSlot").transform;
+    }
+    void Update()
+    {
+        gameCoinText.text = TotalRunCoins().ToString();
     }
 
     public void AddXP(int amount) //Called when player gain xp

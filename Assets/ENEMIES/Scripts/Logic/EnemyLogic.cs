@@ -5,8 +5,8 @@ using UnityEngine.AI;
 public abstract class EnemyLogic : MonoBehaviour
 {
     [Header("References")]
-    protected Transform player;
-    protected CapsuleCollider playerCollider;
+    [SerializeField]protected Transform player;
+    [SerializeField]protected Collider playerCollider;
     protected NavMeshAgent agent;
     protected Enemy_Stats stats;
     public Animator animator;
@@ -25,8 +25,8 @@ public abstract class EnemyLogic : MonoBehaviour
 
     protected virtual void Awake()
     {
-        player = GameObject.FindWithTag("Player").transform.parent;
-        playerCollider = player.GetComponentInChildren<CapsuleCollider>();
+        player = GameObject.FindGameObjectWithTag("Player").transform;
+        playerCollider = player.GetComponentInChildren<Collider>();
         
         stats = GetComponent<Enemy_Stats>();
         animator = GetComponentInChildren<Animator>();

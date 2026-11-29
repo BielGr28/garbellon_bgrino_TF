@@ -1,6 +1,6 @@
-using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// MANAGES all store realated logic
@@ -11,6 +11,7 @@ public class StoreManager : MonoBehaviour
     [Header("General Refs")]
     [SerializeField] private GameObject storeMenu;
     public static bool isStoreOpened;
+    [SerializeField] private Image crosshair;
 
     [Header("Economy")]
     [SerializeField] private ResourceManager resourceManager;
@@ -42,12 +43,15 @@ public class StoreManager : MonoBehaviour
         isStoreOpened = true;
         playerCoinBanner.SetActive(false); 
         playerXPBanner.SetActive(false);
+        crosshair.enabled = false;
 
         //Logic
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        GameObject.Find("Player_Test").GetComponent<PlayerController>().enabled = false;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = false;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = false;
+        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = false;
     }
 
     public void CloseStore()
@@ -58,18 +62,20 @@ public class StoreManager : MonoBehaviour
         isStoreOpened = false;
         playerCoinBanner.SetActive(true);
         playerXPBanner.SetActive(true);
+        crosshair.enabled = true;
 
         //Logic
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        GameObject.Find("Player_Test").GetComponent<PlayerController>().enabled = true;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = true;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = true;
+        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = true;
 
     }
 
     void UpdateCoinAmount()
     {
         storeCoinText.text = resourceManager.TotalRunCoins().ToString();
-
     }
 }

@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: e20594963dd860346b04e4a53b55cb16, type: 3}
+  m_Texture: {fileID: 0}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -207,6 +207,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6a897e9e7fd8c8344a16e371369fb16a, type: 3}
   - {fileID: 21300000, guid: 2ab0cbd905642184b93ee2192befde37, type: 3}
   - {fileID: 21300000, guid: b34fb3ffcb363ee4889476fe8b3331a0, type: 3}
+  currentUpgrade: {fileID: 0}
 --- !u!114 &7414889532126059462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,7 +251,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 0}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UpgradesManager, Assembly-CSharp
+        m_MethodName: ChooseAbility
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 3350203591651400330}
+          m_ObjectArgumentAssemblyTypeName: ItemCardManager, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7189162096347174796
 GameObject:
   m_ObjectHideFlags: 0
@@ -318,8 +331,6 @@ MonoBehaviour:
       m_Calls: []
   m_text: '+Stat
 
-    +Stat
-
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -354,7 +365,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 45
   m_fontStyle: 0
-  m_HorizontalAlignment: 8
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -364,7 +375,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}

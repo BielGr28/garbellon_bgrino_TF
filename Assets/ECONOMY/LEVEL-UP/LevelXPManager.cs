@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -8,11 +7,12 @@ using UnityEngine.UI;
 public class LevelXPManager : MonoBehaviour
 {
     [Header("Level References")]
-    [SerializeField] private int currentLevel = 1;
+    public int currentLevel = 1;
     [SerializeField] private int xpToLevelUp = 10; //Saves the amount of xp needed to lvl-up
     [SerializeField] float xpLvlMultiplier = 1.2f;
     [Header ("Components")]
     [SerializeField] private ResourceManager resourceManager;
+    [SerializeField] private UpgradesManager upgradesManager;
     [Header("UI")]
     [SerializeField] private GameObject levelMenu;
     [SerializeField] private GameObject playerCoinBanner;  //In-game coin display
@@ -20,12 +20,12 @@ public class LevelXPManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI currentLvlText;
     [SerializeField] private TextMeshProUGUI currentXPText;
     [SerializeField] private Slider gameXPSlider;
+    [SerializeField] private Image crosshair;
 
 
     void Awake()
     {
         levelMenu.SetActive(false);
-        //isMenuOpened = false;
     }
     void Update()
     {
@@ -41,6 +41,7 @@ public class LevelXPManager : MonoBehaviour
             resourceManager.ResetXP(xpToLevelUp); //resets current xp based on lvl
             xpToLevelUp = Mathf.RoundToInt(xpToLevelUp * xpLvlMultiplier); //xp to lvl multiplier
             
+            upgradesManager.SetRandomUpgrade();
             StartCoroutine(OpenLvlUpMenu());
         }
     }
@@ -63,12 +64,15 @@ public class LevelXPManager : MonoBehaviour
         levelMenu.SetActive(true);
         playerCoinBanner.SetActive(false); 
         playerXPBanner.SetActive(false);
+        crosshair.enabled = false;
 
         //Logic
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        GameObject.Find("Player_Test").GetComponent<PlayerController>().enabled = false;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = false;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = false;
+        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = false;
     }
 
     public void CloseLvlUpMenu() //Called from itemCard button comp.
@@ -78,11 +82,14 @@ public class LevelXPManager : MonoBehaviour
         levelMenu.SetActive(false);
         playerCoinBanner.SetActive(true);
         playerXPBanner.SetActive(true);
+        crosshair.enabled = true;
 
         //Logic
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        GameObject.Find("Player_Test").GetComponent<PlayerController>().enabled = true;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = true;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = true;
+        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = true;
     }
 }

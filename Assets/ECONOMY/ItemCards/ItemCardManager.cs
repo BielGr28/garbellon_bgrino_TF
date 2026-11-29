@@ -12,7 +12,7 @@ public class ItemCardManager : MonoBehaviour
     [Header("References")]
     private Button interactButton;
     [SerializeField] private Sprite[] rarityPrefabs; //sprite container
-    private UpgradesTEST currentUpgrade;
+    [HideInInspector] public Upgrades currentUpgrade;
     private LevelXPManager levelXP;
 
 
@@ -27,8 +27,9 @@ public class ItemCardManager : MonoBehaviour
         interactButton.onClick.AddListener(levelXP.CloseLvlUpMenu);
     }
 
-    public void Initialize(UpgradesTEST data)
+    public void InitializeCard(Upgrades data)
     {
+        Debug.Log("Card Initialized");
         currentUpgrade = data;
 
         title.text = data.upgradeName;
@@ -40,29 +41,27 @@ public class ItemCardManager : MonoBehaviour
 
     private void UpdateRarityFrame()
     {
-        switch(currentUpgrade.upgradeRarityTEST)
+        switch(currentUpgrade.upgradeRarity)
         {
-            case UpgradeRarityTEST.Common:
+            case UpgradeRarity.Common:
             rarityFrame.texture = rarityPrefabs[0].texture;
             break;
 
-            case UpgradeRarityTEST.Uncommon:
+            case UpgradeRarity.Uncommon:
             rarityFrame.texture = rarityPrefabs[1].texture;
             break;
 
-            case UpgradeRarityTEST.Rare:
+            case UpgradeRarity.Rare:
             rarityFrame.texture = rarityPrefabs[2].texture;
             break;
 
-            case UpgradeRarityTEST.Epic:
+            case UpgradeRarity.Epic:
             rarityFrame.texture = rarityPrefabs[3].texture;
             break;
 
-            case UpgradeRarityTEST.Legendary:
+            case UpgradeRarity.Legendary:
             rarityFrame.texture = rarityPrefabs[4].texture;
             break;
         }
     }
-
-
 }
