@@ -28,6 +28,7 @@ public class Shotgun : Weapon
 
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _shotgunIcon;
+    [SerializeField] private Animator _shotgunAnimator;
     [SerializeField] private GameObject _shootingPS;
     [SerializeField] private GameObject _impactPS;
 
@@ -47,15 +48,13 @@ public class Shotgun : Weapon
 
     void Awake()
     {
-       // _audioSource = GEt
-        SetDefaultStats(4.0f,10,1.5f,0.4f,2f,7.0f);
+        SetDefaultStats(4.0f,10,1.5f,0.8f,10f,7.0f);
         Icon = _shotgunIcon;
     }
 
     public override void Special(){}
     public override void Shoot()
     {
-        //Debug.Log("bithc");
         if(CurrentAmmo > 0)
         {
             RaycastHit hit;
@@ -73,23 +72,23 @@ public class Shotgun : Weapon
                 float yOffsett =  Random.Range(-BulletSpread, BulletSpread);
                 if(Physics.Raycast(Camera.main.ViewportPointToRay(new Vector3(0.5f + xOffsett, 0.5f + yOffsett,0.0f)),out hit, Range))
                 {
+                    //VFX bullet shot
                     //Vector3 startPos = new Vector3(PSPoint.position.x + xOffsett, PSPoint.position.y + yOffsett,0.0f);
                     SetLineRenderer(_shootingPS.GetComponent<LineRenderer>(),PSPoint,hit.point);
-                    GameObject bulletTrail;
+                    GameObject bulletTrail = Instantiate(_shootingPS,PSPoint.position,Quaternion.identity);
+                    Destroy(bulletTrail,0.15f);
 
-                    bulletTrail = GameObject.Instantiate(_shootingPS,PSPoint.position,Quaternion.identity);
-                    GameObject.Destroy(bulletTrail,0.15f);
-                    
-                    GameObject bulletImpact;
-                    bulletImpact = GameObject.Instantiate(_impactPS,hit.point + hit.normal * 0.01f, Quaternion.FromToRotation(Vector3.forward,-hit.normal));
-                    GameObject.Destroy(bulletImpact,0.15f);
+                    //Vfx bullet impact
+                    GameObject bulletImpact = Instantiate(_impactPS,hit.point + hit.normal * 0.01f, Quaternion.FromToRotation(Vector3.forward,-hit.normal));
+                    Destroy(bulletImpact,0.15f);
 
-                    if(hit.collider.CompareTag("Enemy"))
+                    EnemyLogic enemy = hit.collider.GetComponentInParent<EnemyLogic>();
+                    if(enemy != null)//hit.collider.transform.root.CompareTag("Enemy"))
                     {
                         float distanceToTarget = Vector3.Distance(PSPoint.position,hit.point);
-                    //float multiplier = _weaponController.generalUpgrades.damageMultiplier;
-                        Debug.Log($"DISTANCE: {distanceToTarget} || DAMAGE: {CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)}");
-                        //hit.collider.GetComponent<Enemy_Health>().EnemyDamaged(Damage);
+                        //float multiplier = _weaponController.generalUpgrades.damageMultiplier;
+                        //Debug.Log($"DISTANCE: {distanceToTarget} || DAMAGE: {CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)}");
+                        hit.collider.GetComponentInParent<Enemy_Health>().EnemyDamaged(Mathf.RoundToInt(CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)), hit);
                     }
                 }
             }
@@ -117,6 +116,4 @@ public class Shotgun : Weapon
             StartCoroutine(coroutine);
         }
     }
-
-
 }

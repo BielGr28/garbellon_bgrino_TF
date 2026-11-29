@@ -75,9 +75,10 @@ public abstract class Weapon : MonoBehaviour
         RaycastHit detectEnemy;
         if(Physics.Raycast(Camera.main.ViewportPointToRay(new Vector3(0.5f,0.5f,0.0f)),out detectEnemy, 100.0f))
         {
-            
+            EnemyLogic enemy = detectEnemy.collider.GetComponentInParent<EnemyLogic>();
             Image[] images =  Croshair.GetComponentsInParent<Image>();
-            if(detectEnemy.collider.CompareTag("Enemy"))
+
+            if(enemy != null)//detectEnemy.collider.transform.root.CompareTag("Enemy"))
             {
                 foreach (var img in images)
                 {
@@ -92,11 +93,12 @@ public abstract class Weapon : MonoBehaviour
                 }
             }
         }
+
+       
     }
 
     void Update()
     {
-        //Reset croshair to base state.
         RectTransform rect = Croshair.GetComponent<RectTransform>();
         
         Vector3 currentScale = rect.localScale;
@@ -104,19 +106,6 @@ public abstract class Weapon : MonoBehaviour
         currentScale.y = Mathf.Lerp(currentScale.y,1.0f,Precision * Time.fixedDeltaTime);
 
         rect.localScale = currentScale;
-    }    
-    public virtual void CroshairState(GameObject croshair)
-    {
-        RectTransform rect = croshair.GetComponent<RectTransform>();
-        Vector3 currecntScale = rect.localScale;
-
-        if(currecntScale.x < 4.0f)
-        {
-            currecntScale.x += Precision;
-            currecntScale.y += Precision;
-        }
-
-        rect.localScale = currecntScale;
     }
     public abstract void Shoot();
     //public abstract void Reload();
@@ -140,7 +129,17 @@ public abstract class Weapon : MonoBehaviour
         _weaponController.canReload = true;
     }
     public abstract void Special();
+    public virtual void CroshairState(GameObject croshair)
+    {
 
+        /*RectTransform rect = croshair.GetComponent<RectTransform>();
+        Vector3 currecntScale = rect.localScale;
+    
+        currecntScale.x += Precision;
+        currecntScale.y += Precision;
+
+        rect.localScale = currecntScale;*/
+    }
 
     public virtual void UpdateWeaponUI(int ammoUI)
     {

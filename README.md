@@ -1,10 +1,19 @@
-**Unity Version:** 6000.3.6f1
+# TFM 
 
-Para comprovar el correcto funcionamiento del proyecto hasta ahora se recomienda consultar los siguentes apartados:
+## PEC2
 
-- La escena con el movimiento, armamento y mejoras se encuentra en la carpeta _SCENES_ con el nombre _Playground_.
-- Todos los componentes de programación se encuentran en la carpeta _SCRIPTS_ --> _PLAYER_ las más importantes son las siguientes:
--   Movimiento: Se encuentra en la carpeta _CONTROLLER_
--   Armamento: Se encuentra en la carpeta _WEAPONS_
--   Mejoras: Las mejoras están divididas entre _scriptable objects_ y _scripts_ con su funcionamiento interno. Estan las dos en la carpeta _UPGRADES_
--   Experiéncia: La lógica del sistema de experiencia se encuentra en la carpeta _XP_
+>Versió del projecte: 6000.3.6f1 
+
+>Per aquesta entrega he classificat el meu contingut implementat al projecte fins al moment en 
+dues carpetes. Podem trobar aquestes en: Assets > ENEMIES & ECONOMY <br />
+Per poder accedir a l'entorn de prova, tenim l'escena dins de Asset > ENEMIES > Scenes i aquí trobarem l'escena de test.
+
+>Per al testing de la versió lliurada a la PEC2, s'ha implementat un spawner molt bàsic por poder fer proves de funcionament del dron kamikaze
+i els seus subsistemes relacionats.
+
+*nota: El projecte serà implementat amb el nou Input System. Únicament amb finalitats de testing s'ha afegit algunes accions
+(es mostren en consola en iniciar el joc) amb l'input vell (seran substituïdes).
+
+>Enllaç video explicacío PEC2 youtube: https://youtu.be/ZVBjf4965rg 
+
+©Germán Arbellón Aranda

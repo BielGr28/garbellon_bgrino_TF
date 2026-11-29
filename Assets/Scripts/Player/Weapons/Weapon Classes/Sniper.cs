@@ -25,6 +25,7 @@ public class Sniper : Weapon
 
     public Transform PSPoint;
     //[SerializeField] private GameObject _sniperCroshair;
+
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _sniperIcon;
     [SerializeField] private GameObject _sniperCroshair;
@@ -77,13 +78,15 @@ public class Sniper : Weapon
                 bulletImpact = GameObject.Instantiate(_impactPS,hit.point + hit.normal * 0.01f, Quaternion.FromToRotation(Vector3.forward,-hit.normal));
                 GameObject.Destroy(bulletImpact,0.15f);
 
-                if(hit.collider.gameObject.CompareTag("Enemy"))
+
+                EnemyLogic enemy = hit.collider.GetComponentInParent<EnemyLogic>();
+                if(enemy != null)//hit.collider.transform.root.CompareTag("Enemy"))
                 {
                     float distanceToTarget = Vector3.Distance(PSPoint.position,hit.point);
                     //float multiplier = _weaponController.generalUpgrades.damageMultiplier;
                     Debug.Log($"DISTANCE: {distanceToTarget} || DAMAGE: {CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)}");
                     
-                    //hit.collider.GetComponent<Enemy_Health>().EnemyDamaged(Damage);
+                    hit.collider.GetComponentInParent<Enemy_Health>().EnemyDamaged(Mathf.RoundToInt(CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)), hit);
                 }
                 //Debug.Log(Vector3.Distance(PSPoint.position,hit.point));
             }

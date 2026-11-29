@@ -2,46 +2,28 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class UpgradesManager : MonoBehaviour
-{   
-    [Header("XP UPGRADES COMPONENTS")]
-    //[SerializeField] private LevelXPManager _playerXp;
-    //[SerializeField] private ItemCardManager[] cards;
-    [SerializeField] PlayerXP_Script _playerXp;
+{
+    [SerializeField] private LevelXPManager _playerXp;
     public WeaponController weaponController;
     public PlayerController playerController;
     //public WeaponGeneralUpgrades weaponsGeneral;
     public UpgradesList upgradesList;
     public List<Upgrades> PlayerUpgrades;
 
-    public List<XPSO_Holder> UpgradesHolders;
-    [SerializeField] GameObject UpgradesUI;
+    [SerializeField] private ItemCardManager[] cards;
 
- 
 
     void Awake()
     {
         upgradesList = GameObject.FindGameObjectWithTag("UpgradesContainer").GetComponentInChildren<UpgradesList>();
-        _playerXp = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<PlayerXP_Script>();
+        _playerXp = GameObject.Find("LevelManager").GetComponentInChildren<LevelXPManager>();
         playerController = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<PlayerController>();
         weaponController = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>();
     }
-    /*
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
+    public void ChooseAbility(ItemCardManager choosenCard)
     {
-        
-    }*/
-
-    public void ChooseAbility(XPSO_Holder choosenCard /*ItemCardManager choosenCard*/)
-    {
-        Upgrades choosenUpgrade = choosenCard.upgrade;
-        //Upgrades choosenUpgrade = choosenCard.currentUpgrade;
+       Upgrades choosenUpgrade = choosenCard.currentUpgrade;
 
         switch(choosenUpgrade.upgradeType)
         {
@@ -59,27 +41,24 @@ public class UpgradesManager : MonoBehaviour
             break;
         }
 
-        UpgradesUI.SetActive(false); 
+        /*UpgradesUI.SetActive(false); 
 
         Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = false;
 
         Time.timeScale = 1.0f;
-        weaponController.canShoot = true;
+        weaponController.canShoot = true;*/
     }
 
     public void ShowUpgradesUI()
     {
         SetRandomUpgrade();
-        //PlayerUpgrades.Clear();
-        UpgradesUI.SetActive(true);
+        //UpgradesUI.SetActive(true);
     }
 
 
-
-
     //Choose between all upgrades available without repeating;
-    void SetRandomUpgrade()
+    public void SetRandomUpgrade()
     {
         //Create an editable List of upgrades.
         List<Upgrades> availableUpgrades = new List<Upgrades>();
@@ -98,29 +77,18 @@ public class UpgradesManager : MonoBehaviour
         {
             availableUpgrades.Add(PlayerUpgrades[i]);
         }
-
+        
         //Fill the UI elements with a random Upgrade.
-        for (var i = 0; i < UpgradesHolders.Count; i++)
+        for (var i = 0; i < cards.Length; i++)
         {
-            
-           // List<Upgrades> playerPossibleUpgrades =
             int randomUpgrade = Random.Range(0,availableUpgrades.Count-1);
-            //Debug.Log($"Available Upgrades: {availableUpgrades.Count} || Random Number {randomUpgrade}");
-            XPSO_Holder currentUpgrade =  UpgradesHolders[i];
+
             Upgrades upgradeItem = availableUpgrades[randomUpgrade];
 
-            //cards[i].InitializeCard(upgradeItem)
-            currentUpgrade.upgrade = upgradeItem;
-            currentUpgrade.upgradeTitle.text = upgradeItem.upgradeName;
-            currentUpgrade.upgradeDescription.text = upgradeItem.upgradeDescription;
-            //currentUpgrade.upgradeIcon = upgradeItem.upgradeIcon;
-
+            cards[i].InitializeCard(upgradeItem);
+            
             //Remove the chosen upgrade from the editable list to avoid repeating them.
             availableUpgrades.RemoveAt(randomUpgrade);
-            //Debug.Log("Upgrades Count: " + i);
         }
-    }    
-
-    
-    
+    }     
 }

@@ -8,9 +8,9 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private InputActionAsset _inputActions;
     private InputAction _debugAction;
     private PlayerController _playerController;
-    private PlayerXP_Script _playerXP;
     private WeaponController _weaponController;
     private CameraController _cameraController;
+    [SerializeField] private LevelXPManager _playerXP;
     [SerializeField] GameObject DeathPanel;
 
     [Header("PLAYER HEALTH ELEMENTS")]
@@ -30,7 +30,6 @@ public class PlayerHealth : MonoBehaviour
         Time.timeScale = 1.0f;
         _debugAction = InputSystem.actions.FindAction("Debugger");
         _playerController = GetComponent<PlayerController>();
-        _playerXP = GetComponent<PlayerXP_Script>();
         _cameraController = GetComponent<CameraController>();
         _weaponController = GetComponentInChildren<WeaponController>();
         UpdateUI();
@@ -152,18 +151,6 @@ public class PlayerHealth : MonoBehaviour
 
         switch(tag)
         {
-            case "Medkit":
-                float heal = other.gameObject.GetComponent<Medkit>().CalcultateHealingPoints(maxHealth);
-                GainHealth(heal);
-                GameObject.Destroy(other.gameObject);
-            break;
-
-            case "Shield":
-                float shield = other.gameObject.GetComponent<Shield>().CalcultateShieldPoints(maxHealth);
-                GainShield(shield);
-                GameObject.Destroy(other.gameObject);
-            break;
-
             case "StoreZone":
                 other.transform.GetComponentInChildren<ActivateShop>().SetShopItems();
             break;

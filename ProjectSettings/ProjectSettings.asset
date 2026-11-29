@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: DefaultCompany
+  companyName: GB
   productName: whitebox
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
@@ -927,7 +927,7 @@ PlayerSettings:
   qnxGraphicConfPath: 
   apiCompatibilityLevel: 6
   captureStartupLogs: {}
-  activeInputHandler: 1
+  activeInputHandler: 2
   windowsGamepadBackendHint: 0
   cloudProjectId: 4d22cc0d-c8b5-486c-adc9-dcdaf7d60ab6
   framebufferDepthMemorylessMode: 0

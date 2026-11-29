@@ -50,11 +50,10 @@ MonoBehaviour:
   playerController: {fileID: 0}
   upgradesList: {fileID: 0}
   PlayerUpgrades: []
-  UpgradesHolders:
+  cards:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  UpgradesUI: {fileID: 0}
 --- !u!114 &1683453703379131600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,7 +70,7 @@ MonoBehaviour:
   playerXP: {fileID: 0}
   playerController: {fileID: 0}
   weaponController: {fileID: 0}
-  ShopHolders:
+  cardsShop:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -81,4 +80,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 75277874a40d2ff41a4b30db7b712b95, type: 2}
   - {fileID: 11400000, guid: 1a219f357546f334188b8d6cbd3104cd, type: 2}
   weaponTierUp: {fileID: 11400000, guid: 53da82c5eabd5c645b6c9c3b2584dc8a, type: 2}
-  ShopUI: {fileID: 0}
