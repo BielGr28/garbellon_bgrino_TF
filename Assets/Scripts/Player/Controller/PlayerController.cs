@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -36,7 +37,7 @@ public class PlayerController : MonoBehaviour
     private CameraController _cameraController;
     public PlayerHealth _playerHealth;
     private float _speed;
-    private float _verticalVelocity;
+    public float _verticalVelocity;
     private float _slideVelocity;
     private Vector3 _slideDirection;
     private float _coyoteTimer;
@@ -45,8 +46,15 @@ public class PlayerController : MonoBehaviour
     public bool Grounded = true;
     public float GroundedOffset = -0.1f;
     public float GroundedRadius = 0.5f;
-    
     public LayerMask GroundLayers;
+
+    [Header("JUMP ON ENEMY")]
+    public float distance;
+    public float Offset;
+    bool SteppedOnEnemy;
+    public LayerMask EnemyHeadLayer;
+    public float StompDamage;
+  
 
 
 
@@ -88,7 +96,13 @@ public class PlayerController : MonoBehaviour
         Move();
         Jump();
         GroundCheck();
+        //StepedOnEnemy();
         Slide();
+    }
+
+    void FixedUpdate()
+    {
+       Testing();
     }
 
     //Tells us if the player is touching the ground or not.
@@ -241,7 +255,7 @@ public class PlayerController : MonoBehaviour
 
     void OnDrawGizmosSelected()
     {
-        Color groundedColor = new Color(0.0f,1.0f,0.0f,0.50f);
+       /*Color groundedColor = new Color(0.0f,1.0f,0.0f,0.50f);
         Color notGroundedColor = new Color(1.0f,0.0f,0.0f,0.50f);
 
         if(Grounded)
@@ -249,13 +263,47 @@ public class PlayerController : MonoBehaviour
         else
             Gizmos.color = notGroundedColor;    
 
-        Gizmos.DrawSphere(new Vector3(transform.position.x,transform.position.y - GroundedOffset, transform.position.z),GroundedRadius);
+        Gizmos.DrawSphere(new Vector3(transform.position.x,transform.position.y - GroundedOffset, transform.position.z),GroundedRadius);*/
+        Gizmos.color = Color.red;
+        Vector3 org = new Vector3(transform.position.x, transform.position.y - Offset, transform.position.z);
+        Gizmos.DrawWireSphere(org,GroundedRadius);
+
     }
 
 
-    void OnControllerColliderHit(ControllerColliderHit hit)
+    void StepedOnEnemy()
     {
-        
+        Vector3 groundCheckPos = new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z);
+        SteppedOnEnemy = Physics.CheckSphere(groundCheckPos, GroundedRadius, EnemyHeadLayer, QueryTriggerInteraction.Ignore);
+
+        if(SteppedOnEnemy)
+        {
+            Debug.Log("NIICE"); 
+            _verticalVelocity = Mathf.Sqrt(JumpHeight * -4f * Gravity);
+        } 
     }
 
+    void Testing()
+    {
+        RaycastHit hit;
+        Vector3 org = new Vector3(transform.position.x, transform.position.y - Offset, transform.position.z);
+       
+        if(Physics.SphereCast(org,GroundedRadius,transform.TransformDirection(Vector3.down),out hit, distance,EnemyHeadLayer))
+        {
+             Debug.Log(hit.collider.gameObject.name);
+            //if(hit.collider.gameObject.t)
+            _verticalVelocity = Mathf.Sqrt(JumpHeight * -4f * Gravity);
+            EnemyLogic enemy = hit.collider.GetComponentInParent<EnemyLogic>();
+            if(enemy != null)
+            {
+                hit.collider.GetComponentInParent<Enemy_Health>().EnemyDamaged(Mathf.RoundToInt(StompDamage), hit);
+            }
+        }
+
+       /* if(Physics.Raycast(org,transform.TransformDirection(Vector3.down),out hit,distance,EnemyHeadLayer))
+        {
+            Debug.Log(hit.collider.gameObject.name);
+            _verticalVelocity = Mathf.Sqrt(JumpHeight * -4f * Gravity);
+        }*/
+    }
 }

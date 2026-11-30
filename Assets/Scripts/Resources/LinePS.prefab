@@ -83,8 +83,8 @@ LineRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -18.186724, y: 0.79981124, z: 0.43916893}
-  - {x: -17.995148, y: -8.79142e-19, z: 1.9235184}
+  - {x: -29.859884, y: 1.7084137, z: 5.7631063}
+  - {x: -40.392025, y: 6.1203794, z: 12.557223}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1
