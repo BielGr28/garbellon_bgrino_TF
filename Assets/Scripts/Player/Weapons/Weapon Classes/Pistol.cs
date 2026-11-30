@@ -52,7 +52,7 @@ public class Pistol : Weapon
 
     void Awake()
     {
-        SetDefaultStats(4.0f,20,1.1f,0.5f,.02f,20.0f);
+        SetDefaultStats(4.0f,20,1.1f,.5f,.02f,20.0f);
         Icon = _pistolIcon;
     }
 
@@ -62,7 +62,7 @@ public class Pistol : Weapon
         return;
     }
 
-     public override void Shoot()
+    public override void Shoot()
     {
         if(CurrentAmmo > 0)
         {
@@ -106,11 +106,12 @@ public class Pistol : Weapon
         {
             Debug.Log("OUT OF AMMO");
             Reload();
-        }    
+        } 
     }
 
     public override void Reload()
     {
+        StopAllCoroutines();
         if(CurrentAmmo < TotalAmmo)
         {
             _animator.SetTrigger(AN_RELOAD);
@@ -120,4 +121,6 @@ public class Pistol : Weapon
             StartCoroutine(coroutine);
         }
     }
+
+
 }

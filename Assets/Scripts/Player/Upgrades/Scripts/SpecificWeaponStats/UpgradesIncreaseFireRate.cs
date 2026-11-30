@@ -4,7 +4,7 @@ using UnityEngine;
 public class UpgradesIncreaseFireRate : Upgrades
 {
 
-    [SerializeField] private float FRIncreasePercentage = 0.1f;
+    [SerializeField] private float FRIncreasePercentage;
 
     public override void UpgradeAllWeapons(WeaponController weaponController)
     {}
@@ -14,8 +14,7 @@ public class UpgradesIncreaseFireRate : Upgrades
         float value = upgradeWeapon.FireRate * FRIncreasePercentage;
 
         //Cut fire rate to maximum
-        upgradeWeapon.FireRate = Mathf.Max(0.05f, upgradeWeapon.FireRate - value);;
-
+        upgradeWeapon.FireRate = Mathf.Max(UPGRADES_LIMITS.MAX_FR, upgradeWeapon.FireRate - value);;
 
         Debug.Log(upgradeWeapon.FireRate);
     }

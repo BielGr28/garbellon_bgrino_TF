@@ -4,21 +4,25 @@ using UnityEngine;
 public class UpgradesIncrease_FR_DecreaseAMMO : Upgrades
 {
 
-    [SerializeField] private float FRIncreasePercentage = 0.5f;
-    [SerializeField] private float AMMODecreasePercentage = 0.75f;
+    [SerializeField] private float FRIncreasePercentage;
+    [SerializeField] private float AMMODecreasePercentage;
 
     public override void UpgradeAllWeapons(WeaponController weaponController)
     {}
 
     public override void UpgradeCurrentWeapon(Weapon upgradeWeapon)
-    {
-        upgradeWeapon.FireRate *= FRIncreasePercentage;
+    {   
+        //FIRERATE
+        float frValue = upgradeWeapon.FireRate * FRIncreasePercentage;
+        upgradeWeapon.FireRate = Mathf.Max(UPGRADES_LIMITS.MAX_FR, upgradeWeapon.FireRate - frValue);
 
+        //AMMO
         float totalAmmoValue = (float)upgradeWeapon.TotalAmmo;
         float currentAmmoPercentage = (float)upgradeWeapon.CurrentAmmo / totalAmmoValue; 
 
         totalAmmoValue *= AMMODecreasePercentage;
         float finalCurrentAmmo = totalAmmoValue * currentAmmoPercentage;
+
 
         upgradeWeapon.TotalAmmo = Mathf.RoundToInt(totalAmmoValue);
         upgradeWeapon.CurrentAmmo = Mathf.RoundToInt(finalCurrentAmmo);

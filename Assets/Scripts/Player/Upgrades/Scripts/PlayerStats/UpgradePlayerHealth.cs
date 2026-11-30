@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Upgrade", menuName = "Upgrade/Increase Max Health")]
 public class UpgradePlayerHealth : Upgrades
 {
-    [SerializeField] private float HealthIncrease = 1.15f;
+    [SerializeField] private float HealthIncrease;
 
     public override void UpgradeAllWeapons(WeaponController weaponController)
     {}

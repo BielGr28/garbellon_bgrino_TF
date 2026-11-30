@@ -2,15 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-/*public enum PlayerState
-{
-    IDLE,
-    MOVING,
-    CROUCHING,
-    SLIDING,
-    DIE
-}*/
-
 //Controls the player movement.
 public class PlayerController : MonoBehaviour
 {
@@ -259,46 +250,12 @@ public class PlayerController : MonoBehaviour
             Gizmos.color = notGroundedColor;    
 
         Gizmos.DrawSphere(new Vector3(transform.position.x,transform.position.y - GroundedOffset, transform.position.z),GroundedRadius);
-      
-       
     }
 
-    /*private void TryChangeState(PlayerState stateToChange)
+
+    void OnControllerColliderHit(ControllerColliderHit hit)
     {
-        if(CanChange(stateToChange))
-        {
-            Debug.Log($"PREVIOUS STATE: {CurrentState} || NEW STATE: {stateToChange}");
-            CurrentState = stateToChange; 
-        }
         
-        //if(currentState = PlayerState.IDLE)
     }
-
-    private bool CanChange(PlayerState newState)
-    {   
-        //Rules to Change between states
-        if(CurrentState == PlayerState.IDLE || CurrentState == PlayerState.WALKING)
-        {
-            if(newState == PlayerState.SLIDING) return false;
-        }
-
-        if(CurrentState == PlayerState.SPRINTING)
-        {
-            if(newState == PlayerState.CROUCHING) return false;
-        }
-
-        if(CurrentState == PlayerState.CROUCHING)
-        {
-            if(newState == PlayerState.SLIDING) return false;
-            if(newState == PlayerState.SPRINTING) return false;
-        }
-
-        if(CurrentState == PlayerState.SLIDING)
-        {
-            return true;
-        }
-
-        return true;
-    }*/
 
 }

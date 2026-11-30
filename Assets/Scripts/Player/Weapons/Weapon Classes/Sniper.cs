@@ -117,6 +117,7 @@ public class Sniper : Weapon
 
     public override void Reload()
     {
+        StopAllCoroutines();
         if(CurrentAmmo < TotalAmmo)
         {
             _animator.SetTrigger(AN_RELOAD);

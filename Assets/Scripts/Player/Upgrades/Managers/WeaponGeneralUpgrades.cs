@@ -119,12 +119,14 @@ public class WeaponGeneralUpgrades : MonoBehaviour
     public void AppplyMultipliers(Weapon weapon)
     {
         if(damageMultiplier > 0.0f)
+        {
             weapon.Damage *= damageMultiplier;
-
+        }
+            
         if(fireRateMultiplier > 0.0f)
         {
             float value = weapon.FireRate * fireRateMultiplier; 
-            weapon.FireRate = Mathf.Max(0.05f, weapon.FireRate - value);;
+            weapon.FireRate = Mathf.Max(UPGRADES_LIMITS.MAX_FR, weapon.FireRate - value);;
         }
 
         if(totalAmmoMultiplier > 0.0f)
@@ -140,7 +142,11 @@ public class WeaponGeneralUpgrades : MonoBehaviour
         }           
     }
 
-
+    public void ApplyEfectsOnRunTime()
+    {
+        
+    }
+    
 #region ESPECIAL EFFECTS
 
     #region DAMAGE EFFECTS
@@ -253,8 +259,6 @@ public class WeaponGeneralUpgrades : MonoBehaviour
             return baseDamage;
         }
     }
-
-
 
     public float Damage_Shotguns(float baseDamage, WeaponType weaponType)
     {

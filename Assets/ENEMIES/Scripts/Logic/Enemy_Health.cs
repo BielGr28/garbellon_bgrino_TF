@@ -49,6 +49,12 @@ public class Enemy_Health : MonoBehaviour
             ParticleSystem sparks = Instantiate(enemy.effects[1], hit.point, Quaternion.LookRotation(hit.normal));//transform.position, enemy.effects[1].transform.rotation);
             sparks.Play(); sparks.transform.SetParent(bin);
             Destroy(sparks.gameObject, 2f);
+
+            /*
+            ParticleSystem damageIndicator = Instantiate(enemy.effects[2],hit.point, Quaternion.entity);
+            damageIndicator.GetComponentInChildren<DamagePS_Logic>().SetDamage(damage);
+            damageIndicator.Play();
+            */
         }
     }
 #endregion Recieve damage

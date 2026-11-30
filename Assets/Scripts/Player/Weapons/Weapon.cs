@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public enum WeaponType
@@ -114,12 +114,14 @@ public abstract class Weapon : MonoBehaviour
 
     public virtual IEnumerator ShootingDelay(float delay)
     {
+       
         _weaponController.canShoot = false;
         yield return new WaitForSeconds(delay);
         _weaponController.canShoot = true;
     }
     public virtual IEnumerator ReloadingDelay(float delay)
     {
+        
         _weaponController.canShoot = false;
         _weaponController.canReload = false;
         yield return new WaitForSeconds(delay);

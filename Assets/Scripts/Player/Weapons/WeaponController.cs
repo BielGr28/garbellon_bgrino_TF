@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -60,21 +61,24 @@ public class WeaponController : MonoBehaviour
 
         SecondWeapon.SetActive(false);
 
+       
+
     }
 
     // Update is called once per frame
     void Update()
-    {
-        if(_shootAction.IsPressed() && canShoot)
-        {
-            weapon.Shoot();   
-        }
-        
+    {        
         if(_reloadAction.WasPressedThisFrame() && canReload)
-        {
+        {   
             weapon.Reload();
         }
 
+        if(_shootAction.IsPressed() && canShoot)
+        {   
+
+            weapon.Shoot(); 
+        }
+    
         if(_specialAction.WasPressedThisFrame())
         {
            weapon.Special();

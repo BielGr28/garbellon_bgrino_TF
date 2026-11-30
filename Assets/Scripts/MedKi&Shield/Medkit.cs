@@ -5,7 +5,7 @@ public class Medkit : MonoBehaviour
 {
     public float CalcultateHealingPoints(float maxPlayerHealth)
     {
-        float healthToGive = maxPlayerHealth * 0.05f;
+        float healthToGive = maxPlayerHealth * 0.1f;
         return healthToGive;
     }
 }

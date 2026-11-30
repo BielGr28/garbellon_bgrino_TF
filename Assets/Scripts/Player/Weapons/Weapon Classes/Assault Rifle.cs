@@ -108,6 +108,7 @@ public class AssaultRifle : Weapon
 
     public override void Reload()
     {
+        StopAllCoroutines();
         if(CurrentAmmo < TotalAmmo)
         {
             _animator.SetTrigger(AN_RELOAD);

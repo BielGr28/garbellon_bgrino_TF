@@ -33099,6 +33099,26 @@ PrefabInstance:
       propertyPath: 'cardsShop.Array.data[2]'
       value: 
       objectReference: {fileID: 1983380715}
+    - target: {fileID: 1683453703379131600, guid: 9d03a34e86ee66d4e8f5ebb3d962f8fc, type: 3}
+      propertyPath: WeaponsInShop.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1683453703379131600, guid: 9d03a34e86ee66d4e8f5ebb3d962f8fc, type: 3}
+      propertyPath: 'WeaponsInShop.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 1a219f357546f334188b8d6cbd3104cd, type: 2}
+    - target: {fileID: 1683453703379131600, guid: 9d03a34e86ee66d4e8f5ebb3d962f8fc, type: 3}
+      propertyPath: 'WeaponsInShop.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 75277874a40d2ff41a4b30db7b712b95, type: 2}
+    - target: {fileID: 1683453703379131600, guid: 9d03a34e86ee66d4e8f5ebb3d962f8fc, type: 3}
+      propertyPath: 'WeaponsInShop.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f73291b896e8f0549a349cecbc034178, type: 2}
+    - target: {fileID: 1683453703379131600, guid: 9d03a34e86ee66d4e8f5ebb3d962f8fc, type: 3}
+      propertyPath: 'WeaponsInShop.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 19afb0961434c264383299306264f986, type: 2}
     - target: {fileID: 4056564017342973894, guid: 9d03a34e86ee66d4e8f5ebb3d962f8fc, type: 3}
       propertyPath: 'cards.Array.data[0]'
       value: 
@@ -41318,6 +41338,10 @@ PrefabInstance:
     - target: {fileID: 7517304303726201375, guid: e18284c19b3b06f42b897bc98968e72e, type: 3}
       propertyPath: m_Name
       value: ShopTrigger
+      objectReference: {fileID: 0}
+    - target: {fileID: 7517304303726201375, guid: e18284c19b3b06f42b897bc98968e72e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8398621729013047431, guid: e18284c19b3b06f42b897bc98968e72e, type: 3}
       propertyPath: shopManager
@@ -92138,6 +92162,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1648302377383686952, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: MoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648302377383686952, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: JumpHeight
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648302377383686952, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: SprintSpeed
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2538491876245996445, guid: 5658f8382c7a6624592651767920e697, type: 3}
       propertyPath: _playerXP
       value: 
@@ -92195,7 +92231,9 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7792591777092933840, guid: 5658f8382c7a6624592651767920e697, type: 3}
+    - {fileID: 6279414442002200883, guid: 5658f8382c7a6624592651767920e697, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5658f8382c7a6624592651767920e697, type: 3}
