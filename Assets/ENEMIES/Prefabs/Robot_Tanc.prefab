@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7906392794489867290}
   m_Layer: 0
   m_Name: Hand_L_TargetRotation
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 4932501089967677612}
   m_Layer: 0
   m_Name: Elbow_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74,7 +74,7 @@ GameObject:
   - component: {fileID: 2772025230932424545}
   m_Layer: 0
   m_Name: Radius_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -105,7 +105,7 @@ GameObject:
   - component: {fileID: 3309609476822120010}
   m_Layer: 0
   m_Name: Armature.002
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,7 +137,7 @@ GameObject:
   - component: {fileID: 3067188589507948709}
   m_Layer: 0
   m_Name: Femur_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -169,7 +169,7 @@ GameObject:
   - component: {fileID: 2305937043757791839}
   m_Layer: 0
   m_Name: Femur_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -201,7 +201,7 @@ GameObject:
   - component: {fileID: 3275343485669726266}
   m_Layer: 0
   m_Name: Hip_joint_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -233,7 +233,7 @@ GameObject:
   - component: {fileID: 5507732854467407729}
   m_Layer: 0
   m_Name: Humerus_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -424,9 +424,10 @@ MonoBehaviour:
   audioSource: {fileID: 9074599068513651523}
   mesh: {fileID: 4994955385059188609}
   viewAngle: 220
+  hearingRange: 8
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   effects:
   - {fileID: 9040842186640271754, guid: 93c3d7c4f8ef94341a168eb5d02e9331, type: 3}
   - {fileID: 2611510148992489175, guid: 63a0f895662e6ab4fb65c53c68920c62, type: 3}
@@ -467,7 +468,7 @@ GameObject:
   - component: {fileID: 1716788267468753726}
   m_Layer: 0
   m_Name: Talus_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -501,7 +502,7 @@ GameObject:
   - component: {fileID: 8131330484191346799}
   m_Layer: 0
   m_Name: Tibia_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -567,7 +568,7 @@ GameObject:
   - component: {fileID: 1642381404869021523}
   m_Layer: 0
   m_Name: Hand_R_IK_movement_rotation
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -600,7 +601,7 @@ GameObject:
   - component: {fileID: 2327740090224210479}
   m_Layer: 0
   m_Name: Shear_top_outer
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -631,7 +632,7 @@ GameObject:
   - component: {fileID: 5177357351049816482}
   m_Layer: 0
   m_Name: Hammer_rear
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -662,7 +663,7 @@ GameObject:
   - component: {fileID: 4516815502027369260}
   m_Layer: 0
   m_Name: Leg_L_TargetRotation
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -693,7 +694,7 @@ GameObject:
   - component: {fileID: 73877085140238362}
   m_Layer: 0
   m_Name: Metatarsal_inner_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -724,7 +725,7 @@ GameObject:
   - component: {fileID: 2443752111474313354}
   m_Layer: 0
   m_Name: Spine1
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -756,7 +757,7 @@ GameObject:
   - component: {fileID: 3622440814233529208}
   m_Layer: 0
   m_Name: Metatarsal_outer_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -790,7 +791,7 @@ GameObject:
   - component: {fileID: 6818500993695704259}
   m_Layer: 0
   m_Name: Tank_mat_anim_v3
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -969,7 +970,7 @@ GameObject:
   - component: {fileID: 7687422371708490048}
   m_Layer: 0
   m_Name: Leg_R_TargetRotation
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1000,7 +1001,7 @@ GameObject:
   - component: {fileID: 946097719689214532}
   m_Layer: 0
   m_Name: Knee_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1032,7 +1033,7 @@ GameObject:
   - component: {fileID: 1636082424935494726}
   m_Layer: 0
   m_Name: Hip
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1070,7 +1071,7 @@ GameObject:
   - component: {fileID: 9155472195464924172}
   m_Layer: 0
   m_Name: HammerAttackCollider
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1109,8 +1110,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.009423001, y: 0.01947521, z: 0.0083478745}
-  m_Center: {x: 0.00029710244, y: 0.0006333073, z: -0.0003075777}
+  m_Size: {x: 0.009423001, y: 0.020618321, z: 0.0086370455}
+  m_Center: {x: 0.0002971023, y: 0.00067780016, z: -0.00045216276}
 --- !u!114 &9155472195464924172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1136,7 +1137,7 @@ GameObject:
   - component: {fileID: 7451078148624746645}
   m_Layer: 0
   m_Name: tanc_base_mesh
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1297,7 +1298,7 @@ GameObject:
   - component: {fileID: 1666400728065071156}
   m_Layer: 0
   m_Name: Shear_top_inner
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1328,7 +1329,7 @@ GameObject:
   - component: {fileID: 9015545803916885825}
   m_Layer: 0
   m_Name: Hand_L_IK_movement_rotation
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1362,7 +1363,7 @@ GameObject:
   - component: {fileID: 955250871628443489}
   m_Layer: 0
   m_Name: Spine2
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1397,7 +1398,7 @@ GameObject:
   - component: {fileID: 5207246581669262764}
   m_Layer: 0
   m_Name: Humerus_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1429,7 +1430,7 @@ GameObject:
   - component: {fileID: 8256543389598793961}
   m_Layer: 0
   m_Name: Shear_base_outer
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1461,7 +1462,7 @@ GameObject:
   - component: {fileID: 5253620623895647973}
   m_Layer: 0
   m_Name: Talus_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1495,7 +1496,7 @@ GameObject:
   - component: {fileID: 6938276188875735289}
   m_Layer: 0
   m_Name: Tibia_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1527,7 +1528,7 @@ GameObject:
   - component: {fileID: 4874189041963563039}
   m_Layer: 0
   m_Name: Metatarsal_outer_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1558,7 +1559,7 @@ GameObject:
   - component: {fileID: 7607213471810221933}
   m_Layer: 0
   m_Name: Shear_base_inner
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1590,7 +1591,7 @@ GameObject:
   - component: {fileID: 8830881718776298891}
   m_Layer: 0
   m_Name: Spine_joint
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1668,7 +1669,7 @@ GameObject:
   - component: {fileID: 7175910327944201944}
   m_Layer: 0
   m_Name: Radius_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1699,7 +1700,7 @@ GameObject:
   - component: {fileID: 7671495781947598295}
   m_Layer: 0
   m_Name: Knee_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1731,7 +1732,7 @@ GameObject:
   - component: {fileID: 7642840476108265174}
   m_Layer: 0
   m_Name: Metatarsal_inner_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1762,7 +1763,7 @@ GameObject:
   - component: {fileID: 5073405407426688776}
   m_Layer: 0
   m_Name: Foot_R_IK_movement_rotation
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1795,7 +1796,7 @@ GameObject:
   - component: {fileID: 3618410663139971189}
   m_Layer: 0
   m_Name: Hammer_front
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1826,7 +1827,7 @@ GameObject:
   - component: {fileID: 4348295231608042565}
   m_Layer: 0
   m_Name: Hip_joint_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1858,7 +1859,7 @@ GameObject:
   - component: {fileID: 5341801173814789710}
   m_Layer: 0
   m_Name: Foot_joint_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1889,7 +1890,7 @@ GameObject:
   - component: {fileID: 7997918940846735176}
   m_Layer: 0
   m_Name: Foot_joint_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1920,7 +1921,7 @@ GameObject:
   - component: {fileID: 7749429385489946192}
   m_Layer: 0
   m_Name: Elbow_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1952,7 +1953,7 @@ GameObject:
   - component: {fileID: 1761384574489176352}
   m_Layer: 0
   m_Name: Shoulder_joint_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1984,7 +1985,7 @@ GameObject:
   - component: {fileID: 8920674754496343888}
   m_Layer: 0
   m_Name: Calcaneus_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2060,7 +2061,7 @@ GameObject:
   - component: {fileID: 8866526666525462475}
   m_Layer: 0
   m_Name: Hip_IK_rotation
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2092,7 +2093,7 @@ GameObject:
   - component: {fileID: 5183128187762643718}
   m_Layer: 0
   m_Name: Shoulder_joint_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2124,7 +2125,7 @@ GameObject:
   - component: {fileID: 3310946247642504582}
   m_Layer: 0
   m_Name: Wrist_R
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2158,7 +2159,7 @@ GameObject:
   - component: {fileID: 9004328125015462435}
   m_Layer: 0
   m_Name: Hand_R_TargetRotation
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2189,7 +2190,7 @@ GameObject:
   - component: {fileID: 1321492725324766377}
   m_Layer: 0
   m_Name: Foot_L_IK_movement_rotation
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2222,7 +2223,7 @@ GameObject:
   - component: {fileID: 8732342717885625041}
   m_Layer: 0
   m_Name: Calcaneus_L
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

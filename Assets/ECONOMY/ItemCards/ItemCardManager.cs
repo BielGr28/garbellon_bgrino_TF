@@ -21,7 +21,6 @@ public class ItemCardManager : MonoBehaviour
     [SerializeField] private Sprite[] rarityPrefabs; //sprite container
     [HideInInspector] public Upgrades currentUpgrade;
     private LevelXPManager levelXP;
-    private StoreManager storeManager;
     public CardSource currentCardSource;
 
 
@@ -29,7 +28,6 @@ public class ItemCardManager : MonoBehaviour
     {
         interactButton = GetComponent<Button>();
         levelXP = GameObject.Find("LevelManager").GetComponent<LevelXPManager>();
-        storeManager = GameObject.Find("StoreManager").GetComponent<StoreManager>();
     }
 
     void Start()
@@ -39,10 +37,6 @@ public class ItemCardManager : MonoBehaviour
         {
             interactButton.onClick.AddListener(levelXP.CloseLvlUpMenu);
         }
-        /*else if(currentCardSource == CardSource.Shop)
-        {
-            interactButton.onClick.AddListener(storeManager.CloseStore);
-        }*/
     }
 
     public void InitializeCard(Upgrades data)
@@ -64,6 +58,16 @@ public class ItemCardManager : MonoBehaviour
         }
 
         UpdateRarityFrame();
+    }
+
+    public void OnItemPurchased() //Disable interaction on buy
+    {
+        interactButton.interactable = false;
+
+        icon.color = Color.gray;
+        title.color = Color.gray;
+        description.color = Color.gray;
+        cost.color = Color.gray;
     }
 
     private void UpdateRarityFrame()
@@ -91,5 +95,4 @@ public class ItemCardManager : MonoBehaviour
             break;
         }
     }
-
 }

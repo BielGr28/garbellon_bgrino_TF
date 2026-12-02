@@ -40,19 +40,13 @@ public class DropsType : MonoBehaviour
                 break;
                 
                 case Drop.Shield:
-                    //Debug.Log("<PICKED> Shield"); 
-                    Debug.Log("SEX: "+other);
-                   
                     float shield = gameObject.GetComponent<Shield>().CalcultateShieldPoints(other.GetComponent<PlayerHealth>().maxHealth);
                     other.GetComponent<PlayerHealth>().GainShield(shield);
 
                     Destroy(gameObject, 0.2f);
                 break;
 
-                case Drop.HealthKit:
-                    //Debug.Log("<PICKED> HealthKit"); 
-                    Debug.Log("SEX: "+other);
-                    
+                case Drop.HealthKit:                   
                     float heal = gameObject.GetComponent<Medkit>().CalcultateHealingPoints(other.GetComponent<PlayerHealth>().maxHealth);
                     other.GetComponent<PlayerHealth>().GainHealth(heal);
 

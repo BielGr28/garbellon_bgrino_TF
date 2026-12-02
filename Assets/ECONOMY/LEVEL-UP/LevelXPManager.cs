@@ -23,6 +23,7 @@ public class LevelXPManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI currentXPText;
     [SerializeField] private Slider gameXPSlider;
     [SerializeField] private Image crosshair;
+    [SerializeField] private GameObject sniperZoom;
 
 
     void Awake()
@@ -64,11 +65,9 @@ public class LevelXPManager : MonoBehaviour
         //Visual
         Debug.Log("Menu Opened!");
         levelMenu.SetActive(true);
-        playerCoinBanner.SetActive(false); 
-        playerXPBanner.SetActive(false);
-        crosshair.enabled = false;
-        playerHpBanner.SetActive(false); 
-        playerWeaponBanner.SetActive(false); 
+        playerCoinBanner.SetActive(false); playerXPBanner.SetActive(false);
+        playerHpBanner.SetActive(false); playerWeaponBanner.SetActive(false); 
+        crosshair.enabled = false;  sniperZoom.SetActive(false);
 
         //Logic
         Time.timeScale = 0f;
@@ -84,11 +83,9 @@ public class LevelXPManager : MonoBehaviour
         //Visual
         Debug.Log("Menu Closed!");
         levelMenu.SetActive(false);
-        playerCoinBanner.SetActive(true);
-        playerXPBanner.SetActive(true);
-        crosshair.enabled = true;
-        playerHpBanner.SetActive(true); 
-        playerWeaponBanner.SetActive(true); 
+        playerCoinBanner.SetActive(true); playerXPBanner.SetActive(true); 
+        playerHpBanner.SetActive(true); playerWeaponBanner.SetActive(true); 
+        crosshair.enabled = true; sniperZoom.SetActive(true);
 
         //Logic
         Time.timeScale = 1f;

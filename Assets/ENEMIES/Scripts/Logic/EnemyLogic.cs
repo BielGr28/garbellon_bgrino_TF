@@ -13,12 +13,14 @@ public abstract class EnemyLogic : MonoBehaviour
     public GameObject mesh;
     [Header ("Detection")]
     public float viewAngle = 120f;
+    public float hearingRange = 8f;  /*NEW*/
     public LayerMask obstacleLayer;
     [Header("Visuals")]
     public ParticleSystem[] effects;
     
     public float distanceToPlayer { get; private set; }
     public bool canSeePlayer  { get; private set; }
+    public bool canHearPlayer { get; private set; } /*NEW*/
     public bool isInAttackRange => distanceToPlayer <= stats.attackRange;    
 
 
@@ -37,6 +39,7 @@ public abstract class EnemyLogic : MonoBehaviour
     private void Update()
     {
         UpdateVision();
+        UpdateHearing();
     }
 
 
@@ -68,6 +71,12 @@ public abstract class EnemyLogic : MonoBehaviour
         }
     }
 
+    private void UpdateHearing() /*NEW*/
+    {
+        PlayerController pc = player.GetComponent<PlayerController>();
+
+        canHearPlayer = distanceToPlayer <= pc.CurrentNoiseLevel;
+    }
     private void OnDrawGizmosSelected() //Visual assist
     {
         if (Application.isPlaying)

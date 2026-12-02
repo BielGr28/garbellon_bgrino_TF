@@ -88,14 +88,13 @@ public class EnemyLogic_Android : EnemyLogic
 #region Attack 
     public void Shoot() //Called through animation event
     {
-        GameObject projectile = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
+        GameObject projectile = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation, bin);
 
         Vector3 predictedPos = Marksmanship();
         Vector3 shootDirection = (predictedPos - firePoint.position).normalized;
 
         projectile.transform.rotation = Quaternion.LookRotation(shootDirection);
         projectile.GetComponent<ProjectileLogic>().InitializeValues(stats.damage, shootDirection);
-        projectile.transform.SetParent(bin);
     }
     private Vector3 Marksmanship()
     {

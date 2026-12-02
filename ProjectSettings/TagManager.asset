@@ -15,6 +15,9 @@ TagManager:
   - UpgradesContainer
   - SniperZoom
   - bin
+  - HealthBox
+  - ShieldBox
+  - EventTrigger
   layers:
   - Default
   - TransparentFX

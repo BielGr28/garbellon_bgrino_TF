@@ -25,7 +25,6 @@ public class ProjectileLogic : MonoBehaviour
 
     private void OnTriggerEnter(Collider other) //COLISIONS
     {
-      
         if(other.CompareTag("Player"))
         {
             Debug.Log("Player Hitted!");
@@ -35,7 +34,7 @@ public class ProjectileLogic : MonoBehaviour
             
             Destroy(gameObject);
         }
-        else if(!other.CompareTag("Enemy"))
+        else if(!other.CompareTag("Player") && !other.CompareTag("Enemy") && !other.CompareTag("EventTrigger"))
         {
             //No hit player or Enemy -> wall hitted
             Destroy(gameObject);

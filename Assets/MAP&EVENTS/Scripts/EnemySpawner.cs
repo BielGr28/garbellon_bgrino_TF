@@ -23,6 +23,8 @@ public class EnemySpawner : MonoBehaviour
 
     [Header("Enemies")]
     [SerializeField] private List<EnemySpawnData> enemies;
+    [Header("Spawn VFX")]
+    [SerializeField] private GameObject spawnPortalVFX;
 
 
     #region Spawn Mode
@@ -57,15 +59,15 @@ public class EnemySpawner : MonoBehaviour
     private void SpawnRandomEnemy(List<EnemyLogic> spawnedEnemies)
     {
         EnemyLogic enemyPrefab = GetRandomEnemy();
-
-        if (enemyPrefab == null)
-            return;
-
         Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
 
-        EnemyLogic enemy = Instantiate(enemyPrefab, randomSpawnPoint.position, randomSpawnPoint.rotation);
+        //VFX portal
+        Instantiate(spawnPortalVFX, randomSpawnPoint.position, randomSpawnPoint.rotation);
 
-        enemy.transform.SetParent(bin);
+        //Enemy 
+        EnemyLogic enemy = Instantiate(enemyPrefab, randomSpawnPoint.position, randomSpawnPoint.rotation, bin); 
+        
+        //enemy.transform.SetParent(bin);
         spawnedEnemies.Add(enemy); //Adds enemy to list so it can be counted on events
     }
 

@@ -79,7 +79,7 @@ public class Enemy_Health : MonoBehaviour
     private IEnumerator DieRoutine(float timer)
     {
         //Drops
-            Loot(); Debug.Log("BASE LOOT");
+            Loot();
             RareDrops(); 
         
         //Disable
@@ -95,9 +95,9 @@ public class Enemy_Health : MonoBehaviour
         yield return new WaitForSeconds(timer);
         //VFX
             Vector3 vfxPos = transform.GetComponentInChildren<MeshCollider>().bounds.center;
-            ParticleSystem explosion = Instantiate(enemy.effects[0], vfxPos, Quaternion.identity);
+            ParticleSystem explosion = Instantiate(enemy.effects[0], vfxPos, Quaternion.identity, bin);
             explosion.Play(); explosion.transform.localScale *= 1.4f;
-            explosion.transform.SetParent(bin);
+            //explosion.transform.SetParent(bin);
 
         //SFX
             enemy.audioSource.PlayOneShot(audioExplosion);

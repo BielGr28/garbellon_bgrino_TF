@@ -19,7 +19,7 @@ public class Enemy_Data : MonoBehaviour
                 maxHealth = 100, 
                 damage = 10, 
                 speed = 6,
-                detectionRange = 20,
+                detectionRange = 25,
                 attackRange = 11,
                 XP = 6,
                 Coins = 2
@@ -33,7 +33,7 @@ public class Enemy_Data : MonoBehaviour
                 maxHealth = 200, 
                 damage = 10, 
                 speed = 4, 
-                detectionRange = 20,
+                detectionRange = 25,
                 attackRange = 2.5f,
                 XP = 10,
                 Coins = 3
@@ -47,7 +47,7 @@ public class Enemy_Data : MonoBehaviour
                 maxHealth = 50, 
                 damage = 15, 
                 speed = 15,
-                detectionRange = 20,
+                detectionRange = 25,
                 attackRange = 4,  
                 XP = 4,
                 Coins = 1              

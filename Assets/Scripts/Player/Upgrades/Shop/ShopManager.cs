@@ -89,7 +89,9 @@ public class ShopManager : MonoBehaviour
 
         if(resourceManager.TotalRunCoins() >= choosenUpgrade.shopCost)
         {
+            //ITEM BOUGHT SUCCESSFULLY
             resourceManager.ResetCoins(choosenUpgrade.shopCost);
+            choosenCard.OnItemPurchased();
             GameObject.Find("StoreManager").GetComponent<StoreManager>().CloseStore();
 
             switch(choosenUpgrade.upgradeType)

@@ -84,8 +84,8 @@ public class EnemyLogic_Tank : EnemyLogic
 
             PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
             playerHealth?.TakeDamage(stats.damage);
+            DisableAttackCollider(); //Disable attack once player damaged
         }
-        DisableAttackCollider();
     }
 
     public void EnableAttackCollider()

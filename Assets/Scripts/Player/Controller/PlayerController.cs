@@ -49,6 +49,7 @@ public class PlayerController : MonoBehaviour
     private float _slideVelocity;
     private Vector3 _slideDirection;
     private float _coyoteTimer;
+    public float CurrentNoiseLevel { get; private set; }
  
     [Header("GROUND CHECK")]
     public bool Grounded = true;

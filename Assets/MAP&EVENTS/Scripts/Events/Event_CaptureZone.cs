@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public class Event_CaptureZone : GameEvent
 {
     [Header("References")]
-    //[SerializeField] private EnemySpawner spawner;
     [SerializeField] private List<EnemySpawner> spawners;
     [SerializeField] private float spawnInterval = 2f;
     [SerializeField] private int startMaxEnemies = 6;
@@ -18,6 +17,9 @@ public class Event_CaptureZone : GameEvent
     [SerializeField] private float captureTime = 20f;
     private bool isPlayerInside;
     private float currentProgress;
+    [Header("VFX")]
+    [SerializeField] private GameObject captureAreaVFX;
+    private GameObject activeAreaVFX;
     [Header("UI")]
     [SerializeField] private Slider progressBar;
     [SerializeField] private TextMeshProUGUI progressText;
@@ -28,27 +30,30 @@ public class Event_CaptureZone : GameEvent
         base.StartEvent();
 
         currentProgress = 0;
-        spawnRoutine = StartCoroutine(CaptureSpawn());
 
+        activeAreaVFX = Instantiate(captureAreaVFX, transform.position, Quaternion.identity, transform);
+
+        spawnRoutine = StartCoroutine(CaptureSpawn());
         StartCoroutine(Capture());
     }
 
     private IEnumerator Capture()
     {
+        //UI
         progressBar.gameObject.SetActive(true); progressText.gameObject.SetActive(true);
 
         while (currentProgress < captureTime)
         {
+            //UI
             progressBar.value = currentProgress / captureTime;
             progressText.text = $"{progressBar.value * 100f:0}%";
 
             if (isPlayerInside)
             {
-                currentProgress += Time.deltaTime;
+                currentProgress += Time.deltaTime; 
             }
             else
             {
-
                 currentProgress -= Time.deltaTime/4;
                 currentProgress = Mathf.Clamp(currentProgress, 0, captureTime);
             }
@@ -61,16 +66,25 @@ public class Event_CaptureZone : GameEvent
             StopCoroutine(spawnRoutine);
         }
 
-        //"Kill" rest of enemies
+        //"Kill" event enemies + drop 1/2 loot
         foreach(EnemyLogic enemy in spawnedEnemies)
         {
             if(enemy != null)
             {
-                enemy.GetComponent<Enemy_Health>().Die();
+                Enemy_Stats stats = enemy.GetComponent<Enemy_Stats>();
+                stats.XP = Mathf.RoundToInt(stats.XP/2);
+                stats.Coins = Mathf.Max(1, Mathf.RoundToInt(stats.XP/2));
+                stats.currentHealth = 0;
+
+                /*enemy.GetComponent<Enemy_Stats>().currentHealth = 0; 
+                enemy.GetComponent<Enemy_Stats>().XP = Mathf.RoundToInt(enemy.GetComponent<Enemy_Stats>().XP/2);
+                enemy.GetComponent<Enemy_Stats>().Coins = Mathf.Max(1, Mathf.RoundToInt(enemy.GetComponent<Enemy_Stats>().Coins/2));*/
             }
         }
         spawnedEnemies.Clear();
+        Destroy(activeAreaVFX);
 
+        //UI
         progressBar.gameObject.SetActive(false); progressText.gameObject.SetActive(false);
 
         CompleteEvent();

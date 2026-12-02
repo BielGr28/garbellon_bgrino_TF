@@ -40,20 +40,11 @@ public class UpgradesManager : MonoBehaviour
                 choosenUpgrade.UpgradeAllWeapons(weaponController);
             break;
         }
-
-        /*UpgradesUI.SetActive(false); 
-
-        Cursor.lockState = CursorLockMode.Confined;
-        Cursor.visible = false;
-
-        Time.timeScale = 1.0f;
-        weaponController.canShoot = true;*/
     }
 
     public void ShowUpgradesUI()
     {
         SetRandomUpgrade();
-        //UpgradesUI.SetActive(true);
     }
 
 

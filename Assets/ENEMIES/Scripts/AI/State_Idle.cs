@@ -15,7 +15,7 @@ public class State_Idle : State
     {
         enemy.IdleLogic();
 
-        if(enemy.canSeePlayer)
+        if(enemy.canSeePlayer || enemy.canHearPlayer)
         {
             enemy.OnEnterChase();
             
