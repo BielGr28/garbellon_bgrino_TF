@@ -3,11 +3,12 @@ using UnityEngine;
 public class U_GetEspecialAbility : Upgrades
 {
 
-    [SerializeField] ESPECIALEFFECTS specialAbility;
+    [SerializeField] public ESPECIALEFFECTS specialAbility;
 
     public override void UpgradeAllWeapons(WeaponController weaponController)
     {
-       weaponController.generalUpgrades.playerEspecials.Add(specialAbility);
+       weaponController.generalUpgrades.playerSpecials.Add(specialAbility);
+       weaponController.generalUpgrades.UpdateSPIcons(upgradeIcon);
     }
 
     public override void UpgradeCurrentWeapon(Weapon upgradeWeapon)

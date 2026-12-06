@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 780c440d831f89e48be7fc3fb8e2a360, type: 3}
+  m_Name: U_IncreaseFireRate
+  m_EditorClassIdentifier: Assembly-CSharp::U_IncreaseWeaponsFireRate
+  upgradeName: Rush E
+  upgradeIcon: {fileID: 21300000, guid: 4488547959c855b48a1fd03ed7d1181b, type: 3}
+  upgradeDescription: Increase all weapons Fire Rate by 5%
+  upgradeType: 2
+  upgradeRarity: 1
+  unlockLevel: 2
+  shopCost: 5
+  FRIncrease: 0.05

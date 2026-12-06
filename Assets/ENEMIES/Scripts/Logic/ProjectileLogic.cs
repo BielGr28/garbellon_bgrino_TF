@@ -31,7 +31,7 @@ public class ProjectileLogic : MonoBehaviour
             Debug.Log("Player Hitted!");
 
             PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
-            playerHealth?.TakeDamage(projectileDamage);
+            playerHealth?.TakeDamage((float)projectileDamage);
             
             Destroy(gameObject);
         }

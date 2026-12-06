@@ -43,6 +43,7 @@ public class ShopManager : MonoBehaviour
         for(int i = 0; i < 2; i++)
         {
             int randomUpgrade = Random.Range(0,availableShopUpgrades.Count-1);
+            Debug.Log(randomUpgrade);
             Upgrades upgradeItem = availableShopUpgrades[randomUpgrade];
             ItemCardManager currentItem = cardsShop[i];
 
@@ -70,7 +71,7 @@ public class ShopManager : MonoBehaviour
         } 
         else
         {
-            if( weaponController.WeaponsList[1].GetComponentInChildren<Weapon>(true) != null &&
+            if(weaponController.WeaponsList[1].GetComponentInChildren<Weapon>(true) != null &&
                 selectedWeaponName.Equals(weaponController.WeaponsList[1].GetComponentInChildren<Weapon>(true).WeaponName))
             {
                 finalItem = weaponTierUp;

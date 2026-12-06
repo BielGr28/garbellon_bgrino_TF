@@ -8,27 +8,24 @@ public class Pistol : Weapon
     public override string WeaponName => "Pistol";
     public override float Damage {set;  get;}
     public override int TotalAmmo {set;  get;}
-
     public override int CurrentAmmo { set;  get;}
-
     public override float ReloadSpeed { set;  get;}
     public override float FireRate { set; get;}
-
     public override float Precision { set; get;}
+    public override float SpreadResetMultiplier {set; get;}
+    public override float CritChance {set; get;}
     public override float MaxDamageRange { set; get; }
+
     public override GameObject Croshair => GameObject.FindGameObjectWithTag("CrossHair");
-
-
     public override WeaponController _weaponController => GetComponentInParent<WeaponController>();
-
     public override Sprite Icon {set;get;}
-
     public override Animator _animator => GetComponent<Animator>();
-
     public override AudioSource _audioSource => GetComponent<AudioSource>();
-
     public Transform PSPoint;
 
+    [Space(10)]
+    public float currentSpread = 0.0f;
+    [Space(10)]
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _pistolIcon;
     [SerializeField] private Animator _pistolAnimator;
@@ -39,7 +36,9 @@ public class Pistol : Weapon
     [SerializeField] private AudioClip _shootingClip;
     [SerializeField] private AudioClip _reloadingClip;
 
-    /*public override void SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange)
+
+
+   /*public virtual void SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
     {
         Damage = damage;
         TotalAmmo = totalAmmo;
@@ -48,13 +47,51 @@ public class Pistol : Weapon
         FireRate = fireRate;
         Precision = precision;
         MaxDamageRange = maxRange;
+        CritChance = critChance;
     }*/
 
     void Awake()
     {
-        SetDefaultStats(4.0f,20,1.1f,.5f,.02f,20.0f);
+        //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
+
+        SetDefaultStats(4.0f,20,1.1f,.5f,.013f,30.0f,0.2f);
+        SpreadResetMultiplier = 0.3f;
         Icon = _pistolIcon;
     }
+
+    void Update()
+    {   
+        RectTransform rect = Croshair.GetComponent<RectTransform>(); 
+        Vector3 currentScale = rect.localScale;
+        //
+        if(currentSpread > 0.001f)
+        {
+            currentSpread = Mathf.Lerp(currentSpread, 0.0f,Time.deltaTime * SpreadResetMultiplier);
+            Debug.LogWarning(currentSpread);
+
+            currentScale.x = Mathf.Lerp(currentScale.x,1.0f,0.5f * Time.deltaTime);
+            currentScale.y = Mathf.Lerp(currentScale.y,1.0f,0.5f * Time.deltaTime);
+
+            rect.localScale = currentScale;
+        }
+        else
+        {
+            rect.localScale = new Vector3(1.0f,1.0f,1.0f);
+        }
+        
+    }
+
+
+    /*public override void CroshairState(GameObject croshair, float scaleMultiplier)
+    {
+       RectTransform rect = croshair.GetComponent<RectTransform>();
+        Vector3 currecntScale = rect.localScale;
+    
+        currecntScale.x += scaleMultiplier;
+        currecntScale.y += scaleMultiplier;
+
+        rect.localScale = currecntScale;
+    }*/
 
     //Not used in this weapon
     public override void Special()
@@ -72,10 +109,18 @@ public class Pistol : Weapon
            _audioSource.Play();
             
             _animator.SetTrigger(AN_SHOOT);
-            CroshairState(Croshair);
+            CroshairState(Croshair, 0.5f);
 
+            //Precision seria el maxim possible.
+            //Multiplicador comensaria a tot als 0.0f;
+            //Sumar 0.01 cada cop.
 
-            if(Physics.Raycast(Camera.main.ViewportPointToRay(new Vector3(0.5f,0.5f,0.0f)),out hit, Range))
+            currentSpread = Mathf.Min(Precision, currentSpread + 0.002f) ;
+
+            //float spreadOnShot = Mathf.Min(Precision, currentSpread);
+            float spreadX = Random.Range(-currentSpread,currentSpread);
+            float spreadY = Random.Range(-currentSpread,currentSpread);
+            if(Physics.Raycast(Camera.main.ViewportPointToRay(new Vector3(0.5f +spreadX,0.5f + spreadY,0.0f)),out hit, RANGE))
             {
                 //VFX bullet shot
                 SetLineRenderer(_shootingPS.GetComponent<LineRenderer>(),PSPoint,hit.point);
@@ -114,6 +159,7 @@ public class Pistol : Weapon
         StopAllCoroutines();
         if(CurrentAmmo < TotalAmmo)
         {
+            currentSpread = 0.0f;
             _animator.SetTrigger(AN_RELOAD);
             _audioSource.clip = _reloadingClip;
             _audioSource.Play();

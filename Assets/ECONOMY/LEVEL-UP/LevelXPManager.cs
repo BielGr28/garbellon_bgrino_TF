@@ -22,7 +22,7 @@ public class LevelXPManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI currentLvlText;
     [SerializeField] private TextMeshProUGUI currentXPText;
     [SerializeField] private Slider gameXPSlider;
-    [SerializeField] private Image crosshair;
+    [SerializeField] private GameObject crosshair;
 
 
     void Awake()
@@ -66,7 +66,14 @@ public class LevelXPManager : MonoBehaviour
         levelMenu.SetActive(true);
         playerCoinBanner.SetActive(false); 
         playerXPBanner.SetActive(false);
-        crosshair.enabled = false;
+
+        Image[] images =  crosshair.GetComponentsInParent<Image>();
+        foreach (Image img in images)
+        {
+            img.enabled = false;
+        }    
+
+        //crosshair.enabled = false;
         playerHpBanner.SetActive(false); 
         playerWeaponBanner.SetActive(false); 
 
@@ -86,7 +93,14 @@ public class LevelXPManager : MonoBehaviour
         levelMenu.SetActive(false);
         playerCoinBanner.SetActive(true);
         playerXPBanner.SetActive(true);
-        crosshair.enabled = true;
+
+        Image[] images =  crosshair.GetComponentsInParent<Image>();
+        foreach (Image img in images)
+        {
+            img.enabled = true;
+        }
+
+       // crosshair.enabled = true;
         playerHpBanner.SetActive(true); 
         playerWeaponBanner.SetActive(true); 
 

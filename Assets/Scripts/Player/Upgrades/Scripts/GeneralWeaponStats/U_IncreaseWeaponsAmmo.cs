@@ -9,13 +9,14 @@ public class U_IncreaseWeaponsAmmo : Upgrades
     {   
 
         if(weaponController.generalUpgrades.totalAmmoMultiplier > 0.0f)
-        {
-            weaponController.generalUpgrades.totalAmmoMultiplier *= AMMOIncrease;
+        { 
+            weaponController.generalUpgrades.totalAmmoMultiplier += AMMOIncrease;
         }
         else
         {
             weaponController.generalUpgrades.totalAmmoMultiplier = AMMOIncrease;
         }
+
 
         weaponController.UpdateAllWeaponsStats();
         

@@ -18,5 +18,5 @@ MonoBehaviour:
   upgradeType: 2
   upgradeRarity: 1
   unlockLevel: 1
-  shopCost: 0
-  AMMOIncrease: 1.1
+  shopCost: 5
+  AMMOIncrease: 0.1

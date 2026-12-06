@@ -14,16 +14,17 @@ public class WeaponController : MonoBehaviour
     private InputAction _switchAction;
     private InputAction _debugAction;
 
-    public bool isAimming;
-    public bool canShoot;
-    public bool canReload;
-
+    [Header("WEAPONS COMPONENTS")]
     public Weapon weapon;
     public WeaponGeneralUpgrades generalUpgrades;
 
     public GameObject[] WeaponsList = new GameObject[2];
     public GameObject CurrentWeapon;
     public GameObject SecondWeapon;
+    public bool isAimming;
+    public bool canShoot;
+    public bool canReload;
+
 
     [Header("WEAPONS UI")]
     public TextMeshProUGUI _gunAmmo; 
@@ -52,8 +53,6 @@ public class WeaponController : MonoBehaviour
 
         weapon = CurrentWeapon.GetComponentInChildren<Weapon>();
         gunCroshair = weapon.Croshair;
-
-        //Debug.Log($"Current Waepon: {weapon} // Second Weapon: {SecondWeapon.GetComponentInChildren<Weapon>()}");
 
         UpdateAllWeaponsStats();
 
@@ -85,8 +84,9 @@ public class WeaponController : MonoBehaviour
         }
 
         if(_switchAction.WasPressedThisFrame() && WeaponsList[1].GetComponentInChildren<Weapon>(true) != null)
-        {
-            ChangeWeapons(CurrentWeapon,SecondWeapon);
+        {   
+            if(!isAimming)
+                StartCoroutine(ChangeCoroutine(CurrentWeapon,SecondWeapon));
         }
 
         if(_debugAction.WasPressedThisFrame())
@@ -95,6 +95,27 @@ public class WeaponController : MonoBehaviour
         }
     }
 
+    public IEnumerator ChangeCoroutine(GameObject current, GameObject newWeapon)
+    {
+        weapon._animator.SetTrigger("Change");
+        //Cant really get animation timing correctly, so opted for Pure Number.       
+        yield return new WaitForSeconds(0.35f);
+        current.SetActive(false);
+        newWeapon.SetActive(true);
+
+        WeaponsList[0] = newWeapon;
+        WeaponsList[1] = current;
+
+        CurrentWeapon = WeaponsList[0];
+        SecondWeapon = WeaponsList[1];
+
+        weapon = newWeapon.GetComponentInChildren<Weapon>();
+
+        UpdateUI();
+        weapon.UpdateWeaponUI(weapon.CurrentAmmo);
+        canShoot = true;
+        canReload = true;
+    }
     public void ChangeWeapons(GameObject current, GameObject newWeapon)
     {
         current.SetActive(false);
@@ -119,7 +140,7 @@ public class WeaponController : MonoBehaviour
         currentIcon.sprite = weapon.Icon;
         if(WeaponsList[1].GetComponentInChildren<Weapon>(true) != null)
         { 
-            Debug.Log("has second weapon");
+            //Debug.Log("has second weapon");
             secondIcon.GetComponentInParent<RawImage>().enabled = true;
             secondIcon.enabled = true;
             secondIcon.sprite = WeaponsList[1].GetComponentInChildren<Weapon>().Icon;

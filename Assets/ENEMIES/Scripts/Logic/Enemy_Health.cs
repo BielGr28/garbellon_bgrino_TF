@@ -7,6 +7,7 @@ public class Enemy_Health : MonoBehaviour
     private EnemyLogic enemy;
     private LayerMask groundLayer;
     [SerializeField] private Transform bin;
+    [SerializeField] private GameObject floatingTextPrefab;
 
     [Header("Drops")]
     [SerializeField] private GameObject[] prefabs; //0-xp > 1-coin
@@ -42,7 +43,8 @@ public class Enemy_Health : MonoBehaviour
     {
         if (stats.currentHealth > 0) //DAMAGED
         {
-            Debug.Log($"{gameObject.name} recibió {damage} de daño");
+           // Debug.Log($"{gameObject.name} recibió {damage} de daño");
+           // Debug.Log($"{gameObject.name} vida {stats.currentHealth}");
             stats.currentHealth -= damage;
 
             //VFX sparks
@@ -50,11 +52,11 @@ public class Enemy_Health : MonoBehaviour
             sparks.Play(); sparks.transform.SetParent(bin);
             Destroy(sparks.gameObject, 2f);
 
-            /*
-            ParticleSystem damageIndicator = Instantiate(enemy.effects[2],hit.point, Quaternion.entity);
-            damageIndicator.GetComponentInChildren<DamagePS_Logic>().SetDamage(damage);
-            damageIndicator.Play();
-            */
+            
+            GameObject damageIndicator = Instantiate(floatingTextPrefab,hit.point,Quaternion.LookRotation(Camera.main.transform.forward),bin);
+            damageIndicator.GetComponentInChildren<TextMesh>().text = damage.ToString();
+            Destroy(damageIndicator.gameObject, 2f);
+            
         }
     }
 #endregion Recieve damage

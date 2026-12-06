@@ -16,7 +16,9 @@ public class PlayerHealth : MonoBehaviour
     [Header("PLAYER HEALTH ELEMENTS")]
     public float currentHealth;
     public float maxHealth;
-    [SerializeField] Image healthBar;
+    public float lerpHealthTimer;
+    [SerializeField] Image healthBarFr;
+    [SerializeField] Image healhtBarBck;
     [SerializeField] TextMeshProUGUI healthText;
 
     [Header("PLAYER SHIELD ELEMENTS")]
@@ -36,10 +38,15 @@ public class PlayerHealth : MonoBehaviour
     } 
     void Update()
     {
-       /* if(_debugAction.WasPressedThisFrame())
+        if(_debugAction.WasPressedThisFrame())
         {
-            TakeDamage(maxHealth);
-        }*/
+            //TakeDamage(66);
+        }
+
+        if(Input.GetKeyDown(KeyCode.M))
+        {
+            GainShield(10.0f);
+        }
 
     }
     public void TakeDamage(float damage)
@@ -88,12 +95,26 @@ public class PlayerHealth : MonoBehaviour
         UpdateUI();
     }
 
+    public void HealthUIModify()
+    {
+        float fillFront = healthBarFr.fillAmount;
+        float fillBack = healhtBarBck.fillAmount;
+        float health = currentHealth / maxHealth;
+
+        if(fillBack > health)
+        {
+            healthBarFr.fillAmount = health;
+            healhtBarBck.color = Color.red;
+            lerpHealthTimer += Time.deltaTime;
+            healhtBarBck.fillAmount = Mathf.Lerp(fillBack,health,lerpHealthTimer);
+        }
+    }
     public void UpdateUI()
     {
         string healthString = $"{Mathf.RoundToInt(currentHealth)} / {Mathf.RoundToInt(maxHealth)}";
         healthText.text = healthString;
-        healthBar.color = HealthBarColor(currentHealth);
-        healthBar.fillAmount = currentHealth/maxHealth;
+        healthBarFr.color = HealthBarColor(currentHealth);
+        healthBarFr.fillAmount = currentHealth/maxHealth;
 
         if(currentShield > 0.0f)
         {

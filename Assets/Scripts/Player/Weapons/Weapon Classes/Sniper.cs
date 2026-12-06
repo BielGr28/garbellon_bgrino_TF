@@ -15,7 +15,9 @@ public class Sniper : Weapon
     public override float ReloadSpeed { get; set; }
     public override float FireRate { get; set; }
     public override float Precision { get; set; }
+    public override float SpreadResetMultiplier {set; get;}
     public override float MaxDamageRange { get; set; }
+    public override float CritChance {set; get;}
     public override WeaponController _weaponController => GetComponentInParent<WeaponController>();
     public override GameObject Croshair => GameObject.FindGameObjectWithTag("CrossHair");
     public override Animator _animator => GetComponent<Animator>();
@@ -35,7 +37,7 @@ public class Sniper : Weapon
     [SerializeField] private AudioClip _shootingClip;
     [SerializeField] private AudioClip _reloadingClip;
 
-    /*public override void SetDefaultStats(float damage,int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange)
+    /*public virtual void SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
     {
         Damage = damage;
         TotalAmmo = totalAmmo;
@@ -44,15 +46,16 @@ public class Sniper : Weapon
         FireRate = fireRate;
         Precision = precision;
         MaxDamageRange = maxRange;
+        CritChance = critChance;
     }*/
 
     void Awake()
     {
         _sniperCroshair = GameObject.FindGameObjectWithTag("SniperZoom").transform.gameObject;
-        SetDefaultStats(20.0f,5,1.5f,1.0f,2f, Range);
+        //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
+        SetDefaultStats(20.0f,5,1.5f,1.0f,0.002f, 40.0f,0.5f);
         Icon = _sniperIcon;
-        //Debug.Log("ICOOON")
-;    }
+    }
 
     public override void Shoot()
     {
@@ -64,9 +67,9 @@ public class Sniper : Weapon
             _audioSource.Play();
 
            _animator.SetTrigger(AN_SHOOT);
-            CroshairState(Croshair);
+            //CroshairState(Croshair);
 
-            if(Physics.Raycast(Camera.main.ViewportPointToRay(new Vector3(0.5f,0.5f,0.0f)),out hit, Range))
+            if(Physics.Raycast(Camera.main.ViewportPointToRay(new Vector3(0.5f,0.5f,0.0f)),out hit, RANGE))
             {
 
                 SetLineRenderer(_shootingPS.GetComponent<LineRenderer>(),PSPoint,hit.point);
@@ -107,6 +110,13 @@ public class Sniper : Weapon
         
        _sniperCroshair.GetComponentInChildren<Image>().enabled = !_sniperCroshair.GetComponentInChildren<Image>().enabled;
        //Croshair.SetActive(!Croshair.activeSelf);
+       Image[] images =  Croshair.GetComponentsInParent<Image>();
+       foreach (Image img in images)
+       {
+         img.enabled = !img.enabled;
+       }
+
+       //Activate/Deactivate Sniper Mesh
        MeshRenderer[] renderers = GetComponentsInChildren<MeshRenderer>();
        foreach (var render in renderers)
        {

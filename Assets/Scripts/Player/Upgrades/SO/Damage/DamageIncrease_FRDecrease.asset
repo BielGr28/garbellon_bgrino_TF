@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a471eeb87b5094740925be0ecc1431fd, type: 3}
+  m_Name: DamageIncrease_FRDecrease
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeIncreaseDamage_DecreaseFR
+  upgradeName: Slow and Steady
+  upgradeIcon: {fileID: 21300000, guid: 184ef1da589d13248bb85b100853f228, type: 3}
+  upgradeDescription: Doubles damage, halves Fire Rate
+  upgradeType: 1
+  upgradeRarity: 3
+  unlockLevel: 4
+  shopCost: 10
+  DamageIncrease: 2
+  FRDecrease: 0.5

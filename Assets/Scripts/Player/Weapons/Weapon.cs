@@ -23,19 +23,23 @@ public abstract class Weapon : MonoBehaviour
     public abstract float ReloadSpeed {set; get;}
     public abstract float FireRate {set; get;}
     public abstract float Precision {set; get;}
-    protected float Range = 50.0f;
+    public abstract float SpreadResetMultiplier {set; get;}
+    public abstract float CritChance{set; get;}
+    public const float RANGE = 50.0f;
     public abstract float MaxDamageRange {set; get;}
     private const float MAXDISTANCEDAMAGE = 0.8f;
-
+    public const float MAX_CRITCHANCE = 1.0f;
+    public const float CRIT_MULTIPLIER = 1.5f;
     public abstract Animator _animator{get;}
     public abstract AudioSource _audioSource {get;}
     public const string AN_SHOOT = "Shoot";
     public const string AN_RELOAD = "Reload";
     public const string AN_SPRINTING = "IsSprinting";
     public const string AN_GROUNDED = "IsGrounded";
+    
 
     //Sets weapon's base stats.
-    public virtual void SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange)
+    public virtual void SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
     {
         Damage = damage;
         TotalAmmo = totalAmmo;
@@ -44,30 +48,51 @@ public abstract class Weapon : MonoBehaviour
         FireRate = fireRate;
         Precision = precision;
         MaxDamageRange = maxRange;
+        CritChance = critChance;
     }
     public virtual float CalculateDamage(float hitDistance, WeaponGeneralUpgrades generalUpgrades )
-    {
+    { 
+        Debug.Log(hitDistance); 
         //Damage Applying Efects
-        float damageWithEffects = generalUpgrades.ApplyEspecialEffects(this,hitDistance);
-       
+        float damageWithEffects = generalUpgrades.ApplySpecialEffects(this,hitDistance);
         ESPECIALEFFECTS ignoreDistance = ESPECIALEFFECTS.FURTHERMAXDISTANCE;
+
+        //Float used to output final damage.
+        float outputDamage;
         
-        if(generalUpgrades.playerEspecials.Contains(ignoreDistance))
+        //Check distance to target condition.
+        if(generalUpgrades.playerSpecials.Contains(ignoreDistance))
         {
-            return damageWithEffects;
+            outputDamage = damageWithEffects;
         }
         else
         {
             if(hitDistance <= MaxDamageRange)
             {
-                return damageWithEffects;
+                outputDamage = damageWithEffects;
             }
             else
             {
-                float outputDamage = damageWithEffects * MAXDISTANCEDAMAGE;
-                return outputDamage;
+                outputDamage = damageWithEffects * MAXDISTANCEDAMAGE;
             }
-        }        
+        }
+        
+        //Random number to check if damage crits or no.
+        float critRnd = Random.Range(0.01f,MAX_CRITCHANCE);
+
+        //Check for crit chance.
+        if(critRnd <= CritChance)
+        {
+            outputDamage *= CRIT_MULTIPLIER;
+            Debug.Log("CRITICAL");
+            return outputDamage;
+        }
+        else
+        {
+            return outputDamage;
+        }
+
+                      
     }
 
     void FixedUpdate()
@@ -97,16 +122,26 @@ public abstract class Weapon : MonoBehaviour
        
     }
 
-    void Update()
+    /*void Update()
     {
-        RectTransform rect = Croshair.GetComponent<RectTransform>();
-        
+        RectTransform rect = Croshair.GetComponent<RectTransform>(); 
         Vector3 currentScale = rect.localScale;
-        currentScale.x = Mathf.Lerp(currentScale.x,1.0f,Precision * Time.fixedDeltaTime);
-        currentScale.y = Mathf.Lerp(currentScale.y,1.0f,Precision * Time.fixedDeltaTime);
+        //
+        if(currentSpread > 0.001f)
+        {
+            currentSpread = Mathf.Lerp(currentSpread, 0.0f,Time.deltaTime * SpreadResetMultiplier);
+            Debug.LogWarning(currentSpread);
 
-        rect.localScale = currentScale;
-    }
+            currentScale.x = Mathf.Lerp(currentScale.x,1.0f,0.5f * Time.deltaTime);
+            currentScale.y = Mathf.Lerp(currentScale.y,1.0f,0.5f * Time.deltaTime);
+
+            rect.localScale = currentScale;
+        }
+        else
+        {
+            rect.localScale = new Vector3(1.0f,1.0f,1.0f);
+        }
+    }*/
     public abstract void Shoot();
     //public abstract void Reload();
 
@@ -131,16 +166,15 @@ public abstract class Weapon : MonoBehaviour
         _weaponController.canReload = true;
     }
     public abstract void Special();
-    public virtual void CroshairState(GameObject croshair)
+    public virtual void CroshairState(GameObject croshair, float scaleMultiplier)
     {
-
-        /*RectTransform rect = croshair.GetComponent<RectTransform>();
+        RectTransform rect = croshair.GetComponent<RectTransform>();
         Vector3 currecntScale = rect.localScale;
     
         currecntScale.x += Precision;
         currecntScale.y += Precision;
 
-        rect.localScale = currecntScale;*/
+        rect.localScale = currecntScale;
     }
 
     public virtual void UpdateWeaponUI(int ammoUI)

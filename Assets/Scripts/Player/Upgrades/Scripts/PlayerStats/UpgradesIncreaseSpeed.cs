@@ -15,8 +15,8 @@ public class UpgradesIncreaseSpeed : Upgrades
         float walkValue = playerController.MoveSpeed * SpeedIncrease;
         float sprintValue = playerController.SprintSpeed * SpeedIncrease;
 
-        playerController.MoveSpeed = Mathf.Max(UPGRADES_LIMITS.MAX_WALK, playerController.MoveSpeed + walkValue);
-        playerController.SprintSpeed = Mathf.Max(UPGRADES_LIMITS.MAX_SPRINT, playerController.SprintSpeed + sprintValue);
+        playerController.MoveSpeed = Mathf.Min(UPGRADES_LIMITS.MAX_WALK, playerController.MoveSpeed + walkValue);
+        playerController.SprintSpeed = Mathf.Min(UPGRADES_LIMITS.MAX_SPRINT, playerController.SprintSpeed + sprintValue);
 
         Debug.Log(playerController.MoveSpeed + " / " + playerController.SprintSpeed);
     }

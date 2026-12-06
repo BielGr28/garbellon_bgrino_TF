@@ -14,7 +14,7 @@ public class UpgradesIncreaseJump : Upgrades
     public override void UpgradePlayer(PlayerController playerController)
     {
         float value = playerController.JumpHeight * JumpIncrease;
-        playerController.JumpHeight = Mathf.Max(UPGRADES_LIMITS.MAX_JUMP, playerController.JumpHeight + value);
+        playerController.JumpHeight = Mathf.Min(UPGRADES_LIMITS.MAX_JUMP, playerController.JumpHeight + value);
         Debug.Log(playerController.JumpHeight);
     }
 }

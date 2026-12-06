@@ -11,7 +11,7 @@ public class StoreManager : MonoBehaviour
     [Header("General Refs")]
     [SerializeField] private GameObject storeMenu;
     public static bool isStoreOpened;
-    [SerializeField] private Image crosshair;
+    [SerializeField] private GameObject crosshair;
     [SerializeField] private GameObject playerHpBanner;
     [SerializeField] private GameObject playerWeaponBanner;
 
@@ -45,7 +45,14 @@ public class StoreManager : MonoBehaviour
         isStoreOpened = true;
         playerCoinBanner.SetActive(false); 
         playerXPBanner.SetActive(false);
-        crosshair.enabled = false;
+
+        Image[] images =  crosshair.GetComponentsInParent<Image>();
+        foreach (Image img in images)
+        {
+            img.enabled = false;
+        }    
+
+        //crosshair.enabled = false;
         playerHpBanner.SetActive(false); 
         playerWeaponBanner.SetActive(false); 
 
@@ -66,7 +73,14 @@ public class StoreManager : MonoBehaviour
         isStoreOpened = false;
         playerCoinBanner.SetActive(true);
         playerXPBanner.SetActive(true);
-        crosshair.enabled = true;
+
+        Image[] images =  crosshair.GetComponentsInParent<Image>();
+        foreach (Image img in images)
+        {
+            img.enabled = true;
+        }   
+
+        //crosshair.enabled = true;
         playerHpBanner.SetActive(true); 
         playerWeaponBanner.SetActive(true); 
 

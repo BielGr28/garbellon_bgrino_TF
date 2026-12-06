@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,68 +5,57 @@ using UnityEngine.InputSystem;
 //Controls the player movement.
 public class PlayerController : MonoBehaviour
 {
+    //Player components.
+    private CharacterController _controller;
+    private CameraController _cameraController;
+    public PlayerHealth _playerHealth;
+
+
     [Header("PLAYER INPUTS")]
-    [SerializeField] private InputActionAsset _inputActions;
+    [SerializeField] InputActionAsset _inputActions;
     private InputAction _moveAction;
     private InputAction _sprintAction;
     private InputAction _jumpAction;
     private InputAction _crouchAction;
 
-    [Header("PLAYER STATS")]
+    [Header("PLAYER MOVEMENT STATS")]
     public float MoveSpeed;
     public float SprintSpeed;
-    public float SlideSpeed;
-    public float SpeedChange;
-    //private PlayerState CurrentState{get;set;} = PlayerState.IDLE;
+    private float _speed;
+
+    [Header("PLAYER SLIDE STATS")]
     public bool Crouching = false;
     public float CrouchingHeigth;
     public bool Sliding  = false;
     public float SlideDamping;
-    public float JumpHeight;
-    public float Gravity;
-
-    [Space(10)]
-    public float JumpBuffer;
-    public float CoyoteTime;
-    public float SlideTime;
-    public float FallTime;
-
-
-    private CharacterController _controller;
-    private CameraController _cameraController;
-    public PlayerHealth _playerHealth;
-    private float _speed;
-    public float _verticalVelocity;
     private float _slideVelocity;
     private Vector3 _slideDirection;
+
+    [Header("PLAYER JUMP STATS")]
+    public float JumpHeight;
+    public float _verticalVelocity;
+    public float Gravity;
+    public float CoyoteTime;   
     private float _coyoteTimer;
- 
+     
     [Header("GROUND CHECK")]
     public bool Grounded = true;
     public float GroundedOffset = -0.1f;
     public float GroundedRadius = 0.5f;
-    public LayerMask GroundLayers;
+    public LayerMask GroundLayers; 
 
     [Header("JUMP ON ENEMY")]
-    public float distance;
+    public float rayDistance;
     public float Offset;
     bool SteppedOnEnemy;
     public LayerMask EnemyHeadLayer;
-    public float StompDamage;
-  
+    public float StompDamage;  
 
-
-
-   /*void OnEnable()
-    {
-        //assing our input map
-        InputSystem.actions.FindActionMap("PlayerInp").Enable();
-    }
-
-    void OnDisable()
-    {
-        InputSystem.actions.FindActionMap("PlayerInp").Disable();
-    }*/
+    [Header("AUDIO")]
+    private AudioSource audioSource;
+    [SerializeField] AudioClip stompClip;
+    //[SerializeField] AudioClip jumpClip;
+    //[SerializeField] AudioClip slidingClip;
 
     void Awake()
     {
@@ -86,6 +74,7 @@ public class PlayerController : MonoBehaviour
         _controller = GetComponent<CharacterController>();
         _cameraController = GetComponent<CameraController>();
         _playerHealth = GetComponent<PlayerHealth>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -96,13 +85,13 @@ public class PlayerController : MonoBehaviour
         Move();
         Jump();
         GroundCheck();
-        //StepedOnEnemy();
         Slide();
     }
 
+    //Use Raycasting, preferable to use in FixUpdate method.
     void FixedUpdate()
     {
-       Testing();
+       StompEnemy();
     }
 
     //Tells us if the player is touching the ground or not.
@@ -184,7 +173,6 @@ public class PlayerController : MonoBehaviour
                 _cameraController.AdjustCameraRoot();
                
             } 
-
             
             //The Unity Documentation provides this formular in order to calculate the player jump. 
             _verticalVelocity = Mathf.Sqrt(JumpHeight * -3f * Gravity);
@@ -255,7 +243,7 @@ public class PlayerController : MonoBehaviour
 
     void OnDrawGizmosSelected()
     {
-       /*Color groundedColor = new Color(0.0f,1.0f,0.0f,0.50f);
+       Color groundedColor = new Color(0.0f,1.0f,0.0f,0.50f);
         Color notGroundedColor = new Color(1.0f,0.0f,0.0f,0.50f);
 
         if(Grounded)
@@ -263,47 +251,28 @@ public class PlayerController : MonoBehaviour
         else
             Gizmos.color = notGroundedColor;    
 
-        Gizmos.DrawSphere(new Vector3(transform.position.x,transform.position.y - GroundedOffset, transform.position.z),GroundedRadius);*/
-        Gizmos.color = Color.red;
-        Vector3 org = new Vector3(transform.position.x, transform.position.y - Offset, transform.position.z);
-        Gizmos.DrawWireSphere(org,GroundedRadius);
+        Gizmos.DrawSphere(new Vector3(transform.position.x,transform.position.y - GroundedOffset, transform.position.z),GroundedRadius);
 
     }
 
 
-    void StepedOnEnemy()
-    {
-        Vector3 groundCheckPos = new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z);
-        SteppedOnEnemy = Physics.CheckSphere(groundCheckPos, GroundedRadius, EnemyHeadLayer, QueryTriggerInteraction.Ignore);
 
-        if(SteppedOnEnemy)
-        {
-            Debug.Log("NIICE"); 
-            _verticalVelocity = Mathf.Sqrt(JumpHeight * -4f * Gravity);
-        } 
-    }
-
-    void Testing()
+    void StompEnemy()
     {
         RaycastHit hit;
         Vector3 org = new Vector3(transform.position.x, transform.position.y - Offset, transform.position.z);
        
-        if(Physics.SphereCast(org,GroundedRadius,transform.TransformDirection(Vector3.down),out hit, distance,EnemyHeadLayer))
+        if(Physics.SphereCast(org,GroundedRadius,transform.TransformDirection(Vector3.down),out hit, rayDistance,EnemyHeadLayer))
         {
-             Debug.Log(hit.collider.gameObject.name);
-            //if(hit.collider.gameObject.t)
+            Debug.Log(hit.collider.gameObject.name);
             _verticalVelocity = Mathf.Sqrt(JumpHeight * -4f * Gravity);
             EnemyLogic enemy = hit.collider.GetComponentInParent<EnemyLogic>();
             if(enemy != null)
             {
+                audioSource.clip = stompClip;
+                audioSource.Play();
                 hit.collider.GetComponentInParent<Enemy_Health>().EnemyDamaged(Mathf.RoundToInt(StompDamage), hit);
             }
         }
-
-       /* if(Physics.Raycast(org,transform.TransformDirection(Vector3.down),out hit,distance,EnemyHeadLayer))
-        {
-            Debug.Log(hit.collider.gameObject.name);
-            _verticalVelocity = Mathf.Sqrt(JumpHeight * -4f * Gravity);
-        }*/
     }
 }

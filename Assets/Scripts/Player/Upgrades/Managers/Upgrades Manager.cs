@@ -5,6 +5,7 @@ public class UpgradesManager : MonoBehaviour
 {
     [SerializeField] private LevelXPManager _playerXp;
     public WeaponController weaponController;
+    public WeaponGeneralUpgrades specialAbilities;
     public PlayerController playerController;
     //public WeaponGeneralUpgrades weaponsGeneral;
     public UpgradesList upgradesList;
@@ -19,6 +20,7 @@ public class UpgradesManager : MonoBehaviour
         _playerXp = GameObject.Find("LevelManager").GetComponentInChildren<LevelXPManager>();
         playerController = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<PlayerController>();
         weaponController = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>();
+        specialAbilities = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponGeneralUpgrades>();
     }
 
     public void ChooseAbility(ItemCardManager choosenCard)
@@ -63,19 +65,34 @@ public class UpgradesManager : MonoBehaviour
         //Create an editable List of upgrades.
         List<Upgrades> availableUpgrades = new List<Upgrades>();
 
-        //Fill the list with all the Upgrades with the same or lower level than the player.
+        //Fill player unlocked upgrades list.        
         for(int i = 0;  i < upgradesList.LevelUpUpgrades.Count; i++)
         {
             //Check upgrade level and if its already on players list.
             if(upgradesList.LevelUpUpgrades[i].unlockLevel <= _playerXp.currentLevel && !PlayerUpgrades.Contains(upgradesList.LevelUpUpgrades[i]))
             {
-                //availableUpgrades.Add(upgradesList.LevelUpUpgrades[i]);
                 PlayerUpgrades.Add(upgradesList.LevelUpUpgrades[i]);
             }
         }
+
+        //Fill the list with all the available upgrades.
         for (int i = 0; i < PlayerUpgrades.Count; i++)
         {
+            //Check if an Upgrade gives player a Special Effect they already have.
+            Upgrades upgradeToList = PlayerUpgrades[i];
+            if(upgradeToList.name.Contains("SP_"))
+            {
+                U_GetEspecialAbility special = (U_GetEspecialAbility)upgradeToList;
+                //If player already has the ability, we jump to the next Upgrade.
+                if(specialAbilities.playerSpecials.Contains(special.specialAbility))
+                {
+                    Debug.Log($"Has {upgradeToList.name}, return.");
+                    continue;
+                }
+            }
+            
             availableUpgrades.Add(PlayerUpgrades[i]);
+            Debug.Log($"Added {PlayerUpgrades[i].name}, Current Length: {availableUpgrades.Count}");
         }
         
         //Fill the UI elements with a random Upgrade.
@@ -85,10 +102,12 @@ public class UpgradesManager : MonoBehaviour
 
             Upgrades upgradeItem = availableUpgrades[randomUpgrade];
 
-            cards[i].InitializeCard(upgradeItem);
+            cards[i].InitializeCard(upgradeItem); 
+           
             
-            //Remove the chosen upgrade from the editable list to avoid repeating them.
+            //Remove the chosen upgrade from the editable list to avoid repeating them; 
             availableUpgrades.RemoveAt(randomUpgrade);
         }
-    }     
+    }
+
 }

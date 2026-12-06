@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum ESPECIALEFFECTS
 {
@@ -7,10 +8,11 @@ public enum ESPECIALEFFECTS
     BELOW50AMMO,
     CLOSER5METERS,
     FURTHERMAXDISTANCE,
-    CRITCHANCE,
     LOWHEALTH,
     MAXHEALTH,
     WITHSHIELD,
+    MIDAIR,
+    SLIDING,
     INCREASE_SHOTGUN,
     INCREASE_SNIPER,
     INCREASE_RIFLE,
@@ -19,90 +21,117 @@ public enum ESPECIALEFFECTS
 //Manages the players upgrades that effect all weapons.
 public class WeaponGeneralUpgrades : MonoBehaviour
 {
+    [Header("PLAYER COMPONENTS")]
     private PlayerHealth playerHealth;
-    public List<ESPECIALEFFECTS> playerEspecials;
+    private PlayerController playerController;
+
+    [Header("SPECIAL EFFECTS")]
+    public List<ESPECIALEFFECTS> playerSpecials;
+    [SerializeField] GameObject iconsHolder;
+    public List<Image> specialIcons;
+    public float outputDamage;
+
+    [Header("WEAPONS STATS")]
     public float damageMultiplier;
     public float totalAmmoMultiplier;
     public float fireRateMultiplier;
-    public float critChance;
-    //public float precisionMultiplier;
+    public float critChanceMultiplier;
 
-    public float outputDamage;
+    
 
     void Awake()
     {
         playerHealth = GetComponentInParent<PlayerHealth>();
+        playerController = GetComponentInParent<PlayerController>();
+    }
+
+    public void UpdateSPIcons(Sprite iconToAdd)
+    {
+        iconsHolder.SetActive(true);
+        for (int i = 0; i < specialIcons.Count; i++)
+        {
+            if(specialIcons[i].sprite == null)
+            {
+                specialIcons[i].enabled = true;
+                specialIcons[i].sprite = iconToAdd;
+                break;
+            }
+        }
     }
 
     //Calculate weapon damage based on the player current upgrades.
-    public float ApplyEspecialEffects(Weapon weapon,float hitDistance)
+    public float ApplySpecialEffects(Weapon weapon,float hitDistance)
     {
-        if(playerEspecials != null)
+        if(playerSpecials != null)
         {
             outputDamage = weapon.Damage;
             
-            foreach (ESPECIALEFFECTS especial in playerEspecials)
+            foreach (ESPECIALEFFECTS especial in playerSpecials)
             {
                 switch(especial)
                 {
                     case ESPECIALEFFECTS.HIGHGER50AMMO:
                         outputDamage = Damage_Higher50Ammo(outputDamage,weapon.CurrentAmmo,weapon.TotalAmmo);
-                        Debug.Log("Higher 50 Ammo");
+                        //Debug.Log("Higher 50 Ammo");
                         break;
 
                     case ESPECIALEFFECTS.BELOW50AMMO:
                         outputDamage = Damage_Below50Ammo(outputDamage,weapon.CurrentAmmo,weapon.TotalAmmo);
-                        Debug.Log("Below 50 Ammo");
+                        //Debug.Log("Below 50 Ammo");
                         break;
 
                     case ESPECIALEFFECTS.CLOSER5METERS:
                         outputDamage = Damage_Closer5Meters(outputDamage,hitDistance);
-                        Debug.Log("Closer 5 ");
+                        //Debug.Log("Closer 5 ");
                         break;
 
                     case ESPECIALEFFECTS.FURTHERMAXDISTANCE:
                         outputDamage = Damage_FurtherMaxRange(outputDamage,hitDistance,weapon.MaxDamageRange);
-                        Debug.Log("Furtehr Max");
+                        //Debug.Log("Furtehr Max");
                         break;
-                    case ESPECIALEFFECTS.CRITCHANCE:
-                        outputDamage = Damage_CriticalChance(outputDamage);
-                        Debug.Log("Crit Chance");
-                    break;
-
                     case ESPECIALEFFECTS.MAXHEALTH:
                         outputDamage = Damage_OnMaxHealth(outputDamage,playerHealth.currentHealth,playerHealth.maxHealth);
-                        Debug.Log("Max Health");
+                        //Debug.Log("Max Health");
                     break;
 
                     case ESPECIALEFFECTS.LOWHEALTH:
                         outputDamage = Damage_OnLowHealth(outputDamage,playerHealth.currentHealth,playerHealth.maxHealth);
-                        Debug.Log("Low Health");
+                        //Debug.Log("Low Health");
                     break;
 
                     case ESPECIALEFFECTS.WITHSHIELD:
                         outputDamage = Damage_WithShield(outputDamage,playerHealth.currentShield);
-                        Debug.Log("With Shield");
+                        //Debug.Log("With Shield");
                     break;
 
+                    case ESPECIALEFFECTS.MIDAIR:
+                        outputDamage = Damage_OnAir(outputDamage,playerController);
+                        //Debug.Log("Mid Air");
+                    break;
+
+                    case ESPECIALEFFECTS.SLIDING:
+                        outputDamage = Damage_OnSlide(outputDamage,playerController);
+                        //Debug.Log("SLiding");
+                    break;
 
                     case ESPECIALEFFECTS.INCREASE_PISTOL:
                         outputDamage = Damage_Pistols(outputDamage,weapon.WeaponType);
-                        Debug.Log("Pistols Multiplier");
+                        //Debug.Log("Pistols Multiplier");
                     break;
 
                     case ESPECIALEFFECTS.INCREASE_SHOTGUN:
                         outputDamage = Damage_Shotguns(outputDamage,weapon.WeaponType);
-                        Debug.Log("Shotguns Multiplier");
+                        //Debug.Log("Shotguns Multiplier");
                     break;
 
                     case ESPECIALEFFECTS.INCREASE_RIFLE:
                         outputDamage = Damage_Rifles(outputDamage,weapon.WeaponType);
-                        Debug.Log("Rifles Multiplier");
+                        //Debug.Log("Rifles Multiplier");
                     break;
 
                     case ESPECIALEFFECTS.INCREASE_SNIPER:
                         outputDamage = Damage_Snipers(outputDamage,weapon.WeaponType);
-                        Debug.Log("Snipers Multiplier");
+                        //Debug.Log("Snipers Multiplier");
                     break;
                 }
                 Debug.Log(outputDamage);
@@ -120,7 +149,8 @@ public class WeaponGeneralUpgrades : MonoBehaviour
     {
         if(damageMultiplier > 0.0f)
         {
-            weapon.Damage *= damageMultiplier;
+            float value = weapon.Damage * damageMultiplier;
+            weapon.Damage += value;
         }
             
         if(fireRateMultiplier > 0.0f)
@@ -139,17 +169,22 @@ public class WeaponGeneralUpgrades : MonoBehaviour
 
             weapon.TotalAmmo = Mathf.RoundToInt(totalAmmoValue);
             weapon.CurrentAmmo = Mathf.RoundToInt(currentAmmoOutput);
+        }
+
+        if(critChanceMultiplier > 0.0f)
+        {
+            weapon.CritChance = Mathf.Min(UPGRADES_LIMITS.MAX_CRIT, weapon.CritChance + critChanceMultiplier);
         }           
     }
 
-    public void ApplyEfectsOnRunTime()
+    public void ApplyEffectsOnRunTime()
     {
         
     }
     
 #region ESPECIAL EFFECTS
 
-    #region DAMAGE EFFECTS
+    #region AMMO BASED
     public float Damage_Higher50Ammo(float baseDamage, int currentAmmo, int totalAmmo)
     {
         if(currentAmmo > totalAmmo/2)
@@ -175,6 +210,9 @@ public class WeaponGeneralUpgrades : MonoBehaviour
             return baseDamage;
         }
     }
+    #endregion
+
+    #region DISTANCE BASED
     public float Damage_Closer5Meters(float baseDamage, float hitDistance)
     {
         if(hitDistance <= 5.5f)
@@ -202,23 +240,9 @@ public class WeaponGeneralUpgrades : MonoBehaviour
         }
  
     }
+    #endregion
 
-    public float Damage_CriticalChance(float baseDamage)
-    {
-        float random = Random.Range(0.1f, 1.0f);
-
-        if(random <= critChance)
-        {
-            float outdamage = baseDamage * 1.5f;
-            return outdamage;
-        }
-        else
-        {
-          return baseDamage;       
-        }
-        
-    }
-
+    #region HEALTH & SHIELD BASED
     public float Damage_OnLowHealth(float baseDamage, float currentHealth, float maxHealth)
     {
 
@@ -259,7 +283,38 @@ public class WeaponGeneralUpgrades : MonoBehaviour
             return baseDamage;
         }
     }
+    #endregion
 
+    #region PLAYER BASED
+    public float Damage_OnAir(float baseDamage,PlayerController controller)
+    {
+
+        if(!controller.Grounded)
+        {
+            float outdamage = baseDamage * 1.25f;
+            return outdamage;
+        }
+        else
+        {
+            return baseDamage;
+        }
+    }
+
+    public float Damage_OnSlide(float baseDamage, PlayerController controller)
+    {
+        if(controller.Crouching)
+        {
+            float outdamage = baseDamage * 1.5f;
+            return outdamage;
+        }
+        else
+        {
+            return baseDamage;
+        }
+    }
+    #endregion
+
+    #region WEAPONS BASED
     public float Damage_Shotguns(float baseDamage, WeaponType weaponType)
     {
         if(weaponType.Equals("Shotgun"))
