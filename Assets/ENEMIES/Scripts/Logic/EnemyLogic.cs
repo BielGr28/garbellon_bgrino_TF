@@ -11,17 +11,21 @@ public abstract class EnemyLogic : MonoBehaviour
     public Animator animator;
     public AudioSource audioSource;
     public GameObject mesh;
+    [Header("Enemy Rol")]
+    public EnemyRol rol; /*NEW*/
+    protected Transform targetObjective; /*NEW*/   
+    public bool hasObjective => targetObjective != null; /*NEW*/
     [Header ("Detection")]
+    public GameplayAwareness awarenessType; /*NEW*/
+    public bool HasDetectedPlayer { get; protected set; } /*NEW*/
     public float viewAngle = 120f;
-    public float hearingRange = 8f;  /*NEW*/
     public LayerMask obstacleLayer;
+    public float distanceToPlayer { get; private set; }
+    public bool isInAttackRange => distanceToPlayer <= stats.attackRange; 
     [Header("Visuals")]
     public ParticleSystem[] effects;
-    
-    public float distanceToPlayer { get; private set; }
-    public bool canSeePlayer  { get; private set; }
-    public bool canHearPlayer { get; private set; } /*NEW*/
-    public bool isInAttackRange => distanceToPlayer <= stats.attackRange;    
+    [Header("SFX")]
+    [SerializeField] protected AudioClip audioActivation;   
 
 
     protected virtual void Awake()
@@ -35,21 +39,19 @@ public abstract class EnemyLogic : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
     }
     
-    
     private void Update()
     {
-        UpdateVision();
-        UpdateHearing();
+        if(rol == EnemyRol.Standard)
+        {
+            distanceToPlayer = Vector3.Distance(transform.position, player.position); //Distance between Enemy & Player
+            UpdateVision();
+        }
     }
 
 
-#region Detection
-    private void UpdateVision()
+    #region Detection
+    private void UpdateVision() //Enemy detects player based on range + if it can be seen
     {
-        distanceToPlayer = Vector3.Distance(transform.position, player.position); //Distance between Enemy & Player
-
-        canSeePlayer = false;
-
         //Out vision range
         if(distanceToPlayer > stats.detectionRange)
         return;
@@ -67,26 +69,13 @@ public abstract class EnemyLogic : MonoBehaviour
 
         if(!Physics.Raycast(eyePos, directionToPlayer, distanceToPlayer, obstacleLayer))
         {
-            canSeePlayer = true;
+            HasDetectedPlayer = true; /*NEW*/
         }
     }
 
-    private void UpdateHearing() /*NEW*/
+    public void OnEventVisionTriggered() //Enemy detects player based on event activation /*NEW*/
     {
-        PlayerController pc = player.GetComponent<PlayerController>();
-
-        canHearPlayer = distanceToPlayer <= pc.CurrentNoiseLevel;
-    }
-    private void OnDrawGizmosSelected() //Visual assist
-    {
-        if (Application.isPlaying)
-        {
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(transform.position, stats.detectionRange);
-    
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, stats.attackRange);
-        }
+        HasDetectedPlayer = true;
     }
 
     protected void FaceDirection(Vector3 direction) //Enemy look towards any target type
@@ -100,19 +89,75 @@ public abstract class EnemyLogic : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, 5f * Time.deltaTime);
     }
 
-    public void FacePlayer() //Enemy looks towards player
+    public void FaceTarget() //Enemy looks towards target based on rol
     {
-        FaceDirection(player.position - transform.position);
+        if(rol == EnemyRol.ObjectiveAttacker)
+        {
+            if(targetObjective == null)
+            return;
+            
+            FaceDirection(targetObjective.position - transform.position);
+        }
+        else if(rol == EnemyRol.Standard)
+        {
+            FaceDirection(player.position - transform.position);
+        }
     }
-#endregion Detection
+
+    private void OnDrawGizmosSelected() //Visual assist
+    {
+        if (Application.isPlaying)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, stats.detectionRange);
+    
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, stats.attackRange);
+        }
+    }
+    
+    public bool IsInObjectiveAttackRange //Gets distance to defense objective /*NEW*/
+    {
+        get
+        {
+            if (targetObjective == null)
+            return false;
+
+            return Vector3.Distance(transform.position,targetObjective.position)<= stats.attackRange;
+        }
+    }
+    public void SetTargetObjective(Transform objective) //Called in event, sets target to objectiveAttacker rol /*NEW*/
+    {
+        targetObjective = objective;
+    }
+    #endregion Detection
 
 
-#region States Logics
+    #region States Logics
     public abstract void IdleLogic();
     public abstract void ChaseLogic();
     public abstract void AttackLogic();
 
     public virtual void OnEnterChase(){} //Set basic stats for chase as charges left, state, animation, etc
-    public virtual bool CanTransitToAttack() { return isInAttackRange; }
-#endregion State Logics
+    public virtual bool CanTransitToAttack() 
+    { 
+        if(rol == EnemyRol.Standard) /*NEW*/
+        {
+            return isInAttackRange;
+        } 
+        return IsInObjectiveAttackRange;
+    }
+    #endregion State Logics
+}
+
+public enum EnemyRol /*NEW*/
+{
+    Standard,
+    ObjectiveAttacker
+}
+
+public enum GameplayAwareness /*NEW*/
+{
+    Individual,
+    OnEvent
 }

@@ -38,19 +38,26 @@ public class EnemySpawner : MonoBehaviour
         }
     }
     
-    /*public IEnumerator SpawnOverTime(int totalEnemies,float spawnInterval,List<EnemyLogic> spawnedEnemies)
-    {
-        for (int i = 0; i < totalEnemies; i++)
-        {
-            SpawnRandomEnemy(spawnedEnemies);
-
-            yield return new WaitForSeconds(spawnInterval);
-        }
-    }*/
-    
     public void SpawnSingleEnemy(List<EnemyLogic> spawnedEnemies)
     {
         SpawnRandomEnemy(spawnedEnemies);
+    }
+
+    public void SpawnDefenseEnemy(List<EnemyLogic> spawnedEnemies, Transform objective = null)
+    {
+        EnemyLogic enemyPrefab = GetRandomEnemy();
+        Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
+
+        //VFX portal
+        Instantiate(spawnPortalVFX, randomSpawnPoint.position, randomSpawnPoint.rotation, bin);
+
+        //Enemy 
+        EnemyLogic enemy = Instantiate(enemyPrefab, randomSpawnPoint.position, randomSpawnPoint.rotation, bin); 
+
+        if(enemy.rol == EnemyRol.ObjectiveAttacker)
+        { enemy.SetTargetObjective(objective); }
+
+        spawnedEnemies.Add(enemy); //Adds enemy to list so it can be counted on events
     }
     #endregion Spawn Mode
 
@@ -62,12 +69,11 @@ public class EnemySpawner : MonoBehaviour
         Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
 
         //VFX portal
-        Instantiate(spawnPortalVFX, randomSpawnPoint.position, randomSpawnPoint.rotation);
+        Instantiate(spawnPortalVFX, randomSpawnPoint.position, randomSpawnPoint.rotation, bin);
 
         //Enemy 
         EnemyLogic enemy = Instantiate(enemyPrefab, randomSpawnPoint.position, randomSpawnPoint.rotation, bin); 
-        
-        //enemy.transform.SetParent(bin);
+
         spawnedEnemies.Add(enemy); //Adds enemy to list so it can be counted on events
     }
 

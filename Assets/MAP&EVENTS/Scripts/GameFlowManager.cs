@@ -31,7 +31,7 @@ public class GameFlowManager : MonoBehaviour
             return;
         }
 
-        events[currentEventIndex].CanStartEvent = true;
+        events[currentEventIndex].canStartEvent = true;
     }
 
     private void HandleEventCompleted(GameEvent completedEvent)

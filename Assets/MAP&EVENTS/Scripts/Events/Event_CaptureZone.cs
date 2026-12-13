@@ -11,7 +11,6 @@ public class Event_CaptureZone : GameEvent
     [SerializeField] private float spawnInterval = 2f;
     [SerializeField] private int startMaxEnemies = 6;
     [SerializeField] private int endMaxEnemies = 12;
-    private List<EnemyLogic> spawnedEnemies = new();
     private Coroutine spawnRoutine;
     [Header("Capture")]
     [SerializeField] private float captureTime = 20f;
@@ -42,6 +41,7 @@ public class Event_CaptureZone : GameEvent
         //UI
         progressBar.gameObject.SetActive(true); progressText.gameObject.SetActive(true);
 
+        //Capture Logic
         while (currentProgress < captureTime)
         {
             //UI
@@ -67,6 +67,7 @@ public class Event_CaptureZone : GameEvent
         }
 
         //"Kill" event enemies + drop 1/2 loot
+        spawnedEnemies.RemoveAll(enemy => enemy == null);
         foreach(EnemyLogic enemy in spawnedEnemies)
         {
             if(enemy != null)
@@ -75,10 +76,6 @@ public class Event_CaptureZone : GameEvent
                 stats.XP = Mathf.RoundToInt(stats.XP/2);
                 stats.Coins = Mathf.Max(1, Mathf.RoundToInt(stats.XP/2));
                 stats.currentHealth = 0;
-
-                /*enemy.GetComponent<Enemy_Stats>().currentHealth = 0; 
-                enemy.GetComponent<Enemy_Stats>().XP = Mathf.RoundToInt(enemy.GetComponent<Enemy_Stats>().XP/2);
-                enemy.GetComponent<Enemy_Stats>().Coins = Mathf.Max(1, Mathf.RoundToInt(enemy.GetComponent<Enemy_Stats>().Coins/2));*/
             }
         }
         spawnedEnemies.Clear();
@@ -95,16 +92,19 @@ public class Event_CaptureZone : GameEvent
         if (spawners == null || spawners.Count == 0) 
         {
             Debug.LogWarning("No spawners assigned.");
-        }
+        }   
+        
+        awarenessTriggered = false;
 
-        while(!IsCompleted)
+        while(!isCompleted)
         {
             spawnedEnemies.RemoveAll(enemy => enemy == null);
+            UpdateEnemyAwareness();
 
-            float normalizedProgress = currentProgress / captureTime;
             //Increases maxAliveEnemies based on capture progress
+            float normalizedProgress = currentProgress / captureTime;
             int currentMaxEnemies = Mathf.RoundToInt(Mathf.Lerp(startMaxEnemies, endMaxEnemies, normalizedProgress));
-
+            
             if(spawnedEnemies.Count < currentMaxEnemies)
             {
                 EnemySpawner selectedSpawn = spawners[Random.Range(0, spawners.Count)];

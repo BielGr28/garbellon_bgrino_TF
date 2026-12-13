@@ -25,26 +25,40 @@ public class EnemyLogic_Tank : EnemyLogic
         energyMat = mats[2];
     }
 
-#region States
+    #region States
     public override void IdleLogic()
     {
-        agent.ResetPath();
+        if(rol == EnemyRol.Standard) /*NEW*/
+        {
+            agent.ResetPath();
 
-        //Makes effect of dron disabled
-        energyMat.SetColor("_EmissionColor", Color.black);
-        reactorMat.SetColor("_EmissionColor", Color.black);
+            //Makes effect of dron disabled
+            energyMat.SetColor("_EmissionColor", Color.black);
+            reactorMat.SetColor("_EmissionColor", Color.black);
+        }
+        else if (rol == EnemyRol.ObjectiveAttacker)
+        {
+            HasDetectedPlayer = true;
+        }
     }
     public override void ChaseLogic()
     {
-        FacePlayer();
-        agent.SetDestination(player.position);
+        FaceTarget();
+        if(rol == EnemyRol.Standard) /*NEW*/
+        {
+            agent.SetDestination(player.position);
+        }
+        else if (rol == EnemyRol.ObjectiveAttacker)
+        {
+            agent.SetDestination(targetObjective.position);
+        }
 
         //Anim
         animator.SetTrigger("isWalking");
     }
     public override void AttackLogic()
     {
-        FacePlayer();
+        FaceTarget();
         agent.ResetPath();
 
         cooldownTimer -= Time.deltaTime;
@@ -54,19 +68,19 @@ public class EnemyLogic_Tank : EnemyLogic
             cooldownTimer = attackCooldown;
         }
     }
-
     public override void OnEnterChase()
     {
         cooldownTimer = 0f;
         agent.updateRotation = false;
+        audioSource.PlayOneShot(audioActivation);
         agent.speed = stats.speed; //sets agent speed to current enemy speed
         energyMat.SetColor("_EmissionColor", Color.yellow);
         reactorMat.SetColor("_EmissionColor", Color.green);
     }
     public override bool CanTransitToAttack() { return base.CanTransitToAttack(); }
-#endregion States
+    #endregion States
 
-#region AttackLogic
+    #region AttackLogic
     private void HammerAttack()
     {
         Debug.Log("Hammer time!");
@@ -75,7 +89,6 @@ public class EnemyLogic_Tank : EnemyLogic
         //Animation
         animator.SetTrigger("isAttacking");
     }
-
     public void OnAttackHit(Collider other)
     {
         if(canDealDamage && other.CompareTag("Player"))
@@ -86,8 +99,13 @@ public class EnemyLogic_Tank : EnemyLogic
             playerHealth?.TakeDamage(stats.damage);
             DisableAttackCollider(); //Disable attack once player damaged
         }
+        else if (canDealDamage && other.CompareTag("DefenseObjective"))
+        {
+            DefenseObjective obj = other.GetComponent<DefenseObjective>();
+            obj?.TakeDamage(stats.damage);
+            DisableAttackCollider(); //Disable attack once damaged
+        }
     }
-
     public void EnableAttackCollider()
     {
         canDealDamage = true;
@@ -98,5 +116,5 @@ public class EnemyLogic_Tank : EnemyLogic
         canDealDamage = false;
         attackCollider.enabled = false;
     }
-#endregion AttackLogic
+    #endregion AttackLogic
 }

@@ -204,7 +204,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: b34fb3ffcb363ee4889476fe8b3331a0, type: 3}
+  m_Texture: {fileID: 0}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -408,11 +408,11 @@ MonoBehaviour:
   rarityFrame: {fileID: 5544819533835618228}
   cost: {fileID: 1710724712400742344}
   rarityPrefabs:
-  - {fileID: 21300000, guid: f8ab411ef7b3b2d43921653a7c637286, type: 3}
-  - {fileID: 21300000, guid: f18ac3769c3ed2a42b61f837c02906a5, type: 3}
-  - {fileID: 21300000, guid: 6a897e9e7fd8c8344a16e371369fb16a, type: 3}
-  - {fileID: 21300000, guid: 2ab0cbd905642184b93ee2192befde37, type: 3}
-  - {fileID: 21300000, guid: b34fb3ffcb363ee4889476fe8b3331a0, type: 3}
+  - {fileID: 21300000, guid: d5e4d95722fb5494bb93fe59aeb96eed, type: 3}
+  - {fileID: 21300000, guid: 9c91eef32086a5044a9fae20f9a7b908, type: 3}
+  - {fileID: 21300000, guid: 95475926b9347724dbb98d6bfea0d90c, type: 3}
+  - {fileID: 21300000, guid: 49b5a1fde3615a4438714a4fcc14bf69, type: 3}
+  - {fileID: 21300000, guid: 0aee4c4911a4a784db41a0d35818a74a, type: 3}
   currentUpgrade: {fileID: 0}
   currentCardSource: 0
 --- !u!114 &9038629844653499103

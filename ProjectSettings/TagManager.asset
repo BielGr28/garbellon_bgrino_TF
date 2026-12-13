@@ -15,9 +15,9 @@ TagManager:
   - UpgradesContainer
   - SniperZoom
   - bin
-  - HealthBox
-  - ShieldBox
   - EventTrigger
+  - DefenseObjective
+  - loot
   layers:
   - Default
   - TransparentFX

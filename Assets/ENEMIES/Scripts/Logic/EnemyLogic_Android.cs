@@ -23,20 +23,27 @@ public class EnemyLogic_Android : EnemyLogic
         androidRender = GetComponentsInChildren<MeshRenderer>();
     }
     
-#region States Logic
+    #region States Logic
     public override void IdleLogic()
     {
-        agent.ResetPath();
-
-        foreach(MeshRenderer rend in androidRender)
+        if(rol == EnemyRol.Standard) /*NEW*/
         {
-            foreach(Material mat in rend.materials)
+            agent.ResetPath();
+
+            foreach(MeshRenderer rend in androidRender)
             {
-                if(mat.name.Contains(""))
+                foreach(Material mat in rend.materials)
                 {
-                    mat.SetColor("_EmissionColor", Color.black);
+                    if(mat.name.Contains(""))
+                    {
+                        mat.SetColor("_EmissionColor", Color.black);
+                    }
                 }
             }
+        }
+        else if (rol == EnemyRol.ObjectiveAttacker)
+        {
+            HasDetectedPlayer = true;
         }
     }
     public override void ChaseLogic()
@@ -44,8 +51,16 @@ public class EnemyLogic_Android : EnemyLogic
         if(isAttacking) //Prevents android to walk while shooting
         return;
 
-        FacePlayer();
-        agent.SetDestination(player.position);
+        if(rol == EnemyRol.Standard) /*NEW*/
+        {
+            FaceTarget();
+            agent.SetDestination(player.position);
+        }
+        else if (rol == EnemyRol.ObjectiveAttacker)
+        {
+            FaceDirection(targetObjective.position - transform.position);
+            agent.SetDestination(targetObjective.position);
+        }
 
         //Anim
         animator.SetBool("isWalking",true);
@@ -53,7 +68,7 @@ public class EnemyLogic_Android : EnemyLogic
     public override void AttackLogic()
     {
         agent.ResetPath();
-        FacePlayer();
+        FaceTarget();
 
         animator.SetBool("isWalking", false);
         
@@ -68,6 +83,7 @@ public class EnemyLogic_Android : EnemyLogic
         agent.updateRotation = false;
         agent.speed = stats.speed; //sets agent speed to current enemy speed
 
+        audioSource.PlayOneShot(audioActivation);
         animator.SetBool("isDetected", true);
 
         foreach(MeshRenderer rend in androidRender)
@@ -82,10 +98,10 @@ public class EnemyLogic_Android : EnemyLogic
         }
     }
     public override bool CanTransitToAttack() { return base.CanTransitToAttack(); }
-#endregion States Logic
+    #endregion States Logic
 
 
-#region Attack 
+    #region Attack 
     public void Shoot() //Called through animation event
     {
         GameObject projectile = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation, bin);
@@ -96,16 +112,28 @@ public class EnemyLogic_Android : EnemyLogic
         projectile.transform.rotation = Quaternion.LookRotation(shootDirection);
         projectile.GetComponent<ProjectileLogic>().InitializeValues(stats.damage, shootDirection);
     }
+    
     private Vector3 Marksmanship()
     {
-        Vector3 playerPos = playerCollider.bounds.center;
+        if(rol == EnemyRol.ObjectiveAttacker)
+        {
+            Vector3 obj = targetObjective.position;
 
-        PlayerController playerC = player.GetComponent<PlayerController>();
+            return obj;
+        }
+        else
+        {
+            Vector3 playerPos = playerCollider.bounds.center;        
 
-        float random = Random.Range(0.5f, 3.5f);
-        aimPredictionFactor = random;
+            PlayerController playerC = player.GetComponent<PlayerController>();
 
-        return playerPos + playerC.CurrentMoveDirection * aimPredictionFactor;
+            float random = Random.Range(0.5f, 3.5f);
+            aimPredictionFactor = random;
+
+            return playerPos + playerC.CurrentMoveDirection * aimPredictionFactor;
+        }
+            
+        
     }
     
     public void AttackFinished()
@@ -118,6 +146,6 @@ public class EnemyLogic_Android : EnemyLogic
         Gizmos.color = Color.red;
         Gizmos.DrawRay(firePoint.position,firePoint.forward * 10f);
     }
-#endregion Attack 
+    #endregion Attack 
 
 }

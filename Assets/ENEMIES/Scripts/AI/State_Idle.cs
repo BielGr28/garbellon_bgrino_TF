@@ -1,5 +1,3 @@
-
-
 public class State_Idle : State
 {
     public State_Chase _Chase;
@@ -15,7 +13,7 @@ public class State_Idle : State
     {
         enemy.IdleLogic();
 
-        if(enemy.canSeePlayer || enemy.canHearPlayer)
+        if(enemy.HasDetectedPlayer)
         {
             enemy.OnEnterChase();
             
