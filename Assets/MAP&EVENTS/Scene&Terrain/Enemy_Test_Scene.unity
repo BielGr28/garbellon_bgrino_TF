@@ -227,6 +227,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EventActivator5
       objectReference: {fileID: 0}
+    - target: {fileID: 6452554148489437976, guid: bdded29e871114c44a0a6a4d710662f8, type: 3}
+      propertyPath: m_TagString
+      value: EventTrigger
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8342,6 +8346,41 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &212149206
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 212149207}
+  m_Layer: 5
+  m_Name: PauseMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &212149207
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 212149206}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 717702006752107761}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &212732582
 GameObject:
   m_ObjectHideFlags: 0
@@ -27840,6 +27879,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5387109767142906733, guid: d3cfe71e892fe5542a59a151928ec600, type: 3}
       propertyPath: m_Name
+      value: DefenseObjective
+      objectReference: {fileID: 0}
+    - target: {fileID: 5387109767142906733, guid: d3cfe71e892fe5542a59a151928ec600, type: 3}
+      propertyPath: m_TagString
       value: DefenseObjective
       objectReference: {fileID: 0}
     - target: {fileID: 7407851980104622387, guid: d3cfe71e892fe5542a59a151928ec600, type: 3}
@@ -51854,6 +51897,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9165033381178708064, guid: efb9cece42acb114eaee22a74fc6deb8, type: 3}
   m_PrefabInstance: {fileID: 1070647250}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1074346015
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1074346016}
+  - component: {fileID: 1074346018}
+  - component: {fileID: 1074346017}
+  m_Layer: 5
+  m_Name: HealthFrnt_Img
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1074346016
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074346015}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.95, y: 0.95, z: 0.95}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 7686573380463030386}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: -0.000101725265, y: 0}
+  m_SizeDelta: {x: 458.44, y: 78.441}
+  m_Pivot: {x: 0, y: 0.5}
+--- !u!114 &1074346017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074346015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.22352941, g: 1, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: b31a2fb955dc77b408f802c3a6aa4744, type: 3}
+  m_Type: 3
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 0
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1074346018
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074346015}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1075731878
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52782,6 +52900,10 @@ PrefabInstance:
     - target: {fileID: 6452554148489437976, guid: bdded29e871114c44a0a6a4d710662f8, type: 3}
       propertyPath: m_Name
       value: EventActivator4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452554148489437976, guid: bdded29e871114c44a0a6a4d710662f8, type: 3}
+      propertyPath: m_TagString
+      value: EventTrigger
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -83828,6 +83950,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1812659753}
     m_Modifications:
+    - target: {fileID: 2381641163294384167, guid: 3aa68a337e22c214c852b09a42c2d2be, type: 3}
+      propertyPath: LevelUpUpgrades.Array.size
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381641163294384167, guid: 3aa68a337e22c214c852b09a42c2d2be, type: 3}
+      propertyPath: 'LevelUpUpgrades.Array.data[12]'
+      value: 
+      objectReference: {fileID: 11400000, guid: fc2585a91da3a194680c103fb0d269b6, type: 2}
+    - target: {fileID: 2381641163294384167, guid: 3aa68a337e22c214c852b09a42c2d2be, type: 3}
+      propertyPath: 'LevelUpUpgrades.Array.data[13]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 2fa5fb4ee41c0974c9c5efbcfdf6a90f, type: 2}
+    - target: {fileID: 2381641163294384167, guid: 3aa68a337e22c214c852b09a42c2d2be, type: 3}
+      propertyPath: 'LevelUpUpgrades.Array.data[14]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 2b21c500073a94f46a09d8f7f60cc509, type: 2}
+    - target: {fileID: 2381641163294384167, guid: 3aa68a337e22c214c852b09a42c2d2be, type: 3}
+      propertyPath: 'LevelUpUpgrades.Array.data[15]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 8bebfebc5d31f204197eebbe68f94faa, type: 2}
+    - target: {fileID: 2381641163294384167, guid: 3aa68a337e22c214c852b09a42c2d2be, type: 3}
+      propertyPath: 'LevelUpUpgrades.Array.data[16]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 88f4455346d8bf7449a6722a34393e5b, type: 2}
+    - target: {fileID: 2381641163294384167, guid: 3aa68a337e22c214c852b09a42c2d2be, type: 3}
+      propertyPath: 'LevelUpUpgrades.Array.data[17]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 160fd075a2d89a2409f2a124636c10e4, type: 2}
+    - target: {fileID: 2381641163294384167, guid: 3aa68a337e22c214c852b09a42c2d2be, type: 3}
+      propertyPath: 'LevelUpUpgrades.Array.data[18]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 8e7b149152f02de48b273cf68b341c00, type: 2}
     - target: {fileID: 5729360558579410105, guid: 3aa68a337e22c214c852b09a42c2d2be, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.8643
@@ -88666,6 +88820,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EventActivator1
       objectReference: {fileID: 0}
+    - target: {fileID: 6452554148489437976, guid: bdded29e871114c44a0a6a4d710662f8, type: 3}
+      propertyPath: m_TagString
+      value: EventTrigger
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -89421,10 +89579,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoreManager
   storeMenu: {fileID: 1879218032}
-  crosshair: {fileID: 0}
+  crosshair: {fileID: 6393028039568540833}
   playerHpBanner: {fileID: 2940184056712396745}
   playerWeaponBanner: {fileID: 5322401118704013197}
-  sniperZoom: {fileID: 0}
+  sniperZoom: {fileID: 2787062964601691674}
   resourceManager: {fileID: 8734736320839621652}
   storeCoinText: {fileID: 1839642928}
   playerCoinBanner: {fileID: 266716022}
@@ -99330,6 +99488,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EventActivator3
       objectReference: {fileID: 0}
+    - target: {fileID: 6452554148489437976, guid: bdded29e871114c44a0a6a4d710662f8, type: 3}
+      propertyPath: m_TagString
+      value: EventTrigger
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -101287,6 +101449,10 @@ PrefabInstance:
     - target: {fileID: 6452554148489437976, guid: bdded29e871114c44a0a6a4d710662f8, type: 3}
       propertyPath: m_Name
       value: EventActivator2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452554148489437976, guid: bdded29e871114c44a0a6a4d710662f8, type: 3}
+      propertyPath: m_TagString
+      value: EventTrigger
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -117124,6 +117290,7 @@ RectTransform:
   - {fileID: 266716023}
   - {fileID: 1515838509}
   - {fileID: 1742690331}
+  - {fileID: 212149207}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -117272,6 +117439,22 @@ PrefabInstance:
       propertyPath: shieldText
       value: 
       objectReference: {fileID: 5478065523876629071}
+    - target: {fileID: 2538491876245996445, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: healthBarFr
+      value: 
+      objectReference: {fileID: 1074346017}
+    - target: {fileID: 2538491876245996445, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: healthBarBck
+      value: 
+      objectReference: {fileID: 8930093953460149288}
+    - target: {fileID: 3740316625980849615, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: pauseMenu
+      value: 
+      objectReference: {fileID: 212149206}
+    - target: {fileID: 3740316625980849615, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: storeManager
+      value: 
+      objectReference: {fileID: 1711846759}
     - target: {fileID: 3807696099054842255, guid: 5658f8382c7a6624592651767920e697, type: 3}
       propertyPath: m_TagString
       value: Untagged
@@ -117292,6 +117475,10 @@ PrefabInstance:
       propertyPath: currentIcon
       value: 
       objectReference: {fileID: 8883052917631672051}
+    - target: {fileID: 7598751060193412524, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7991378611419999022, guid: 5658f8382c7a6624592651767920e697, type: 3}
       propertyPath: promptText
       value: 
@@ -118185,7 +118372,6 @@ GameObject:
   - component: {fileID: 6003618470616780437}
   - component: {fileID: 4738137374732577435}
   - component: {fileID: 7411024084352392754}
-  - component: {fileID: 7524348166179629015}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -118310,7 +118496,8 @@ MonoBehaviour:
   currentLvlText: {fileID: 1057672686}
   currentXPText: {fileID: 466212380}
   gameXPSlider: {fileID: 168803362}
-  crosshair: {fileID: 0}
+  crosshair: {fileID: 6393028039568540833}
+  sniperZoom: {fileID: 2787062964601691674}
 --- !u!1 &4566643114784312766
 GameObject:
   m_ObjectHideFlags: 0
@@ -118366,7 +118553,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 234fc393b05af4d48a75b0890e3e8652, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2f4fccdfa41e732409e9e4816f3e447f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -118801,12 +118988,12 @@ GameObject:
   - component: {fileID: 428526055174272711}
   - component: {fileID: 6138322959558514785}
   m_Layer: 5
-  m_Name: InnerCircle
+  m_Name: OutterCircle
   m_TagString: CrossHair
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &6458096426360829095
 GameObject:
   m_ObjectHideFlags: 0
@@ -118876,7 +119063,7 @@ GameObject:
   - component: {fileID: 4732958485306307914}
   m_Layer: 5
   m_Name: CrossHair
-  m_TagString: CrossHair
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -119075,19 +119262,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4738137374732577435}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7524348166179629015}
-        m_TargetAssemblyTypeName: Scene_Controller, Assembly-CSharp
-        m_MethodName: ChangeScene
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Enemy_Test_Scene
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!4 &7436960502949105752 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6985883437763594053, guid: 6aec9714fa11c1d48afb7d71d37f3470, type: 3}
@@ -119131,18 +119306,6 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
---- !u!114 &7524348166179629015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4050962103322485492}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c6ace7317f897214d81bdaf41459d69a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Scene_Controller
 --- !u!224 &7639668735916972957
 RectTransform:
   m_ObjectHideFlags: 0
@@ -119175,6 +119338,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3955667609115515700}
+  - {fileID: 1074346016}
   - {fileID: 2322914393088667039}
   m_Father: {fileID: 3252986011423685105}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -119526,7 +119690,7 @@ GameObject:
   - component: {fileID: 9053611656883897936}
   - component: {fileID: 8930093953460149288}
   m_Layer: 5
-  m_Name: Health_Img
+  m_Name: HealthBck_Img
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

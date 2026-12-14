@@ -5,7 +5,6 @@ TagManager:
   serializedVersion: 3
   tags:
   - CinemachineTarget
-  - explosionJump
   - Enemy
   - CrossHair
   - Medkit
@@ -15,10 +14,9 @@ TagManager:
   - UpgradesContainer
   - SniperZoom
   - bin
-  - HealthBox
-  - ShieldBox
-  - EnemyHead
-  - PauseMenu
+  - EventTrigger
+  - DefenseObjective
+  - loot
   layers:
   - Default
   - TransparentFX

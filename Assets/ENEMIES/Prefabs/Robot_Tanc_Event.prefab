@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 5008552498277748549}
   - component: {fileID: 168051309122309811}
   m_Layer: 7
-  m_Name: Head
+  m_Name: StompHead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -866,8 +866,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3309609476822120010}
-  - {fileID: 5008552498277748549}
   - {fileID: 3768802093154979550}
+  - {fileID: 5008552498277748549}
   m_Father: {fileID: 8721097301304606162}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &5491971398565912134
