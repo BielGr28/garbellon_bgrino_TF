@@ -23,6 +23,7 @@ public class LevelXPManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI currentXPText;
     [SerializeField] private Slider gameXPSlider;
     [SerializeField] private GameObject crosshair;
+    [SerializeField] private GameObject sniperZoom;
 
 
     void Awake()
@@ -75,7 +76,8 @@ public class LevelXPManager : MonoBehaviour
 
         //crosshair.enabled = false;
         playerHpBanner.SetActive(false); 
-        playerWeaponBanner.SetActive(false); 
+        playerWeaponBanner.SetActive(false);
+        sniperZoom.SetActive(false); 
 
         //Logic
         Time.timeScale = 0f;
@@ -102,7 +104,8 @@ public class LevelXPManager : MonoBehaviour
 
        // crosshair.enabled = true;
         playerHpBanner.SetActive(true); 
-        playerWeaponBanner.SetActive(true); 
+        playerWeaponBanner.SetActive(true);
+        sniperZoom.SetActive(true); 
 
         //Logic
         Time.timeScale = 1f;

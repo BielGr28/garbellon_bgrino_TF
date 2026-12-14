@@ -89421,10 +89421,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoreManager
   storeMenu: {fileID: 1879218032}
-  crosshair: {fileID: 4732958485306307914}
+  crosshair: {fileID: 0}
   playerHpBanner: {fileID: 2940184056712396745}
   playerWeaponBanner: {fileID: 5322401118704013197}
-  sniperZoom: {fileID: 2787062964601691674}
+  sniperZoom: {fileID: 0}
   resourceManager: {fileID: 8734736320839621652}
   storeCoinText: {fileID: 1839642928}
   playerCoinBanner: {fileID: 266716022}
@@ -117244,6 +117244,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1648302377383686952, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: EnemyHeadLayer.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
     - target: {fileID: 2538491876245996445, guid: 5658f8382c7a6624592651767920e697, type: 3}
       propertyPath: _playerXP
       value: 
@@ -117300,6 +117304,10 @@ PrefabInstance:
       propertyPath: storeManager
       value: 
       objectReference: {fileID: 1711846759}
+    - target: {fileID: 7991378611419999022, guid: 5658f8382c7a6624592651767920e697, type: 3}
+      propertyPath: _inputActions
+      value: 
+      objectReference: {fileID: -944628639613478452, guid: c2087af29d0e7a04fb05203257a73d97, type: 3}
     - target: {fileID: 9158555736738307943, guid: 5658f8382c7a6624592651767920e697, type: 3}
       propertyPath: m_Name
       value: Player
@@ -118302,8 +118310,7 @@ MonoBehaviour:
   currentLvlText: {fileID: 1057672686}
   currentXPText: {fileID: 466212380}
   gameXPSlider: {fileID: 168803362}
-  crosshair: {fileID: 4732958485306307914}
-  sniperZoom: {fileID: 2787062964601691674}
+  crosshair: {fileID: 0}
 --- !u!1 &4566643114784312766
 GameObject:
   m_ObjectHideFlags: 0

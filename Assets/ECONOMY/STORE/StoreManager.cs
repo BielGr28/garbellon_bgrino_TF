@@ -14,6 +14,7 @@ public class StoreManager : MonoBehaviour
     [SerializeField] private GameObject crosshair;
     [SerializeField] private GameObject playerHpBanner;
     [SerializeField] private GameObject playerWeaponBanner;
+    [SerializeField] private GameObject sniperZoom;
 
     [Header("Economy")]
     [SerializeField] private ResourceManager resourceManager;
@@ -51,10 +52,11 @@ public class StoreManager : MonoBehaviour
         {
             img.enabled = false;
         }    
-
+        sniperZoom.SetActive(false);
         //crosshair.enabled = false;
         playerHpBanner.SetActive(false); 
         playerWeaponBanner.SetActive(false); 
+
 
         //Logic
         Time.timeScale = 0f;
@@ -71,6 +73,7 @@ public class StoreManager : MonoBehaviour
         Debug.Log("Store closed");
         storeMenu.SetActive(false);
         isStoreOpened = false;
+
         playerCoinBanner.SetActive(true);
         playerXPBanner.SetActive(true);
 
@@ -79,10 +82,11 @@ public class StoreManager : MonoBehaviour
         {
             img.enabled = true;
         }   
-
+        sniperZoom.SetActive(true);
         //crosshair.enabled = true;
         playerHpBanner.SetActive(true); 
         playerWeaponBanner.SetActive(true); 
+
 
         //Logic
         Time.timeScale = 1f;

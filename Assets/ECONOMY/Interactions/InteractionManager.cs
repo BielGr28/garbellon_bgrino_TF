@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 //ATTACH TO PLAYER 
 
@@ -7,6 +8,8 @@ public class InteractionManager : MonoBehaviour
 {
 
     [Header("Interaction Settings")]
+    [SerializeField] private InputActionAsset _inputActions;
+    private InputAction _interactAction;
     [SerializeField] private float distance = 3f;
     [SerializeField] private LayerMask mask;
     private Camera cam;
@@ -22,6 +25,7 @@ public class InteractionManager : MonoBehaviour
         cam = Camera.main;
         promptText = GameObject.Find("Prompt_text").GetComponent<TextMeshProUGUI>();
         storeManager = GameObject.Find("StoreManager").GetComponent<StoreManager>();
+        _interactAction = InputSystem.actions.FindAction("Interact");
     }
 
     void Update()
@@ -42,12 +46,12 @@ public class InteractionManager : MonoBehaviour
             {
                 promptText.text =  hitInfo.collider.GetComponent<Interactable>().promptMessage;
                 
-                if(StoreManager.isStoreOpened == false && Input.GetKeyDown(KeyCode.F))
+                if(StoreManager.isStoreOpened == false && Input.GetKeyDown(KeyCode.F)/*_interactAction.WasPressedThisFrame()*/)
                 {
                     storeManager.OpenStore();
                     //shopManager.SetShopItems();
                 }
-                else if (StoreManager.isStoreOpened == true && Input.GetKeyDown(KeyCode.F)/* || Input.GetKeyDown(KeyCode.Escape)*/)
+                else if (StoreManager.isStoreOpened == true && _interactAction.WasPressedThisFrame()/* || Input.GetKeyDown(KeyCode.Escape)*/)
                 {
                     storeManager.CloseStore();
                 }
