@@ -54,7 +54,7 @@ public class Pistol : Weapon
     {
         //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
 
-        SetDefaultStats(4.0f,20,1.1f,.5f,.013f,30.0f,0.2f);
+        SetDefaultStats(4.0f,16,1.1f,.5f,.013f,30.0f,0.2f);
         SpreadResetMultiplier = 0.3f;
         Icon = _pistolIcon;
     }
@@ -67,7 +67,7 @@ public class Pistol : Weapon
         if(currentSpread > 0.001f)
         {
             currentSpread = Mathf.Lerp(currentSpread, 0.0f,Time.deltaTime * SpreadResetMultiplier);
-            Debug.LogWarning(currentSpread);
+            //Debug.LogWarning(currentSpread);
 
             currentScale.x = Mathf.Lerp(currentScale.x,1.0f,0.5f * Time.deltaTime);
             currentScale.y = Mathf.Lerp(currentScale.y,1.0f,0.5f * Time.deltaTime);
@@ -80,18 +80,6 @@ public class Pistol : Weapon
         }
         
     }
-
-
-    /*public override void CroshairState(GameObject croshair, float scaleMultiplier)
-    {
-       RectTransform rect = croshair.GetComponent<RectTransform>();
-        Vector3 currecntScale = rect.localScale;
-    
-        currecntScale.x += scaleMultiplier;
-        currecntScale.y += scaleMultiplier;
-
-        rect.localScale = currecntScale;
-    }*/
 
     //Not used in this weapon
     public override void Special()
@@ -109,7 +97,7 @@ public class Pistol : Weapon
            _audioSource.Play();
             
             _animator.SetTrigger(AN_SHOOT);
-            CroshairState(Croshair, 0.5f);
+            CroshairState(Croshair, SpreadResetMultiplier);
 
             //Precision seria el maxim possible.
             //Multiplicador comensaria a tot als 0.0f;
@@ -132,12 +120,9 @@ public class Pistol : Weapon
                 Destroy(bulletImpact,0.15f);
                 
                 EnemyLogic enemy = hit.collider.GetComponentInParent<EnemyLogic>();
-                if(enemy != null)//hit.collider.transform.root.CompareTag("Enemy"))
+                if(enemy != null)
                 {
                     float distanceToTarget = Vector3.Distance(PSPoint.position,hit.point);
-                    //float multiplier = _weaponController.generalUpgrades.damageMultiplier;
-                    //Debug.Log($"DISTANCE: {distanceToTarget} || DAMAGE: {CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)}");
-                    
                     hit.collider.GetComponentInParent<Enemy_Health>().EnemyDamaged(Mathf.RoundToInt(CalculateDamage(distanceToTarget,_weaponController.generalUpgrades)), hit);
                 }
             }

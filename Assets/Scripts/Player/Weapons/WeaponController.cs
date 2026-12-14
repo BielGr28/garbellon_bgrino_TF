@@ -28,7 +28,7 @@ public class WeaponController : MonoBehaviour
 
     [Header("WEAPONS UI")]
     public TextMeshProUGUI _gunAmmo; 
-    public GameObject gunCroshair;
+    public GameObject gunCroshair; 
     public Image currentIcon;
     public Image secondIcon;
 

@@ -36,6 +36,9 @@ public abstract class Weapon : MonoBehaviour
     public const string AN_RELOAD = "Reload";
     public const string AN_SPRINTING = "IsSprinting";
     public const string AN_GROUNDED = "IsGrounded";
+    private Color DefaultCrossColor = new Color(255f, 255f, 255f, 0.6f);
+    private Color EnemyCrossColor = new Color(255f, 0f, 0f, 0.6f);
+    
     
 
     //Sets weapon's base stats.
@@ -52,16 +55,16 @@ public abstract class Weapon : MonoBehaviour
     }
     public virtual float CalculateDamage(float hitDistance, WeaponGeneralUpgrades generalUpgrades )
     { 
-        Debug.Log(hitDistance); 
+        //Debug.Log(hitDistance); 
         //Damage Applying Efects
-        float damageWithEffects = generalUpgrades.ApplySpecialEffects(this,hitDistance);
-        ESPECIALEFFECTS ignoreDistance = ESPECIALEFFECTS.FURTHERMAXDISTANCE;
+        float damageWithEffects = generalUpgrades.Damage_ApplySpecialEffects(this,hitDistance);
+        //ESPECIALEFFECTS ignoreDistance = ESPECIALEFFECTS.FURTHERMAXDISTANCE;
 
         //Float used to output final damage.
         float outputDamage;
         
         //Check distance to target condition.
-        if(generalUpgrades.playerSpecials.Contains(ignoreDistance))
+        if(generalUpgrades.playerSpecials.Contains(ESPECIALEFFECTS.FURTHERMAXDISTANCE))
         {
             outputDamage = damageWithEffects;
         }
@@ -80,11 +83,13 @@ public abstract class Weapon : MonoBehaviour
         //Random number to check if damage crits or no.
         float critRnd = Random.Range(0.01f,MAX_CRITCHANCE);
 
+        float outputCrit = generalUpgrades.CriticalChance_ApplySpecialEffects(this,hitDistance);
+        Debug.Log($"Base Crit = {CritChance} || Effects Crit = {outputCrit}");
+        
         //Check for crit chance.
-        if(critRnd <= CritChance)
+        if(critRnd <= outputCrit)
         {
             outputDamage *= CRIT_MULTIPLIER;
-            Debug.Log("CRITICAL");
             return outputDamage;
         }
         else
@@ -107,14 +112,14 @@ public abstract class Weapon : MonoBehaviour
             {
                 foreach (var img in images)
                 {
-                    img.color = Color.red;
+                    img.color = EnemyCrossColor;
                 }
             }
             else
             {
                 foreach (var img in images)
                 {
-                    img.color = Color.white;
+                    img.color = DefaultCrossColor;
                 }
             }
         }
@@ -171,8 +176,9 @@ public abstract class Weapon : MonoBehaviour
         RectTransform rect = croshair.GetComponent<RectTransform>();
         Vector3 currecntScale = rect.localScale;
     
-        currecntScale.x += Precision;
-        currecntScale.y += Precision;
+
+        currecntScale.x += Mathf.Min(scaleMultiplier, 4.0f);
+        currecntScale.y += Mathf.Min(scaleMultiplier, 4.0f);
 
         rect.localScale = currecntScale;
     }

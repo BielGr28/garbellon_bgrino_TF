@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 //Controls the player movement.
 public class PlayerController : MonoBehaviour
 {
-    //Player components.
     private CharacterController _controller;
     private CameraController _cameraController;
     public PlayerHealth _playerHealth;
@@ -54,8 +53,8 @@ public class PlayerController : MonoBehaviour
     [Header("AUDIO")]
     private AudioSource audioSource;
     [SerializeField] AudioClip stompClip;
-    //[SerializeField] AudioClip jumpClip;
-    //[SerializeField] AudioClip slidingClip;
+    [SerializeField] AudioClip jumpClip;
+    [SerializeField] AudioClip slidingClip;
 
     void Awake()
     {
@@ -88,7 +87,7 @@ public class PlayerController : MonoBehaviour
         Slide();
     }
 
-    //Use Raycasting, preferable to use in FixUpdate method.
+    //Using Raycasting, preferable to use in FixUpdate method.
     void FixedUpdate()
     {
        StompEnemy();
@@ -115,7 +114,7 @@ public class PlayerController : MonoBehaviour
         }
         else if(Crouching)
         {
-            _speed = MoveSpeed * 0.8f;
+            _speed = MoveSpeed * 0.7f;
         }
         else
         {
@@ -162,12 +161,13 @@ public class PlayerController : MonoBehaviour
             _coyoteTimer -= Time.deltaTime; 
         }
 
-        if(_coyoteTimer > 0f && _jumpAction.WasPressedThisFrame())
+        if(_coyoteTimer > 0.0f && _jumpAction.WasPressedThisFrame())
         {  
             if(Crouching)
             {
                 Crouching = false; 
                 Sliding = false;
+                audioSource.Stop();
                 //_cameraController.cinemachineCamera.Lens.FieldOfView = _cameraController.BaseFOV;
                 _controller.height = 2.0f; 
                 _cameraController.AdjustCameraRoot();
@@ -175,7 +175,11 @@ public class PlayerController : MonoBehaviour
             } 
             
             //The Unity Documentation provides this formular in order to calculate the player jump. 
+            //This formula is based on the mathematical formula used to calculate a projectile speed on a parabole.
             _verticalVelocity = Mathf.Sqrt(JumpHeight * -3f * Gravity);
+
+            audioSource.clip = jumpClip;
+            audioSource.Play();
         }
 
         _verticalVelocity +=  Gravity *2f * Time.deltaTime;
@@ -189,7 +193,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void Crouch(Vector3 movementVector) //(float currentSpeed)
+    void Crouch(Vector3 movementVector)
     {
         //Crouching false when not grounded;
         float currentSpeed = movementVector.magnitude;
@@ -202,9 +206,10 @@ public class PlayerController : MonoBehaviour
             if(currentSpeed > 0.0f)
             {
                 Debug.Log("Start Slide");
+                audioSource.clip = slidingClip;
+                audioSource.Play();
                 _slideDirection = movementVector;
                 _slideVelocity = _speed * 1.5f;
-                //_cameraController.cinemachineCamera.Lens.FieldOfView = _cameraController.SlideFOV;
                 Sliding = true;
             }
 
@@ -213,7 +218,7 @@ public class PlayerController : MonoBehaviour
         {
             Crouching = false;
             Sliding = false;
-            //_cameraController.cinemachineCamera.Lens.FieldOfView = _cameraController.BaseFOV;
+            audioSource.Stop();
             _controller.height = 2.0f;
             _cameraController.AdjustCameraRoot();
             
@@ -225,17 +230,16 @@ public class PlayerController : MonoBehaviour
     {
         if(Sliding && Grounded)
         {
-           // _cameraController.cinemachineCamera.Lens.FieldOfView = Mathf
             _slideVelocity -= _speed *1.5f * Time.deltaTime;
             _controller.Move(_slideDirection * _slideVelocity * Time.deltaTime);
-            //_cameraController.cinemachineCamera.Lens.FieldOfView = Mathf.Lerp(_cameraController.cinemachineCamera.Lens.FieldOfView,_cameraController.BaseFOV,2f * Time.deltaTime);
 
            // Debug.Log(_speed);
 
             if(_slideVelocity <= _speed * 0.7f)
             {   
+                
                 Sliding = false;
-                //_cameraController.cinemachineCamera.Lens.FieldOfView = _cameraController.BaseFOV;
+                audioSource.Stop();
                 Debug.Log("STOP SLIDING");
             }
         }       
@@ -255,8 +259,6 @@ public class PlayerController : MonoBehaviour
 
     }
 
-
-
     void StompEnemy()
     {
         RaycastHit hit;
@@ -275,4 +277,5 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+
 }

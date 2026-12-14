@@ -17,6 +17,6 @@ MonoBehaviour:
   upgradeDescription: Increase current weapon damage by 10%
   upgradeType: 1
   upgradeRarity: 0
-  unlockLevel: 0
+  unlockLevel: 1
   shopCost: 5
   DamageIncrease: 1.1

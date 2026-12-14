@@ -18,6 +18,7 @@ TagManager:
   - HealthBox
   - ShieldBox
   - EnemyHead
+  - PauseMenu
   layers:
   - Default
   - TransparentFX

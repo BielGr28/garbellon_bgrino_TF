@@ -23,6 +23,9 @@ public class Shotgun : Weapon
 
     public override Sprite Icon {set;get;}
 
+    [HideInInspector]
+    public float BaseSpread = 0.04f;
+
     public float BulletSpread;
     public int BulletsPerShot = 6;
 
@@ -54,7 +57,7 @@ public class Shotgun : Weapon
     void Awake()
     {
         //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
-        SetDefaultStats(4.0f,10,1.5f,0.8f,0.2f,10.0f,0.15f);
+        SetDefaultStats(4.0f,8,1.5f,0.8f,0.2f,10.0f,0.15f);
         SpreadResetMultiplier = 0.3f;
         Icon = _shotgunIcon;
     }
@@ -67,8 +70,6 @@ public class Shotgun : Weapon
         if(currentSpread > 0.001f)
         {
             currentSpread = Mathf.Lerp(currentSpread, 0.0f,Time.deltaTime * SpreadResetMultiplier);
-            Debug.LogWarning(currentSpread);
-
             currentScale.x = Mathf.Lerp(currentScale.x,1.0f,0.5f * Time.deltaTime);
             currentScale.y = Mathf.Lerp(currentScale.y,1.0f,0.5f * Time.deltaTime);
 
@@ -142,6 +143,7 @@ public class Shotgun : Weapon
         if(CurrentAmmo < TotalAmmo)
         {
             currentSpread = 0.0f;
+            BulletSpread = BaseSpread;
             _animator.SetTrigger(AN_RELOAD);
             _audioSource.clip = _reloadingClip;
             _audioSource.Play();

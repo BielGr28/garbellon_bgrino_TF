@@ -56,7 +56,7 @@ public class AssaultRifle : Weapon
     void Awake()
     {
         //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
-        SetDefaultStats(6.5f,40,1.5f,0.2f,0.02f,25.0f,0.1f);
+        SetDefaultStats(6.5f,32,1.5f,0.2f,0.02f,25.0f,0.1f);
         SpreadResetMultiplier = 0.35f;
         Icon = _rifleIcon;
     }
@@ -70,7 +70,7 @@ public class AssaultRifle : Weapon
         if(currentSpread > 0.001f)
         {
             currentSpread = Mathf.Lerp(currentSpread, 0.0f,Time.deltaTime * SpreadResetMultiplier);
-            Debug.LogWarning(currentSpread);
+            // /Debug.LogWarning(currentSpread);
 
             currentScale.x = Mathf.Lerp(currentScale.x,1.0f,0.5f * Time.deltaTime);
             currentScale.y = Mathf.Lerp(currentScale.y,1.0f,0.5f * Time.deltaTime);
@@ -80,6 +80,11 @@ public class AssaultRifle : Weapon
         else
         {
             rect.localScale = new Vector3(1.0f,1.0f,1.0f);
+        }  
+        
+        if(currentSpread >= Precision-0.001f)
+        {
+            Debug.Log(rect.localScale);
         }
         
     }
@@ -99,7 +104,7 @@ public class AssaultRifle : Weapon
            _audioSource.Play();
             
             _animator.SetTrigger(AN_SHOOT);
-            CroshairState(Croshair, 0.5f);
+            CroshairState(Croshair, SpreadResetMultiplier);
 
             currentSpread = Mathf.Min(Precision, currentSpread + 0.002f);
 

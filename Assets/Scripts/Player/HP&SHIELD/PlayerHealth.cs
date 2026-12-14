@@ -1,0 +1,201 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.InputSystem;
+
+public class PlayerHealth : MonoBehaviour
+{   
+    [SerializeField] private InputActionAsset _inputActions;
+    private InputAction _debugAction;
+    private PlayerController _playerController;
+    private WeaponController _weaponController;
+    private CameraController _cameraController;
+    [SerializeField] private LevelXPManager _playerXP;
+    [SerializeField] GameObject DeathPanel;
+
+    [Header("PLAYER HEALTH ELEMENTS")]
+    public float currentHealth;
+    public float maxHealth;
+    public float chipHpSpeed = 2f;
+    public float lerpHealthTimer;
+    [SerializeField] Image healthBarFr;
+    [SerializeField] Image healthBarBck;
+    [SerializeField] TextMeshProUGUI healthText;
+    public Color greenHealth;
+    public Color orangeHealth;
+    public Color redHealth;
+    public Color gainHealthColor;
+    public Color loseHealthColor;
+    //public Color 
+
+    [Header("PLAYER SHIELD ELEMENTS")]
+    public float currentShield;
+    [SerializeField] Image shieldBar;
+    [SerializeField] TextMeshProUGUI shieldText;
+
+
+    private void Awake() 
+    {
+        Time.timeScale = 1.0f;
+        _debugAction = InputSystem.actions.FindAction("Debugger");
+        _playerController = GetComponent<PlayerController>();
+        _cameraController = GetComponent<CameraController>();
+        _weaponController = GetComponentInChildren<WeaponController>();
+        UpdateUI();
+    } 
+    void Update()
+    {
+        if(_debugAction.WasPressedThisFrame())
+        {
+            TakeDamage(10);
+        }
+
+        if(Input.GetKeyDown(KeyCode.M))
+        {
+            GainHealth(10.0f);
+        }
+        HealthUIModify();
+    }
+    public void TakeDamage(float damage)
+    {   
+        if(currentShield > 0.0f)
+        {
+            currentShield -= damage;
+            if(currentShield <= 0.0f)
+            {
+                currentHealth -= Mathf.Abs(currentShield);
+            }
+        }
+        else
+        {
+            if(damage >= currentHealth)
+            {
+                currentHealth = 0.0f;
+                Die();
+            }
+            else
+            {
+                currentHealth -= damage;
+            }
+            lerpHealthTimer = 0f;
+        }
+        UpdateUI();
+        
+    }
+
+    public void GainHealth(float healthToGain)
+    {
+        float totalHealthSum = currentHealth + healthToGain;
+        if(totalHealthSum >= maxHealth)
+        {
+            currentHealth = maxHealth;
+        }
+        else
+        {
+            currentHealth = totalHealthSum;
+        }
+        lerpHealthTimer = 0f;
+        UpdateUI();
+    }
+
+    public void GainShield(float shieldToGain)
+    {
+        currentShield += shieldToGain;
+        UpdateUI();
+    }
+
+    public void HealthUIModify()
+    {
+        float fillFront = healthBarFr.fillAmount;
+        float fillBack = healthBarBck.fillAmount;
+        float health = currentHealth / maxHealth;
+
+        if(fillBack > health)
+        {
+            healthBarFr.fillAmount = health;
+            healthBarBck.color = loseHealthColor;
+            lerpHealthTimer += Time.deltaTime;
+            float percentComplete = lerpHealthTimer/chipHpSpeed;
+            percentComplete *= percentComplete; //Ease in effect
+            healthBarBck.fillAmount = Mathf.Lerp(fillBack,health,percentComplete);
+        }
+
+        if(fillFront < health)
+        {
+            healthBarBck.color = gainHealthColor;
+            healthBarBck.fillAmount = health;
+            lerpHealthTimer += Time.deltaTime;
+            float percentComplete = lerpHealthTimer/chipHpSpeed;
+            percentComplete *= percentComplete; //Ease in effect
+            healthBarFr.fillAmount = Mathf.Lerp(fillFront,healthBarBck.fillAmount, percentComplete);
+        }
+
+    }
+    public void UpdateUI()
+    {
+        string healthString = $"{Mathf.RoundToInt(currentHealth)} / {Mathf.RoundToInt(maxHealth)}";
+        healthText.text = healthString;       
+        healthBarFr.color = HealthBarColor(currentHealth);
+
+        if(currentShield > 0)
+        {
+            string shieldString = $"{Mathf.RoundToInt(currentShield)}";
+            shieldBar.enabled = true;
+            shieldText.enabled = true;
+            shieldText.text = shieldString;
+        }
+        else
+        {
+            shieldText.enabled = false;
+            shieldBar.enabled = false;
+        }
+    }
+
+    private Color HealthBarColor(float current)
+    {
+        //If health is above 75% return Green.
+        if(current >= (maxHealth * 0.75f))
+        {
+            return greenHealth;
+        }
+        //If health is above 15% return Orange.
+        else if(current >= (maxHealth * 0.15f))
+        {
+            return orangeHealth;
+        }
+        //If health is below 15% return Red.
+        else
+        {
+            return redHealth;
+        }
+    }
+
+    public void Die()
+    {
+        
+        DeathPanel.SetActive(true);
+        _cameraController.enabled = false;
+        _playerController.enabled = false;
+        _playerXP.enabled = false;
+        _weaponController.enabled = false;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        
+        Time.timeScale = 0.0f;
+
+    }
+
+
+    void OnTriggerEnter(Collider other)
+    {   
+        string tag = other.gameObject.tag;
+
+        switch(tag)
+        {
+            case "StoreZone":
+                other.transform.GetComponentInChildren<ActivateShop>().SetShopItems();
+            break;
+        }
+    }
+}

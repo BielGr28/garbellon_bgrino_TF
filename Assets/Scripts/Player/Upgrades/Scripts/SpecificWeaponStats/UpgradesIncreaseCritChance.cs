@@ -11,10 +11,8 @@ public class UpgradesIncreaseCritChance : Upgrades
 
     public override void UpgradeCurrentWeapon(Weapon upgradeWeapon)
     {
-        float value = upgradeWeapon.CritChance * CRIncreasePercentage;
-
         //Cut fire rate to maximum
-        upgradeWeapon.CritChance = Mathf.Min(UPGRADES_LIMITS.MAX_CRIT, upgradeWeapon.CritChance + value);;
+        upgradeWeapon.CritChance = Mathf.Min(UPGRADES_LIMITS.MAX_CRIT, upgradeWeapon.CritChance + CRIncreasePercentage);;
 
         Debug.Log(upgradeWeapon.CritChance);
     }

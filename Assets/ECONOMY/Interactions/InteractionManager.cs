@@ -47,7 +47,7 @@ public class InteractionManager : MonoBehaviour
                     storeManager.OpenStore();
                     //shopManager.SetShopItems();
                 }
-                else if (StoreManager.isStoreOpened == true && Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.Escape))
+                else if (StoreManager.isStoreOpened == true && Input.GetKeyDown(KeyCode.F)/* || Input.GetKeyDown(KeyCode.Escape)*/)
                 {
                     storeManager.CloseStore();
                 }

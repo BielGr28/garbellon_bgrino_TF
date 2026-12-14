@@ -19,4 +19,4 @@ MonoBehaviour:
   upgradeRarity: 2
   unlockLevel: 3
   shopCost: 5
-  CRIncreasePercentage: 0.15
+  CRIncreasePercentage: 0.1
