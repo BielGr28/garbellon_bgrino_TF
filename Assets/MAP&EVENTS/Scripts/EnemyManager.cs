@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyManager : MonoBehaviour
+/*public class EnemyManager : MonoBehaviour
 {
     public static EnemyManager Instance;
 
@@ -20,4 +20,4 @@ public class EnemyManager : MonoBehaviour
     {
         AliveEnemies = Mathf.Max(0, AliveEnemies - 1);
     }
-}
+}*/

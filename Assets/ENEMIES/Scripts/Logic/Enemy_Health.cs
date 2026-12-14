@@ -10,7 +10,7 @@ public class Enemy_Health : MonoBehaviour
     [SerializeField] private GameObject floatingTextPrefab;
 
     [Header("Drops")]
-    [SerializeField] private GameObject[] prefabs; //0-xp > 1-coin
+    [SerializeField] private GameObject[] prefabs; //0-xp, 1-coin
     [Header("Rare Drops")]
     [SerializeField] [Range(0f,100f)] private float rareDropChance;
     [SerializeField] private RareDropData[] rareDrops;
@@ -38,7 +38,7 @@ public class Enemy_Health : MonoBehaviour
     }
 
 
-#region Recieve damage
+    #region Recieve damage
     public void EnemyDamaged(int damage, RaycastHit hit)
     {
         if (stats.currentHealth > 0) //DAMAGED
@@ -59,10 +59,10 @@ public class Enemy_Health : MonoBehaviour
             
         }
     }
-#endregion Recieve damage
+    #endregion Recieve damage
 
 
-#region Die
+    #region Die
     public void Die()
     {
         if(hasDied)
@@ -87,7 +87,7 @@ public class Enemy_Health : MonoBehaviour
     private IEnumerator DieRoutine(float timer)
     {
         //Drops
-            Loot(); Debug.Log("BASE LOOT");
+            Loot();
             RareDrops(); 
         
         //Disable
@@ -103,9 +103,9 @@ public class Enemy_Health : MonoBehaviour
         yield return new WaitForSeconds(timer);
         //VFX
             Vector3 vfxPos = transform.GetComponentInChildren<MeshCollider>().bounds.center;
-            ParticleSystem explosion = Instantiate(enemy.effects[0], vfxPos, Quaternion.identity);
+            ParticleSystem explosion = Instantiate(enemy.effects[0], vfxPos, Quaternion.identity, bin);
             explosion.Play(); explosion.transform.localScale *= 1.4f;
-            explosion.transform.SetParent(bin);
+            //explosion.transform.SetParent(bin);
 
         //SFX
             enemy.audioSource.PlayOneShot(audioExplosion);
@@ -115,10 +115,10 @@ public class Enemy_Health : MonoBehaviour
             Destroy(gameObject, audioExplosion.length);
             Destroy(explosion.gameObject, 2f);
     }
-#endregion Die
+    #endregion Die
 
 
-#region Animation Data
+    #region Animation Data
     private bool CheckForExistingAnimation(string parameter)
     {
         //Used to find specific animation parameter in current enemy
@@ -148,10 +148,10 @@ public class Enemy_Health : MonoBehaviour
         }
         return 0f;
     }
-#endregion Animation Data
+    #endregion Animation Data
 
 
-#region Base Drops
+    #region Base Drops
     private Vector3 GetLootLandingPosition()
     {
         if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, Mathf.Infinity, groundLayer))
@@ -223,7 +223,7 @@ public class Enemy_Health : MonoBehaviour
             }
         }
     }
-#endregion Drops
+    #endregion Drops
 }
 
 

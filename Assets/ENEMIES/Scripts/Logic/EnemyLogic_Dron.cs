@@ -18,10 +18,9 @@ public class EnemyLogic_Dron : EnemyLogic
     [Header("Materials")]
     [SerializeField] private MeshRenderer dronRender;
     private Material eyeMat, reactorMat;
-    [Header("Audio")]
+    [Header("SFX")]
     [SerializeField] private AudioClip audioExplosion;
     [SerializeField] private AudioClip audioCharge;
-
 
 
     protected override void Awake()
@@ -37,7 +36,7 @@ public class EnemyLogic_Dron : EnemyLogic
     }
 
 
-#region States Logic
+    #region States Logic
     public override void IdleLogic() //What does while waiting
     {
         //Makes effect of dron disabled
@@ -71,16 +70,17 @@ public class EnemyLogic_Dron : EnemyLogic
     public override void OnEnterChase()
     {
         currentCharges = 0;
+        audioSource.PlayOneShot(audioActivation);
         eyeMat.SetColor("_EmissionColor", Color.red);
         reactorMat.SetColor("_EmissionColor", Color.red);
         ChangeChargeState(DroneChargeState.Warning);
     }
     
     public override bool CanTransitToAttack() { return false; }
-#endregion States Logic
+    #endregion States Logic
 
 
-#region ChaseLogic
+    #region ChaseLogic
     private void ChangeChargeState(DroneChargeState newState)
     {
         chargeState = newState;
@@ -107,7 +107,7 @@ public class EnemyLogic_Dron : EnemyLogic
     private void WarningState()
     {
         HoverAbovePlayer();
-        FacePlayer();
+        FaceTarget();
 
         stateTimer -= Time.deltaTime;
         if(stateTimer <= 0f) //WARNING TIME
@@ -171,10 +171,10 @@ public class EnemyLogic_Dron : EnemyLogic
 
         transform.position = pos;
     }
-#endregion ChaseLogic
+    #endregion ChaseLogic
 
 
-#region AttackLogic
+    #region AttackLogic
     public void Explode()
     {
         Debug.Log("BOOM");

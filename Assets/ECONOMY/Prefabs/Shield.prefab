@@ -139,8 +139,8 @@ MonoBehaviour:
   playerCol: {fileID: 0}
   jumpHeight: 3
   dropDuration: 1.5
-  detectionRange: 3
-  followSpeed: 5
+  detectionRange: 4
+  followSpeed: 8
 --- !u!114 &4582242884949573122
 MonoBehaviour:
   m_ObjectHideFlags: 0

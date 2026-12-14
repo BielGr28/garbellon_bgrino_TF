@@ -25,8 +25,9 @@ public class ProjectileLogic : MonoBehaviour
 
     private void OnTriggerEnter(Collider other) //COLISIONS
     {
-      
-        if(other.CompareTag("Player"))
+        string tag = other.gameObject.tag;
+
+        if(tag == "Player")
         {
             Debug.Log("Player Hitted!");
 
@@ -35,9 +36,16 @@ public class ProjectileLogic : MonoBehaviour
             
             Destroy(gameObject);
         }
-        else if(!other.CompareTag("Enemy"))
+        else if (tag == "DefenseObjective")
         {
-            //No hit player or Enemy -> wall hitted
+            DefenseObjective obj = other.GetComponent<DefenseObjective>();
+            obj?.TakeDamage(projectileDamage);
+
+            Destroy(gameObject);
+        }
+        else if(tag!="Enemy" && tag!="EventTrigger" && tag!="StoreZone" && tag!="Medkit" && tag!="Shield" && tag!="loot") 
+        {
+            //Everything projectile must go through
             Destroy(gameObject);
         }    
     }
