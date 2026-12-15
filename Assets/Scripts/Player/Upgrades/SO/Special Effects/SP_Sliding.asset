@@ -19,4 +19,4 @@ MonoBehaviour:
   upgradeRarity: 3
   unlockLevel: 3
   shopCost: 10
-  specialAbility: 8
+  specialAbility: 10

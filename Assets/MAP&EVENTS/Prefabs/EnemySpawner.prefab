@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 7966000913406938830}
   m_Layer: 0
   m_Name: EnemySpawner
-  m_TagString: Enemy
+  m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -82,7 +82,6 @@ MonoBehaviour:
   bin: {fileID: 9047745951602924801}
   enemies: []
   spawnPortalVFX: {fileID: 3059041250104357472, guid: 8d478dbe69871e6438b6a7b65cd118a4, type: 3}
-  portalDuration: 2
 --- !u!1 &6027045538910705978
 GameObject:
   m_ObjectHideFlags: 0

@@ -19,4 +19,4 @@ MonoBehaviour:
   upgradeRarity: 2
   unlockLevel: 2
   shopCost: 5
-  SpeedIncrease: 1.15
+  SpeedIncrease: 0.15

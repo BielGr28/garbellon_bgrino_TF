@@ -6,7 +6,6 @@ public class PlayerUI_Controller : MonoBehaviour
     [SerializeField] InputActionAsset _inputActions;
     private InputAction _pauseAction;
     [SerializeField] GameObject pauseMenu;
-    [SerializeField] StoreManager storeManager;
     private GameObject player;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

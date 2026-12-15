@@ -19,4 +19,4 @@ MonoBehaviour:
   upgradeRarity: 2
   unlockLevel: 0
   shopCost: 5
-  JumpIncrease: 1.15
+  JumpIncrease: 0.15
