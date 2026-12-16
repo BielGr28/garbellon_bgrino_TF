@@ -7,21 +7,14 @@ using UnityEngine.UI;
 
 public class Event_Defense : GameEvent
 {   
-    [Header("References")]
-    private Transform player;  //NEW
-    [SerializeField] private Transform playerRespawnPos;  //NEW
-    private Vector3 respawnPos;  //NEW
-    private int snapshotCoins;  //NEW
-    private ResourceManager resourceManager;  //NEW
-    [SerializeField] private EventActivator eventActivator; //NEW
     [Header("Spawn")]
     [SerializeField] private List<EnemySpawner> spawners;
     [SerializeField] private int maxAliveEnemies = 10;
     [SerializeField] private float spawnInterval = 2f;
     [Header("Defense")]
     [SerializeField] private float defenseDuration = 60f;
-    [SerializeField] private DefenseObjective defenseObjective;  //NEW
-    private bool isObjectiveDestroyed; //NEW
+    [SerializeField] private DefenseObjective defenseObjective;
+    private bool isObjectiveDestroyed;
     [Header("UI")]
     [SerializeField] private Slider healthSlider;
     [SerializeField] private Image fillImage;
@@ -29,25 +22,15 @@ public class Event_Defense : GameEvent
     [SerializeField] private TMP_Text defenseTimerText;
 
 
-    void Awake() //NEW
-    {
-        respawnPos = new Vector3(playerRespawnPos.position.x, playerRespawnPos.position.y, playerRespawnPos.position.z);
-        player = GameObject.FindGameObjectWithTag("Player").transform;
-        resourceManager = GameObject.Find("ResourceManager").GetComponent<ResourceManager>();
-        healthSlider.gameObject.SetActive(false); healthText.gameObject.SetActive(false);
-        defenseTimerText.gameObject.SetActive(false);
-    }
-
     public override void StartEvent()
     {
         base.StartEvent();
 
-        defenseObjective.OnObjectiveDestroyed += HandleObjectiveDestroyed;  //NEW
-        snapshotCoins = resourceManager.TotalRunCoins();
-        
         //UI
         healthSlider.gameObject.SetActive(true); healthText.gameObject.SetActive(true);
         defenseTimerText.gameObject.SetActive(true);
+        
+        defenseObjective.OnObjectiveDestroyed += HandleObjectiveDestroyed;
         defenseObjective.ResetHealthOnFail();
 
         StartCoroutine(DefenseRoutine());
@@ -59,7 +42,7 @@ public class Event_Defense : GameEvent
 
         StartCoroutine(SpawnRoutine());
 
-        ///Event state check
+        //Event state check
         float timer = defenseDuration;
         while (timer > 0f)
         {
@@ -121,21 +104,6 @@ public class Event_Defense : GameEvent
         }
     }
 
-    void UpdateHealthBar() 
-    {
-        if(healthSlider != null && healthText != null )
-        {
-            healthSlider.value = (float)defenseObjective.currentHealth / defenseObjective.maxHealth;
-            healthText.text = $"{defenseObjective.currentHealth} / {defenseObjective.maxHealth}";
-            fillImage.color = Color.Lerp(Color.red, Color.green, (float)defenseObjective.currentHealth / defenseObjective.maxHealth);
-        }
-    }
-    
-    void UpdateDefenseTimer(float currentTime)
-    {
-        defenseTimerText.text =  $"Defend: {Mathf.CeilToInt(currentTime)}s";
-    }
-
     private void HandleObjectiveDestroyed()
     {
         isObjectiveDestroyed = true;
@@ -174,7 +142,23 @@ public class Event_Defense : GameEvent
         playerH.currentShield = 0f;
         playerH.UpdateUI();
         
-        resourceManager.EventResetCoins(snapshotCoins);
         eventActivator.ResetActivator();
     }
+
+    #region UI
+    void UpdateHealthBar() 
+    {
+        if(healthSlider != null && healthText != null )
+        {
+            healthSlider.value = (float)defenseObjective.currentHealth / defenseObjective.maxHealth;
+            healthText.text = defenseObjective.currentHealth+"/"+defenseObjective.maxHealth;
+            fillImage.color = Color.Lerp(Color.red, Color.green, (float)defenseObjective.currentHealth / defenseObjective.maxHealth);
+        }
+    }
+    
+    void UpdateDefenseTimer(float currentTime)
+    {
+        defenseTimerText.text = "Defend: "+Mathf.CeilToInt(currentTime)+"s";
+    }
+    #endregion UI
 }

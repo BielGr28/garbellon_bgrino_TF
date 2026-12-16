@@ -17,7 +17,7 @@ public class ItemCardManager : MonoBehaviour
     [SerializeField] private RawImage rarityFrame;
     [SerializeField] private TMP_Text cost;
     [Header("References")]
-    private Button interactButton;
+    [SerializeField] private Button interactButton;
     [SerializeField] private Sprite[] rarityPrefabs; //sprite container
     [HideInInspector] public Upgrades currentUpgrade;
     private LevelXPManager levelXP;
@@ -26,7 +26,6 @@ public class ItemCardManager : MonoBehaviour
 
     void Awake()
     {
-        interactButton = GetComponent<Button>();
         levelXP = GameObject.Find("LevelManager").GetComponent<LevelXPManager>();
     }
 
@@ -44,10 +43,12 @@ public class ItemCardManager : MonoBehaviour
         Debug.Log("Card Initialized");
         currentUpgrade = data;
 
+        //item info
         title.text = data.upgradeName;
         description.text = data.upgradeDescription;
         icon.texture = data.upgradeIcon.texture;
 
+        //price
         if(currentCardSource == CardSource.Shop)
         {
             cost.text = data.shopCost.ToString();
@@ -56,6 +57,14 @@ public class ItemCardManager : MonoBehaviour
         {
             cost.transform.parent.gameObject.SetActive(false);
         }
+
+        interactButton.interactable = true;
+
+        //visual
+        icon.color = Color.white;
+        title.color = Color.white;
+        description.color = Color.white;
+        cost.color = Color.black;
 
         UpdateRarityFrame();
     }

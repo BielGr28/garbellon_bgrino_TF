@@ -28,7 +28,7 @@ public class EnemyLogic_Tank : EnemyLogic
     #region States
     public override void IdleLogic()
     {
-        if(rol == EnemyRol.Standard) /*NEW*/
+        if(rol == EnemyRol.Standard)
         {
             agent.ResetPath();
 
@@ -44,7 +44,7 @@ public class EnemyLogic_Tank : EnemyLogic
     public override void ChaseLogic()
     {
         FaceTarget();
-        if(rol == EnemyRol.Standard) /*NEW*/
+        if(rol == EnemyRol.Standard)
         {
             agent.SetDestination(player.position);
         }

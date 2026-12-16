@@ -340,6 +340,7 @@ MonoBehaviour:
   icon: {fileID: 774669469333569520}
   rarityFrame: {fileID: 1441706061364600490}
   cost: {fileID: 6621713512371900267}
+  interactButton: {fileID: 7414889532126059462}
   rarityPrefabs:
   - {fileID: 21300000, guid: d5e4d95722fb5494bb93fe59aeb96eed, type: 3}
   - {fileID: 21300000, guid: 9c91eef32086a5044a9fae20f9a7b908, type: 3}

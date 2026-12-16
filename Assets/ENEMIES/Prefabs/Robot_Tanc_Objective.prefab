@@ -2212,7 +2212,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
   bin: {fileID: 0}
-  floatingTextPrefab: {fileID: 0}
+  floatingTextPrefab: {fileID: 3375377270172723394, guid: b4e14d5dee67a4f4da30954d04888f5d, type: 3}
   prefabs:
   - {fileID: 7351489221007661102, guid: 0715b952f5a83fd409402e54f6516f22, type: 3}
   - {fileID: 6295949140571229052, guid: 9301a5a0f63f0bc4ab8740b887ac056f, type: 3}

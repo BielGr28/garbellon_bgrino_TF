@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Add it to each collider set to activate the corresponding area event
-/// </summary>
-
 public class EventActivator : MonoBehaviour
 {
     [Header("Event which would be activated")]
@@ -27,7 +23,7 @@ public class EventActivator : MonoBehaviour
         GetComponent<Collider>().enabled = false;
     }
 
-    public void ResetActivator() /*NEW*/
+    public void ResetActivator()
     {
         activated = false;
         GetComponent<Collider>().enabled = true;

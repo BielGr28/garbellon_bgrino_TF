@@ -43,12 +43,10 @@ public class Enemy_Health : MonoBehaviour
     {
         if (stats.currentHealth > 0) //DAMAGED
         {
-           // Debug.Log($"{gameObject.name} recibió {damage} de daño");
-           // Debug.Log($"{gameObject.name} vida {stats.currentHealth}");
             stats.currentHealth -= damage;
 
             //VFX sparks
-            ParticleSystem sparks = Instantiate(enemy.effects[1], hit.point, Quaternion.LookRotation(hit.normal));//transform.position, enemy.effects[1].transform.rotation);
+            ParticleSystem sparks = Instantiate(enemy.effects[1], hit.point, Quaternion.LookRotation(hit.normal));
             sparks.Play(); sparks.transform.SetParent(bin);
             Destroy(sparks.gameObject, 2f);
 
@@ -105,7 +103,6 @@ public class Enemy_Health : MonoBehaviour
             Vector3 vfxPos = transform.GetComponentInChildren<MeshCollider>().bounds.center;
             ParticleSystem explosion = Instantiate(enemy.effects[0], vfxPos, Quaternion.identity, bin);
             explosion.Play(); explosion.transform.localScale *= 1.4f;
-            //explosion.transform.SetParent(bin);
 
         //SFX
             enemy.audioSource.PlayOneShot(audioExplosion);
@@ -156,10 +153,8 @@ public class Enemy_Health : MonoBehaviour
     {
         if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, Mathf.Infinity, groundLayer))
         {
-            Debug.Log($"GROUND HIT -> Object: {hit.collider.name} | Point: {hit.point}");
             return hit.point + Vector3.up;
         }
-        Debug.Log("NO GROUND FOUND!");
         return transform.position;
     }
 

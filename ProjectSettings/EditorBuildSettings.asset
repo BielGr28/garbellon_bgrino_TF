@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/BIEL/Scenes/MainMenu.unity
+    guid: 6f46faaaa3234ed4d99f6001a2d0301b
+  - enabled: 1
     path: Assets/MAP&EVENTS/Scene&Terrain/Enemy_Test_Scene.unity
     guid: a693f365437357c49bd079ef3630108f
   m_configObjects:

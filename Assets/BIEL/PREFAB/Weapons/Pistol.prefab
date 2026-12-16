@@ -112,6 +112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pistol
   PSPoint: {fileID: 3242452038498783613}
+  currentSpread: 0
   _pistolIcon: {fileID: 21300000, guid: e6cfbf299289bbc408f8ad370be99c50, type: 3}
   _pistolAnimator: {fileID: 245110126737083874}
   _shootingPS: {fileID: 2482166760690314563, guid: 2620609ac9a3abe4fb50baf1b683a3fb, type: 3}
@@ -149,7 +150,7 @@ AudioSource:
   m_GameObject: {fileID: 7337801557067129043}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 306479128355344358, guid: d3147b72a1135094a9edd82f6c67bd9f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

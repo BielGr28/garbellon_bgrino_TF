@@ -386,6 +386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c24995f091ae42847a34655542517dc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shotgun
+  BaseSpread: 0
   BulletSpread: 0.04
   BulletsPerShot: 8
   PSPoint: {fileID: 2679623993428498385}
@@ -395,6 +396,7 @@ MonoBehaviour:
   _impactPS: {fileID: 6393189473668588994, guid: 63728c094107f394e887a9b7af8a443d, type: 3}
   _shootingClip: {fileID: 8300000, guid: 5c65ac95717df2446bd34c729301228f, type: 3}
   _reloadingClip: {fileID: 8300000, guid: 20bc36ad9af51e644bee8315411dea95, type: 3}
+  currentSpread: 0
 --- !u!95 &7263537949040389456
 Animator:
   serializedVersion: 7
@@ -426,7 +428,7 @@ AudioSource:
   m_GameObject: {fileID: 7307892540948062256}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 306479128355344358, guid: d3147b72a1135094a9edd82f6c67bd9f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

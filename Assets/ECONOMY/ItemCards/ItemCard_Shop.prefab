@@ -407,6 +407,7 @@ MonoBehaviour:
   icon: {fileID: 4502501675792226786}
   rarityFrame: {fileID: 5544819533835618228}
   cost: {fileID: 1710724712400742344}
+  interactButton: {fileID: 9038629844653499103}
   rarityPrefabs:
   - {fileID: 21300000, guid: d5e4d95722fb5494bb93fe59aeb96eed, type: 3}
   - {fileID: 21300000, guid: 9c91eef32086a5044a9fae20f9a7b908, type: 3}
@@ -684,8 +685,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Item
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: c521c247daa90aa4bb2e03388bb252b5, type: 2}
+  m_sharedMaterial: {fileID: 2806354678931208473, guid: c521c247daa90aa4bb2e03388bb252b5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -709,7 +710,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 59.7
+  m_fontSize: 55.55
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

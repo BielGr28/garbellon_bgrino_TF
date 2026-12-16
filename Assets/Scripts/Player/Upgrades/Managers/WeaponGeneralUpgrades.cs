@@ -203,12 +203,16 @@ public class WeaponGeneralUpgrades : MonoBehaviour
 
         if(totalAmmoMultiplier > 0.0f)
         {
+            //Total Ammo 
             float totalAmmoValue = (float)weapon.TotalAmmo;
-            float currentAmmoPercentage = (float)weapon.CurrentAmmo/totalAmmoValue;
+            float totalAmmoPercentage = totalAmmoValue * totalAmmoMultiplier;
+            totalAmmoValue += totalAmmoPercentage;         
 
-            totalAmmoValue *= totalAmmoMultiplier;
+            //Current Ammo
+            float currentAmmoPercentage = (float)weapon.CurrentAmmo/totalAmmoValue;
             float currentAmmoOutput = totalAmmoValue * currentAmmoPercentage;
 
+            //Apply
             weapon.TotalAmmo = Mathf.RoundToInt(totalAmmoValue);
             weapon.CurrentAmmo = Mathf.RoundToInt(currentAmmoOutput);
         }

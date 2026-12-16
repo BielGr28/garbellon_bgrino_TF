@@ -56,7 +56,7 @@ public class AssaultRifle : Weapon
     void Awake()
     {
         //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
-        SetDefaultStats(6.5f,32,1.5f,0.2f,0.02f,25.0f,0.1f);
+        SetDefaultStats(8.0f,32,1.5f,0.2f,0.02f,25.0f,0.1f);
         SpreadResetMultiplier = 0.35f;
         Icon = _rifleIcon;
     }

@@ -1,4 +1,3 @@
-
 public class State_Chase : State
 {
     public State_Idle _Idle;

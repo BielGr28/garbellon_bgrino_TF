@@ -32,7 +32,7 @@ public class DropLootLogic : MonoBehaviour
     }
 
 
-#region Drop Logic
+    #region Drop Logic
     public void Initialize(Vector3 targetPosition)
     {
         StartCoroutine(JumpRoutine(targetPosition));
@@ -77,10 +77,10 @@ public class DropLootLogic : MonoBehaviour
             CoinSpinAnim();
         }
     }
-#endregion Drop Logic
+    #endregion Drop Logic
 
 
-#region Specific functions
+    #region Specific functions
     private void LootFollowPlayer() //Allows follow player when in range
     {
         if(hasLanded)
@@ -96,7 +96,6 @@ public class DropLootLogic : MonoBehaviour
                 transform.position = Vector3.MoveTowards(transform.position, playerCol.bounds.center, incrementalSpeed * Time.deltaTime); //Loot moves to player
             }
         }
-        
     }
 
     void CoinSpinAnim()
@@ -106,5 +105,5 @@ public class DropLootLogic : MonoBehaviour
             transform.Rotate(0f, 0f, 90f * Time.deltaTime, Space.Self);
         }
     }
-#endregion Specific functions
+    #endregion Specific functions
 }   

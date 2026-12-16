@@ -46,12 +46,11 @@ public class InteractionManager : MonoBehaviour
             {
                 promptText.text =  hitInfo.collider.GetComponent<Interactable>().promptMessage;
                 
-                if(StoreManager.isStoreOpened == false && Input.GetKeyDown(KeyCode.F)/*_interactAction.WasPressedThisFrame()*/)
+                if(StoreManager.isStoreOpened == false && _interactAction.WasPressedThisFrame())
                 {
                     storeManager.OpenStore();
-                    //shopManager.SetShopItems();
                 }
-                else if (StoreManager.isStoreOpened == true && _interactAction.WasPressedThisFrame()/* || Input.GetKeyDown(KeyCode.Escape)*/)
+                else if (StoreManager.isStoreOpened == true && _interactAction.WasPressedThisFrame())
                 {
                     storeManager.CloseStore();
                 }

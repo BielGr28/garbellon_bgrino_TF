@@ -57,7 +57,7 @@ public class Shotgun : Weapon
     void Awake()
     {
         //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
-        SetDefaultStats(4.0f,8,1.5f,0.8f,0.2f,10.0f,0.15f);
+        SetDefaultStats(6.0f,8,1.5f,0.8f,0.2f,10.0f,0.15f);
         SpreadResetMultiplier = 0.3f;
         Icon = _shotgunIcon;
     }

@@ -12,12 +12,12 @@ public abstract class EnemyLogic : MonoBehaviour
     public AudioSource audioSource;
     public GameObject mesh;
     [Header("Enemy Rol")]
-    public EnemyRol rol; /*NEW*/
-    protected Transform targetObjective; /*NEW*/   
-    public bool hasObjective => targetObjective != null; /*NEW*/
+    public EnemyRol rol;
+    protected Transform targetObjective;  
+    public bool hasObjective => targetObjective != null;
     [Header ("Detection")]
-    public GameplayAwareness awarenessType; /*NEW*/
-    public bool HasDetectedPlayer { get; protected set; } /*NEW*/
+    public GameplayAwareness awarenessType;
+    public bool HasDetectedPlayer { get; protected set; }
     public float viewAngle = 120f;
     public LayerMask obstacleLayer;
     public float distanceToPlayer { get; private set; }
@@ -69,11 +69,11 @@ public abstract class EnemyLogic : MonoBehaviour
 
         if(!Physics.Raycast(eyePos, directionToPlayer, distanceToPlayer, obstacleLayer))
         {
-            HasDetectedPlayer = true; /*NEW*/
+            HasDetectedPlayer = true;
         }
     }
 
-    public void OnEventVisionTriggered() //Enemy detects player based on event activation /*NEW*/
+    public void OnEventVisionTriggered() //Enemy detects player based on event activation
     {
         HasDetectedPlayer = true;
     }
@@ -141,7 +141,7 @@ public abstract class EnemyLogic : MonoBehaviour
     public virtual void OnEnterChase(){} //Set basic stats for chase as charges left, state, animation, etc
     public virtual bool CanTransitToAttack() 
     { 
-        if(rol == EnemyRol.Standard) /*NEW*/
+        if(rol == EnemyRol.Standard)
         {
             return isInAttackRange;
         } 
@@ -150,13 +150,13 @@ public abstract class EnemyLogic : MonoBehaviour
     #endregion State Logics
 }
 
-public enum EnemyRol /*NEW*/
+public enum EnemyRol
 {
     Standard,
     ObjectiveAttacker
 }
 
-public enum GameplayAwareness /*NEW*/
+public enum GameplayAwareness
 {
     Individual,
     OnEvent
