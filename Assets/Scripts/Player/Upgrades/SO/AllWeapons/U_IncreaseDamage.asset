@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::U_IncreaseWeaponsDamage
   upgradeName: Heavy Guns
   upgradeIcon: {fileID: 21300000, guid: 3e2d139fb12e02a4a8d7c192135e2d61, type: 3}
-  upgradeDescription: Increse all weapons damage by 5%
+  upgradeDescription: Increse all weapons damage by 10%
   upgradeType: 2
   upgradeRarity: 1
   unlockLevel: 1
   shopCost: 5
-  DamageIncrease: 0.05
+  DamageIncrease: 0.1

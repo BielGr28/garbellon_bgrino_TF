@@ -10,8 +10,10 @@ public class PlayerHealth : MonoBehaviour
     private PlayerController _playerController;
     private WeaponController _weaponController;
     private CameraController _cameraController;
+    private PlayerUI_Controller _playerUI;
     [SerializeField] private LevelXPManager _playerXP;
     [SerializeField] GameObject DeathPanel;
+    [SerializeField] AudioSource GameMusic;
 
     [Header("PLAYER HEALTH ELEMENTS")]
     public float currentHealth;
@@ -39,8 +41,10 @@ public class PlayerHealth : MonoBehaviour
         Time.timeScale = 1.0f;
         _debugAction = InputSystem.actions.FindAction("Debugger");
         _playerController = GetComponent<PlayerController>();
+        _playerUI = GetComponent<PlayerUI_Controller>();
         _cameraController = GetComponent<CameraController>();
         _weaponController = GetComponentInChildren<WeaponController>();
+
         UpdateUI();
     } 
     void Update()
@@ -176,11 +180,16 @@ public class PlayerHealth : MonoBehaviour
         DeathPanel.SetActive(true);
         _cameraController.enabled = false;
         _playerController.enabled = false;
+        _playerUI.enabled = false;
         _playerXP.enabled = false;
         _weaponController.enabled = false;
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        GetComponent<AudioSource>().Stop();
+        GameMusic.Stop();
+        
         
         Time.timeScale = 0.0f;
 

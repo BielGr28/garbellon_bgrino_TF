@@ -6,6 +6,7 @@ public class PlayerUI_Controller : MonoBehaviour
     [SerializeField] InputActionAsset _inputActions;
     private InputAction _pauseAction;
     [SerializeField] GameObject pauseMenu;
+    [SerializeField] AudioSource gameMusic;
     private GameObject player;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -35,6 +36,7 @@ public class PlayerUI_Controller : MonoBehaviour
             Time.timeScale = 0.0f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            gameMusic.Pause();
             player.GetComponent<PlayerController>().enabled = false;
             player.GetComponent<CameraController>().enabled = false;
             player.GetComponentInChildren<WeaponController>().enabled = false;
@@ -44,6 +46,7 @@ public class PlayerUI_Controller : MonoBehaviour
             Time.timeScale = 1.0f;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+            gameMusic.UnPause();
             player.GetComponent<PlayerController>().enabled = true;
             player.GetComponent<CameraController>().enabled = true;
             player.GetComponentInChildren<WeaponController>().enabled = true; 

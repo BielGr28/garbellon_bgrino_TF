@@ -197,6 +197,7 @@ public class PlayerController : MonoBehaviour
     {
         //Crouching false when not grounded;
         float currentSpeed = movementVector.magnitude;
+        
         if(Grounded && _crouchAction.WasPressedThisFrame())
         {
             Crouching = true;
@@ -223,8 +224,8 @@ public class PlayerController : MonoBehaviour
             _cameraController.AdjustCameraRoot();
             
         }
-  
-    }  
+    }    
+
 
     private void Slide()
     {
@@ -237,7 +238,6 @@ public class PlayerController : MonoBehaviour
 
             if(_slideVelocity <= _speed * 0.7f)
             {   
-                
                 Sliding = false;
                 audioSource.Stop();
                 Debug.Log("STOP SLIDING");

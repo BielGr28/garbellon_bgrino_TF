@@ -54,7 +54,7 @@ public class Pistol : Weapon
     {
         //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
 
-        SetDefaultStats(4.0f,16,1.1f,.5f,.013f,30.0f,0.2f);
+        SetDefaultStats(6.0f,16,1.1f,.5f,.013f,30.0f,0.2f);
         SpreadResetMultiplier = 0.3f;
         Icon = _pistolIcon;
     }
