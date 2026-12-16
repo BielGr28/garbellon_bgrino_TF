@@ -1,18 +1,18 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
-
-/// <summary>
-/// Manages current event
-/// </summary>
 
 public class GameFlowManager : MonoBehaviour
 {
     [SerializeField] private List<GameEvent> events;
     private int currentEventIndex = -1;
+    [SerializeField] private GameObject gameCompletedPanel;
 
 
     private void Start()
     {
+        gameCompletedPanel.SetActive(false);
+
         foreach (GameEvent gameEvent in events)
         {
             gameEvent.OnEventCompleted += HandleEventCompleted;
@@ -44,5 +44,6 @@ public class GameFlowManager : MonoBehaviour
     private void GameCompleted()
     {
         Debug.Log("PARTIDA COMPLETADA");
+        gameCompletedPanel.SetActive(true);
     }
 }

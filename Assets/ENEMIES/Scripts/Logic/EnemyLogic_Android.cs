@@ -26,7 +26,7 @@ public class EnemyLogic_Android : EnemyLogic
     #region States Logic
     public override void IdleLogic()
     {
-        if(rol == EnemyRol.Standard) /*NEW*/
+        if(rol == EnemyRol.Standard)
         {
             agent.ResetPath();
 
@@ -51,7 +51,7 @@ public class EnemyLogic_Android : EnemyLogic
         if(isAttacking) //Prevents android to walk while shooting
         return;
 
-        if(rol == EnemyRol.Standard) /*NEW*/
+        if(rol == EnemyRol.Standard)
         {
             FaceTarget();
             agent.SetDestination(player.position);

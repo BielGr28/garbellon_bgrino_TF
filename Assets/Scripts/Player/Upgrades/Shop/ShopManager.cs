@@ -47,7 +47,7 @@ public class ShopManager : MonoBehaviour
             Upgrades upgradeItem = availableShopUpgrades[randomUpgrade];
             ItemCardManager currentItem = cardsShop[i];
 
-            currentItem.InitializeCard(upgradeItem);
+            currentItem.InitializeCard(upgradeItem); //Sets card values
             availableShopUpgrades.RemoveAt(randomUpgrade);
         }
 
@@ -81,7 +81,7 @@ public class ShopManager : MonoBehaviour
                 finalItem = selectedWeapon;
             }
         }
-        lastShopItem.InitializeCard(finalItem);       
+        lastShopItem.InitializeCard(finalItem); //Sets card values       
     }
 
     public void ChooseShopItem(ItemCardManager choosenCard)
@@ -92,8 +92,8 @@ public class ShopManager : MonoBehaviour
         {
             //ITEM BOUGHT SUCCESSFULLY
             resourceManager.ResetCoins(choosenUpgrade.shopCost);
-            choosenCard.OnItemPurchased();
-            GameObject.Find("StoreManager").GetComponent<StoreManager>().CloseStore();
+            choosenCard.OnItemPurchased();//Disables item button interaction
+            //GameObject.Find("StoreManager").GetComponent<StoreManager>().CloseStore();
 
             switch(choosenUpgrade.upgradeType)
             {

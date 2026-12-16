@@ -49,7 +49,6 @@ public class InteractionManager : MonoBehaviour
                 if(StoreManager.isStoreOpened == false && _interactAction.WasPressedThisFrame())
                 {
                     storeManager.OpenStore();
-                    //shopManager.SetShopItems();
                 }
                 else if (StoreManager.isStoreOpened == true && _interactAction.WasPressedThisFrame())
                 {

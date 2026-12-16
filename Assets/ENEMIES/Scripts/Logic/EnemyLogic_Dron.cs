@@ -177,8 +177,6 @@ public class EnemyLogic_Dron : EnemyLogic
     #region AttackLogic
     public void Explode()
     {
-        Debug.Log("BOOM");
-
         Collider[] hits = Physics.OverlapSphere(transform.position, stats.attackRange); 
         foreach(Collider hit in hits)
         {

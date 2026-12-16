@@ -16,22 +16,37 @@ public class GameEvent : MonoBehaviour
     public event Action<GameEvent> OnEventCompleted;
     [Header("Event References")]
     [SerializeField] protected EventArea eventArea;
-    protected List<EnemyLogic> spawnedEnemies = new(); /*NEW*/
+    [SerializeField] protected EventActivator eventActivator;
+    protected List<EnemyLogic> spawnedEnemies = new();
     protected bool awarenessTriggered;
+    [Header("General References")]
+    protected Transform player;
+    [SerializeField] protected Transform playerRespawn;
+    protected Vector3 respawnPos;
+    protected int snapshotCoins;
+    protected ResourceManager resourceManager;
 
+
+    void Awake()
+    {
+        player = GameObject.FindGameObjectWithTag("Player").transform;
+        respawnPos = new Vector3(playerRespawn.position.x, playerRespawn.position.y, playerRespawn.position.z);
+        resourceManager = GameObject.Find("ResourceManager").GetComponent<ResourceManager>();
+    }
 
     public virtual void StartEvent()
     {
         if (!canStartEvent)
         return;
 
+        StartCoroutine(EventStartInfo());
+
         canStartEvent = false;
         isCompleted = false;
+        snapshotCoins = resourceManager.TotalRunCoins(); //Stores current coin value 
 
-        CleanArena(); /*NEW*/
-        
+        CleanArena();
         eventArea?.LockArea();
-        StartCoroutine(EventStartInfo()); /*NEW*/
     }
 
     protected virtual void CompleteEvent()
@@ -39,9 +54,10 @@ public class GameEvent : MonoBehaviour
         if (isCompleted)
         return;
 
+        StartCoroutine(EventSuccessInfo());
+
         isCompleted = true;
         spawnedEnemies.Clear();
-        StartCoroutine(EventSuccessInfo()); /*NEW*/
 
         eventArea?.UnlockArea();
         OnEventCompleted?.Invoke(this);
@@ -49,14 +65,18 @@ public class GameEvent : MonoBehaviour
 
     protected virtual void ResetEvent()
     {
+        StartCoroutine(EventFailInfo());
+
         isCompleted = false;
         canStartEvent = true;
-        StartCoroutine(EventFailInfo()); /*NEW*/
+        resourceManager.EventResetCoins(snapshotCoins);//On event fail restores player coins 
+
         eventArea?.UnlockArea();
     }
 
     protected virtual void UpdateEnemyAwareness()
     {
+        //Enemy horde vision. One enemy of type onEvent detected player, all does
         if (!awarenessTriggered)
         {
             foreach (EnemyLogic enemy in spawnedEnemies)
@@ -84,8 +104,9 @@ public class GameEvent : MonoBehaviour
         }
     }
     
-    void CleanArena() //Delets all prefab instantiated
+    void CleanArena()
     {
+        //Delets all prefab instantiated
         GameObject bin = GameObject.FindGameObjectWithTag("bin");
 
         if(bin==null)
@@ -101,6 +122,7 @@ public class GameEvent : MonoBehaviour
     private IEnumerator EventStartInfo()
     {
         currentEventText.gameObject.SetActive(true);
+        currentEventText.color = Color.white;
         currentEventText.text = eventName;
 
         yield return new WaitForSeconds(2);
@@ -115,6 +137,7 @@ public class GameEvent : MonoBehaviour
     private IEnumerator EventSuccessInfo()
     {
         currentEventText.gameObject.SetActive(true);
+        currentEventText.color = Color.green;
         currentEventText.text = "¡EVENT COMPLETED!";
 
         yield return new WaitForSeconds(2);
@@ -125,6 +148,7 @@ public class GameEvent : MonoBehaviour
     private IEnumerator EventFailInfo()
     {
         currentEventText.gameObject.SetActive(true);
+        currentEventText.color = Color.red;
         currentEventText.text = "¡EVENT FAILED!";
         
         yield return new WaitForSeconds(2);

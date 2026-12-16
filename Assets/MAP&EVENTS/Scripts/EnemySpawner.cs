@@ -2,10 +2,6 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 
-/// <summary>
-/// Chooses enemy to spawn / Instantiates enemies / Choose spawn pos
-/// </summary>
-
 [System.Serializable]
 public class EnemySpawnData
 {
@@ -57,7 +53,8 @@ public class EnemySpawner : MonoBehaviour
         if(enemy.rol == EnemyRol.ObjectiveAttacker)
         { enemy.SetTargetObjective(objective); }
 
-        spawnedEnemies.Add(enemy); //Adds enemy to list so it can be counted on events
+        //Adds enemy to list so it can be counted on events
+        spawnedEnemies.Add(enemy);
     }
     #endregion Spawn Mode
 
@@ -74,7 +71,8 @@ public class EnemySpawner : MonoBehaviour
         //Enemy 
         EnemyLogic enemy = Instantiate(enemyPrefab, randomSpawnPoint.position, randomSpawnPoint.rotation, bin); 
 
-        spawnedEnemies.Add(enemy); //Adds enemy to list so it can be counted on events
+        //Adds enemy to list so it can be counted on events
+        spawnedEnemies.Add(enemy);
     }
 
     private EnemyLogic GetRandomEnemy()
@@ -94,7 +92,7 @@ public class EnemySpawner : MonoBehaviour
             currentWeight += enemy.weight;
 
             if (randomWeight <= currentWeight)
-                return enemy.enemyPrefab;
+            return enemy.enemyPrefab;
         }
 
         return enemies[^1].enemyPrefab;
