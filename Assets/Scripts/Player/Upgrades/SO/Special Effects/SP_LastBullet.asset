@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::U_GetEspecialAbility
   upgradeName: Last chance
   upgradeIcon: {fileID: 21300000, guid: d4d2b4a8610fe83448ceada8cb49ca86, type: 3}
-  upgradeDescription: Increase Damage on the last
+  upgradeDescription: Increase Damage on the last bullet
   upgradeType: 2
   upgradeRarity: 3
   unlockLevel: 3

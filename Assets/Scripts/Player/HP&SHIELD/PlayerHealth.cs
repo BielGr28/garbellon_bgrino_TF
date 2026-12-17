@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerHealth : MonoBehaviour
 {   
-    [SerializeField] private InputActionAsset _inputActions;
-    private InputAction _debugAction;
+    //[SerializeField] private InputActionAsset _inputActions;
+    //private InputAction _debugAction;
     private PlayerController _playerController;
     private WeaponController _weaponController;
     private CameraController _cameraController;
@@ -20,9 +20,13 @@ public class PlayerHealth : MonoBehaviour
     public float maxHealth;
     public float chipHpSpeed = 2f;
     public float lerpHealthTimer;
+    private float hitTimer;
+    private float hitDuration =0.75f;
+    private float hitFade = 4.0f;
     [SerializeField] Image healthBarFr;
     [SerializeField] Image healthBarBck;
     [SerializeField] TextMeshProUGUI healthText;
+    [SerializeField] Image hitImage;
     public Color greenHealth;
     public Color orangeHealth;
     public Color redHealth;
@@ -39,25 +43,18 @@ public class PlayerHealth : MonoBehaviour
     private void Awake() 
     {
         Time.timeScale = 1.0f;
-        _debugAction = InputSystem.actions.FindAction("Debugger");
+       // _debugAction = InputSystem.actions.FindAction("Debugger");
         _playerController = GetComponent<PlayerController>();
         _playerUI = GetComponent<PlayerUI_Controller>();
         _cameraController = GetComponent<CameraController>();
         _weaponController = GetComponentInChildren<WeaponController>();
 
+        hitImage.color = new Color(hitImage.color.r,hitImage.color.g,hitImage.color.b,0);
+
         UpdateUI();
     } 
     void Update()
     {
-        if(_debugAction.WasPressedThisFrame())
-        {
-            TakeDamage(10);
-        }
-
-        if(Input.GetKeyDown(KeyCode.M))
-        {
-            GainHealth(10.0f);
-        }
         HealthUIModify();
     }
     public void TakeDamage(float damage)
@@ -79,6 +76,8 @@ public class PlayerHealth : MonoBehaviour
             }
             else
             {
+                hitTimer = 0;
+                hitImage.color = new Color(hitImage.color.r,hitImage.color.g,hitImage.color.b,1);
                 currentHealth -= damage;
             }
             lerpHealthTimer = 0f;
@@ -110,6 +109,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void HealthUIModify()
     {
+        //Health bar
         float fillFront = healthBarFr.fillAmount;
         float fillBack = healthBarBck.fillAmount;
         float health = currentHealth / maxHealth;
@@ -134,7 +134,19 @@ public class PlayerHealth : MonoBehaviour
             healthBarFr.fillAmount = Mathf.Lerp(fillFront,healthBarBck.fillAmount, percentComplete);
         }
 
+        //Hit Image
+        if(hitImage.color.a > 0)
+        {
+            hitTimer+= Time.deltaTime;
+            if(hitTimer > hitDuration)
+            {
+                float tempAlfa = hitImage.color.a;
+                tempAlfa -= Time.deltaTime * hitFade;
+                hitImage.color = new Color(hitImage.color.r,hitImage.color.g,hitImage.color.b,tempAlfa);
+            }
+        }
     }
+
     public void UpdateUI()
     {
         string healthString = $"{Mathf.RoundToInt(currentHealth)} / {Mathf.RoundToInt(maxHealth)}";
