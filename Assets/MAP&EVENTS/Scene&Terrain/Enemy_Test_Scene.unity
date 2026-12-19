@@ -54255,12 +54255,20 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1023955677156077526, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1228705910800044786, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1419860356672797007, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1883658979025726235, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
+      propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2521404911148292299, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
@@ -54379,6 +54387,10 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4150248063103941782, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4880768713213780456, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -54442,6 +54454,18 @@ PrefabInstance:
     - target: {fileID: 7070883180808384868, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7519300678445824165, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
+      propertyPath: Mute
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8158807735907144724, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8330684895075556350, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8356253952498976625, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_AnchorMax.y

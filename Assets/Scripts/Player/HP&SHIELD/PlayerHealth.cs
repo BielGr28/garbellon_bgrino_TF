@@ -55,7 +55,7 @@ public class PlayerHealth : MonoBehaviour
     } 
     void Update()
     {
-        HealthUIModify();
+         HealthUIModify();
     }
     public void TakeDamage(float damage)
     {   

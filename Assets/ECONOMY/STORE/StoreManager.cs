@@ -63,6 +63,7 @@ public class StoreManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = false;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerUI_Controller>().enabled = false;
         GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = false;
         GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = false;
     }
@@ -93,6 +94,7 @@ public class StoreManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = true;
+        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerUI_Controller>().enabled = true;
         GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = true;
         GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = true;
 

@@ -91,7 +91,7 @@ public class WeaponController : MonoBehaviour
 
         if(_debugAction.WasPressedThisFrame())
         {
-           // Debug.Log($" Weapon {weapon.WeaponName}\n Damage: {weapon.Damage}\n Fire Rate: {weapon.FireRate}\n Ammo: {weapon.TotalAmmo}");
+           //isAimming = false;
         }
     }
 
@@ -141,13 +141,13 @@ public class WeaponController : MonoBehaviour
         if(WeaponsList[1].GetComponentInChildren<Weapon>(true) != null)
         { 
             //Debug.Log("has second weapon");
-            secondIcon.GetComponentInParent<RawImage>().enabled = true;
+            secondIcon.GetComponentInParent<RawImage>(true).enabled = true;
             secondIcon.enabled = true;
-            secondIcon.sprite = WeaponsList[1].GetComponentInChildren<Weapon>().Icon;
+            secondIcon.sprite = WeaponsList[1].GetComponentInChildren<Weapon>(true).Icon;
         }
         else
         {
-            secondIcon.GetComponentInParent<RawImage>().enabled = false;
+            secondIcon.GetComponentInParent<RawImage>(true).enabled = false;
             secondIcon.enabled = false;
         }
 

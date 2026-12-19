@@ -48,6 +48,11 @@ public class InteractionManager : MonoBehaviour
                 
                 if(StoreManager.isStoreOpened == false && _interactAction.WasPressedThisFrame())
                 {
+                    WeaponController weaponController =  GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>();
+                    if(weaponController.isAimming)
+                    {
+                        weaponController.weapon.Special();
+                    }
                     storeManager.OpenStore();
                 }
                 else if (StoreManager.isStoreOpened == true && _interactAction.WasPressedThisFrame())

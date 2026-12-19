@@ -51,10 +51,15 @@ public class Sniper : Weapon
 
     void Awake()
     {
-        _sniperCroshair = GameObject.FindGameObjectWithTag("SniperZoom").transform.gameObject;
+       
         //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
         SetDefaultStats(20.0f,5,1.5f,1.0f,0.002f, 40.0f,0.5f);
         Icon = _sniperIcon;
+    }
+
+    void Start()
+    {
+         _sniperCroshair = GameObject.FindGameObjectWithTag("SniperZoom").transform.gameObject;
     }
 
     public override void Shoot()
