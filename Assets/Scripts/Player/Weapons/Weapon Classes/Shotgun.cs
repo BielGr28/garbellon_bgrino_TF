@@ -23,8 +23,7 @@ public class Shotgun : Weapon
 
     public override Sprite Icon {set;get;}
 
-    [HideInInspector]
-    public float BaseSpread = 0.04f;
+    private const float BASESPREAD = 0.04f;
 
     public float BulletSpread;
     public int BulletsPerShot = 6;
@@ -143,7 +142,7 @@ public class Shotgun : Weapon
         if(CurrentAmmo < TotalAmmo)
         {
             currentSpread = 0.0f;
-            BulletSpread = BaseSpread;
+            BulletSpread = BASESPREAD;
             _animator.SetTrigger(AN_RELOAD);
             _audioSource.clip = _reloadingClip;
             _audioSource.Play();

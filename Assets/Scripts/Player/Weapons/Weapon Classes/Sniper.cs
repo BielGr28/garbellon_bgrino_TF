@@ -59,7 +59,7 @@ public class Sniper : Weapon
 
     void Start()
     {
-         _sniperCroshair = GameObject.FindGameObjectWithTag("SniperZoom").transform.gameObject;
+        _sniperCroshair = GameObject.FindGameObjectWithTag("SniperZoom").transform.gameObject;
     }
 
     public override void Shoot()

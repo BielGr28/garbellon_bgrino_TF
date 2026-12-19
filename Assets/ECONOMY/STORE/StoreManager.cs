@@ -51,8 +51,9 @@ public class StoreManager : MonoBehaviour
         foreach (Image img in images)
         {
             img.enabled = false;
-        }    
-        sniperZoom.SetActive(false);
+        } 
+        sniperZoom.GetComponent<Image>().enabled = false;   
+        //sniperZoom.SetActive(false);
         //crosshair.enabled = false;
         playerHpBanner.SetActive(false); 
         playerWeaponBanner.SetActive(false); 
@@ -83,7 +84,7 @@ public class StoreManager : MonoBehaviour
         {
             img.enabled = true;
         }   
-        sniperZoom.SetActive(true);
+        //sniperZoom.GetComponent<Image>().enabled = true;//SetActive(true);
         //crosshair.enabled = true;
         playerHpBanner.SetActive(true); 
         playerWeaponBanner.SetActive(true); 

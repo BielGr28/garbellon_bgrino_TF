@@ -386,7 +386,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c24995f091ae42847a34655542517dc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shotgun
-  BaseSpread: 0
   BulletSpread: 0.04
   BulletsPerShot: 8
   PSPoint: {fileID: 2679623993428498385}
@@ -431,7 +430,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 306479128355344358, guid: d3147b72a1135094a9edd82f6c67bd9f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
   Loop: 0

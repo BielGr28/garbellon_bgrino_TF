@@ -28,8 +28,8 @@ public class BuyWeapon : Upgrades
             //Set new weapon UI and Apply Multipliers.
             weaponController.weapon = instant.GetComponentInChildren<Weapon>();
             weaponController.generalUpgrades.AppplyMultipliers(weaponController.weapon);
-            weaponController.UpdateUI(); 
-            
+            weaponController.UpdateUI();
+            weaponController.weapon.UpdateWeaponUI(weaponController.weapon.CurrentAmmo);            
         }
         else
         {   

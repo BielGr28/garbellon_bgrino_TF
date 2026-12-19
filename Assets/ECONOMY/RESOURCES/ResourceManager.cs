@@ -21,7 +21,7 @@ public class ResourceManager : MonoBehaviour
     {
         flowXPSlot = GameObject.Find("FlowXPSlot").transform;
         flowCoinSlot = GameObject.Find("FlowCoinSlot").transform;
-        playerCoins = 0; playerXP = 0;
+        playerCoins = 100; playerXP = 0;
     }
     void Update()
     {

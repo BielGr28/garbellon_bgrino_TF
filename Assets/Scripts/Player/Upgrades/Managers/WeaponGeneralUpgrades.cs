@@ -355,7 +355,7 @@ public class WeaponGeneralUpgrades : MonoBehaviour
     {
 
         float limit = maxHealth * 0.2f;
-        if(currentHealth >= limit)
+        if(currentHealth <= limit)
         {
             float outdamage = baseDamage * 2.0f;
             return outdamage;

@@ -127,28 +127,7 @@ public abstract class Weapon : MonoBehaviour
        
     }
 
-    /*void Update()
-    {
-        RectTransform rect = Croshair.GetComponent<RectTransform>(); 
-        Vector3 currentScale = rect.localScale;
-        //
-        if(currentSpread > 0.001f)
-        {
-            currentSpread = Mathf.Lerp(currentSpread, 0.0f,Time.deltaTime * SpreadResetMultiplier);
-            Debug.LogWarning(currentSpread);
-
-            currentScale.x = Mathf.Lerp(currentScale.x,1.0f,0.5f * Time.deltaTime);
-            currentScale.y = Mathf.Lerp(currentScale.y,1.0f,0.5f * Time.deltaTime);
-
-            rect.localScale = currentScale;
-        }
-        else
-        {
-            rect.localScale = new Vector3(1.0f,1.0f,1.0f);
-        }
-    }*/
     public abstract void Shoot();
-    //public abstract void Reload();
 
     public abstract void Reload();
 

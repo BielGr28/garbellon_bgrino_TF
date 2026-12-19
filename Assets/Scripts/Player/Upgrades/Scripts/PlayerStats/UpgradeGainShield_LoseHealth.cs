@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Upgrade", menuName = "Upgrade/Gain Shield_LoseHealth")]
@@ -14,7 +15,8 @@ public class UpgradeGainShield_LoseHealth : Upgrades
 
     public override void UpgradePlayer(PlayerController playerController)
     {
-        playerController._playerHealth.currentHealth = playerController._playerHealth.maxHealth * LoseHealth;
+        float healthToLose = playerController._playerHealth.currentHealth * LoseHealth;
+        playerController._playerHealth.currentHealth = Math.Max(UPGRADES_LIMITS.MIN_HEALTH, playerController._playerHealth.currentHealth - healthToLose);/*playerController._playerHealth.maxHealth * LoseHealth;*/
         playerController._playerHealth.GainShield(ShieldToGain);
     }
 }
