@@ -73,7 +73,6 @@ public class LevelXPManager : MonoBehaviour
         {
             img.enabled = false;
         }    
-        sniperZoom.GetComponent<Image>().enabled = false;   
         //crosshair.enabled = false;
         playerHpBanner.SetActive(false); 
         playerWeaponBanner.SetActive(false);
@@ -88,6 +87,7 @@ public class LevelXPManager : MonoBehaviour
         GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = false;
         GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerUI_Controller>().enabled = false;
         GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = false;
+        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().weapon._audioSource.Pause();
         GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = false;
         
     }
@@ -105,7 +105,6 @@ public class LevelXPManager : MonoBehaviour
         {
             img.enabled = true;
         }
-        sniperZoom.GetComponent<Image>().enabled = false; 
        // crosshair.enabled = true;
         playerHpBanner.SetActive(true); 
         playerWeaponBanner.SetActive(true);
@@ -121,5 +120,6 @@ public class LevelXPManager : MonoBehaviour
         GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerUI_Controller>().enabled = true;
         GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = true;
         GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = true;
+        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().weapon._audioSource.UnPause();
     }
 }
