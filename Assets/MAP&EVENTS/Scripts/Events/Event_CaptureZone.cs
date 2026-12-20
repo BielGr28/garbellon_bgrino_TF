@@ -100,6 +100,7 @@ public class Event_CaptureZone : GameEvent
 
         //UI
         progressBar.gameObject.SetActive(false); progressText.gameObject.SetActive(false);
+        infoText.gameObject.SetActive(false);
 
         CompleteEvent();
     }
@@ -166,6 +167,7 @@ public class Event_CaptureZone : GameEvent
         spawnedEnemies.Clear();
 
         //UI
+        progressBar.gameObject.SetActive(false); progressText.gameObject.SetActive(false);
         infoText.gameObject.SetActive(false);
 
         //Disables cc so player can respawn on pos

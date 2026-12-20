@@ -422,7 +422,7 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 547357877618483552}
   m_Enabled: 1
-  m_AgentTypeID: 0
+  m_AgentTypeID: -1372625422
   m_Radius: 0.5
   m_Speed: 0
   m_Acceleration: 8
@@ -488,10 +488,10 @@ MonoBehaviour:
   mesh: {fileID: 2150252854081904741}
   rol: 0
   awarenessType: 0
-  viewAngle: 240
+  viewAngle: 180
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 264
   effects:
   - {fileID: 9040842186640271754, guid: 93c3d7c4f8ef94341a168eb5d02e9331, type: 3}
   - {fileID: 2611510148992489175, guid: 63a0f895662e6ab4fb65c53c68920c62, type: 3}

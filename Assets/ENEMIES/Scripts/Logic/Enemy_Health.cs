@@ -191,7 +191,7 @@ public class Enemy_Health : MonoBehaviour
     {
         float roll = Random.Range(0f, 100f); //Dice roll
         Debug.Log("[0 - "+"<RareDropChance "+rareDropChance+"> - <ROLL "+roll+"> - 100|");
-        if(roll <= rareDropChance) //rareDropChance(15) - roll(13) - global |0-100| >  my chance |0-15| > roll |0-(13)-15| [PREMIO]
+        if(roll <= rareDropChance) //rareDropChance(15) - roll(13) - global |0-100| >  my chance |0-15| > roll |0-(13)-15| [In Range]
         {
             float totalWeight = 0f;
 
