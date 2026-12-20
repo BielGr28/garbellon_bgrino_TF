@@ -58,9 +58,7 @@ public class WeaponController : MonoBehaviour
 
         UpdateUI();
 
-        SecondWeapon.SetActive(false);
-
-       
+        SecondWeapon.SetActive(false); 
 
     }
 
@@ -113,6 +111,7 @@ public class WeaponController : MonoBehaviour
 
         UpdateUI();
         weapon.UpdateWeaponUI(weapon.CurrentAmmo);
+        weapon.currentSpread = 0.0f;
         canShoot = true;
         canReload = true;
     }

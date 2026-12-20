@@ -15,6 +15,7 @@ public class Shotgun : Weapon
     public override float FireRate { get; set; }
     public override float Precision { get; set; }
     public override float SpreadResetMultiplier {set; get;}
+    public override float currentSpread { set; get;}
     public override float MaxDamageRange { get; set; }
      public override float CritChance {set; get;}
     public override GameObject Croshair => GameObject.FindGameObjectWithTag("CrossHair");
@@ -39,8 +40,6 @@ public class Shotgun : Weapon
     [SerializeField] private AudioClip _shootingClip;
     [SerializeField] private AudioClip _reloadingClip;
 
-    public float currentSpread = 0.0f;
-
    /*public virtual void SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
     {
         Damage = damage;
@@ -59,6 +58,11 @@ public class Shotgun : Weapon
         SetDefaultStats(6.0f,8,1.5f,0.8f,0.2f,10.0f,0.15f);
         SpreadResetMultiplier = 0.3f;
         Icon = _shotgunIcon;
+    }
+
+    void Start()
+    {
+        currentSpread = 0.0f;
     }
 
         void Update()

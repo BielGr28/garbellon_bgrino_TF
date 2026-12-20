@@ -55,7 +55,7 @@ public class PlayerHealth : MonoBehaviour
     } 
     void Update()
     {
-         HealthUIModify();
+        HealthUIModify();
     }
     public void TakeDamage(float damage)
     {   
@@ -79,6 +79,7 @@ public class PlayerHealth : MonoBehaviour
                 hitTimer = 0;
                 hitImage.color = new Color(hitImage.color.r,hitImage.color.g,hitImage.color.b,1);
                 currentHealth -= damage;
+                currentHealth = Mathf.Ceil(currentHealth);
             }
             lerpHealthTimer = 0f;
         }
@@ -149,13 +150,13 @@ public class PlayerHealth : MonoBehaviour
 
     public void UpdateUI()
     {
-        string healthString = $"{Mathf.RoundToInt(currentHealth)} / {Mathf.RoundToInt(maxHealth)}";
+        string healthString = $"{Mathf.CeilToInt(currentHealth)} / {Mathf.CeilToInt(maxHealth)}";
         healthText.text = healthString;       
         healthBarFr.color = HealthBarColor(currentHealth);
 
         if(currentShield > 0)
         {
-            string shieldString = $"{Mathf.RoundToInt(currentShield)}";
+            string shieldString = $"{Mathf.CeilToInt(currentShield)}";
             shieldBar.enabled = true;
             shieldText.enabled = true;
             shieldText.text = shieldString;

@@ -16,6 +16,7 @@ public class Sniper : Weapon
     public override float FireRate { get; set; }
     public override float Precision { get; set; }
     public override float SpreadResetMultiplier {set; get;}
+    public override float currentSpread { set; get;}
     public override float MaxDamageRange { get; set; }
     public override float CritChance {set; get;}
     public override WeaponController _weaponController => GetComponentInParent<WeaponController>();
@@ -54,12 +55,36 @@ public class Sniper : Weapon
        
         //SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
         SetDefaultStats(20.0f,5,1.5f,1.0f,0.002f, 40.0f,0.5f);
+        SpreadResetMultiplier = 1.0f;
         Icon = _sniperIcon;
     }
 
     void Start()
     {
         _sniperCroshair = GameObject.FindGameObjectWithTag("SniperZoom").transform.gameObject;
+        currentSpread = 0.0f;
+    }
+
+    void Update()
+    {   
+        RectTransform rect = Croshair.GetComponent<RectTransform>(); 
+        Vector3 currentScale = rect.localScale;
+        //
+        if(currentSpread > 0.001f)
+        {
+            currentSpread = Mathf.Lerp(currentSpread, 0.0f,Time.deltaTime * SpreadResetMultiplier);
+            //Debug.LogWarning(currentSpread);
+
+            currentScale.x = Mathf.Lerp(currentScale.x,1.0f,0.5f * Time.deltaTime);
+            currentScale.y = Mathf.Lerp(currentScale.y,1.0f,0.5f * Time.deltaTime);
+
+            rect.localScale = currentScale;
+        }
+        else
+        {
+            rect.localScale = new Vector3(1.0f,1.0f,1.0f);
+        }
+        
     }
 
     public override void Shoot()

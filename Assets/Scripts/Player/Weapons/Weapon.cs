@@ -24,6 +24,7 @@ public abstract class Weapon : MonoBehaviour
     public abstract float FireRate {set; get;}
     public abstract float Precision {set; get;}
     public abstract float SpreadResetMultiplier {set; get;}
+    public abstract float currentSpread{set; get;}
     public abstract float CritChance{set; get;}
     public const float RANGE = 50.0f;
     public abstract float MaxDamageRange {set; get;}

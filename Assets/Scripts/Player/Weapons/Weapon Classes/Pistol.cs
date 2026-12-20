@@ -13,6 +13,7 @@ public class Pistol : Weapon
     public override float FireRate { set; get;}
     public override float Precision { set; get;}
     public override float SpreadResetMultiplier {set; get;}
+    public override float currentSpread { set; get;}
     public override float CritChance {set; get;}
     public override float MaxDamageRange { set; get; }
 
@@ -23,8 +24,6 @@ public class Pistol : Weapon
     public override AudioSource _audioSource => GetComponent<AudioSource>();
     public Transform PSPoint;
 
-    [Space(10)]
-    public float currentSpread = 0.0f;
     [Space(10)]
     [Header("VFX ELEMENTS")]
     [SerializeField] private Sprite _pistolIcon;
@@ -57,6 +56,11 @@ public class Pistol : Weapon
         SetDefaultStats(6.0f,16,1.1f,.5f,.013f,30.0f,0.2f);
         SpreadResetMultiplier = 0.3f;
         Icon = _pistolIcon;
+    }
+
+    void Start()
+    {
+        currentSpread = 0.0f;
     }
 
     void Update()

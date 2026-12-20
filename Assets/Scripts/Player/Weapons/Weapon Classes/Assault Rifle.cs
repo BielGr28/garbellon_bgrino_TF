@@ -16,6 +16,7 @@ public class AssaultRifle : Weapon
     public override float FireRate { get; set; }
     public override float Precision { get; set; }
     public override float SpreadResetMultiplier {set; get;}
+    public override float currentSpread { set; get;}
     public override float CritChance {set; get;}
     public override float MaxDamageRange { get; set; }
 
@@ -25,7 +26,7 @@ public class AssaultRifle : Weapon
     public override AudioSource _audioSource => GetComponent<AudioSource>();
 
     public override Sprite Icon {set;get;}
-   
+
 
     public Transform PSPoint;
     
@@ -39,7 +40,7 @@ public class AssaultRifle : Weapon
     [SerializeField] private AudioClip _shootingClip;
     [SerializeField] private AudioClip _reloadingClip;
 
-    public float currentSpread = 0.0f;
+    //public float currentSpread = 0.0f;
 
    /*public virtual void SetDefaultStats(float damage, int totalAmmo, float reloadSpeed, float fireRate, float precision, float maxRange, float critChance)
     {
@@ -61,8 +62,13 @@ public class AssaultRifle : Weapon
         Icon = _rifleIcon;
     }
 
+    void Start()
+    {
+        currentSpread = 0.0f;
+    }
 
-   void Update()
+
+    void Update()
     {
         RectTransform rect = Croshair.GetComponent<RectTransform>(); 
         Vector3 currentScale = rect.localScale;
