@@ -33,7 +33,7 @@ public class PlayerUI_Controller : MonoBehaviour
         //Enable or Dissable Menu and player controllers.
         if(pauseMenu.activeSelf == true)
         {
-            Time.timeScale = 0.0f;
+            Time.timeScale = 0f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             gameMusic.Pause();
@@ -43,7 +43,7 @@ public class PlayerUI_Controller : MonoBehaviour
         }
         else
         {
-            Time.timeScale = 1.0f;
+            Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             gameMusic.UnPause();

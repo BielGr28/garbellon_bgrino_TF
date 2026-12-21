@@ -3216,11 +3216,11 @@ AudioSource:
   m_GameObject: {fileID: 8031041634507972141}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 306479128355344358, guid: d3147b72a1135094a9edd82f6c67bd9f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.25
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -3486,7 +3486,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d56bb6be31db10b419ba73fd068dcc3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Stats
-  currentType: 0
+  currentType: 4
   maxHealth: 0
   currentHealth: 0
   damage: 0

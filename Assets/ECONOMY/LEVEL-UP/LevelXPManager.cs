@@ -25,18 +25,20 @@ public class LevelXPManager : MonoBehaviour
     [SerializeField] private GameObject crosshair;
     [SerializeField] private GameObject sniperZoom;
     [Header("General Refs")]
-    private GameObject player;
+    [SerializeField] private GameObject player;
 
 
     void Awake()
     {
         levelMenu.SetActive(false);
-        player = GameObject.FindGameObjectWithTag("Player");
+        //player = GameObject.FindGameObjectWithTag("Player");
     }
     void Update()
     {
         LevelUp();
         DisplayLvlUI();
+
+        Debug.Log("Cursor: " + Cursor.lockState);
     }
 
     void LevelUp()
