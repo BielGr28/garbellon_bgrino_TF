@@ -75,11 +75,15 @@ public class LevelXPManager : MonoBehaviour
         playerCoinBanner.SetActive(false); 
         playerXPBanner.SetActive(false);
 
-        Image[] images =  crosshair.GetComponentsInParent<Image>();
-        foreach (Image img in images)
+        if(!player.GetComponentInChildren<WeaponController>().isAimming)
         {
-            img.enabled = false;
-        }    
+            Image[] images =  crosshair.GetComponentsInParent<Image>();
+            foreach (Image img in images)
+            {
+                img.enabled = false;
+            }     
+        }
+  
         playerHpBanner.SetActive(false); 
         playerWeaponBanner.SetActive(false); 
 
@@ -91,6 +95,7 @@ public class LevelXPManager : MonoBehaviour
         player.GetComponent<PlayerController>().enabled = false;
         player.GetComponent<PlayerUI_Controller>().enabled = false;
         player.GetComponent<CameraController>().enabled = false;
+        player.GetComponentInChildren<WeaponController>().weapon._audioSource.Pause();
         player.GetComponentInChildren<WeaponController>().enabled = false;
         
     }
@@ -103,10 +108,13 @@ public class LevelXPManager : MonoBehaviour
         playerCoinBanner.SetActive(true);
         playerXPBanner.SetActive(true);
 
-        Image[] images =  crosshair.GetComponentsInParent<Image>();
-        foreach (Image img in images)
+        if(!player.GetComponentInChildren<WeaponController>().isAimming)
         {
-            img.enabled = true;
+            Image[] images =  crosshair.GetComponentsInParent<Image>();
+            foreach (Image img in images)
+            {
+                img.enabled = true;
+            }     
         }
         playerHpBanner.SetActive(true); 
         playerWeaponBanner.SetActive(true);
@@ -120,5 +128,6 @@ public class LevelXPManager : MonoBehaviour
         player.GetComponent<PlayerUI_Controller>().enabled = true;
         player.GetComponent<CameraController>().enabled = true;
         player.GetComponentInChildren<WeaponController>().enabled = true;
+        player.GetComponentInChildren<WeaponController>().weapon._audioSource.UnPause();
     }
 }
