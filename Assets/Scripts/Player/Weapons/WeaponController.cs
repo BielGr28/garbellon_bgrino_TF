@@ -12,7 +12,7 @@ public class WeaponController : MonoBehaviour
     private InputAction _specialAction;
     private InputAction _reloadAction;
     private InputAction _switchAction;
-    private InputAction _debugAction;
+    //private InputAction _debugAction;
 
     [Header("WEAPONS COMPONENTS")]
     public Weapon weapon;
@@ -41,7 +41,7 @@ public class WeaponController : MonoBehaviour
         _specialAction = InputSystem.actions.FindAction("Special");
         _reloadAction = InputSystem.actions.FindAction("Reload"); 
         _switchAction = InputSystem.actions.FindAction("Switch");
-        _debugAction = InputSystem.actions.FindAction("Debugger");
+       // _debugAction = InputSystem.actions.FindAction("Debugger");
         generalUpgrades = GetComponent<WeaponGeneralUpgrades>();
 
         CurrentWeapon = WeaponsList[0];
@@ -87,10 +87,6 @@ public class WeaponController : MonoBehaviour
                 StartCoroutine(ChangeCoroutine(CurrentWeapon,SecondWeapon));
         }
 
-        if(_debugAction.WasPressedThisFrame())
-        {
-           //isAimming = false;
-        }
     }
 
     public IEnumerator ChangeCoroutine(GameObject current, GameObject newWeapon)
