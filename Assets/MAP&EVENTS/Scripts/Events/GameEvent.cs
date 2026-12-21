@@ -87,19 +87,23 @@ public class GameEvent : MonoBehaviour
                 if (enemy.awarenessType == GameplayAwareness.OnEvent && enemy.HasDetectedPlayer)
                 {
                     awarenessTriggered = true;
-
-                    foreach (EnemyLogic en in spawnedEnemies)
-                    {
-                        if (en == null)
-                        continue;
-
-                        if (en.awarenessType == GameplayAwareness.OnEvent)
-                        {
-                            en.OnEventVisionTriggered();
-                        }
-                    }
                     break;
                 }
+            }
+        }
+
+        if(!awarenessTriggered)
+        return;
+
+        foreach (EnemyLogic enemy in spawnedEnemies)
+        {
+            if (enemy == null)
+            continue;
+
+            if (enemy.awarenessType == GameplayAwareness.OnEvent &&
+            !enemy.HasDetectedPlayer)
+            {
+                enemy.OnEventVisionTriggered();
             }
         }
     }
