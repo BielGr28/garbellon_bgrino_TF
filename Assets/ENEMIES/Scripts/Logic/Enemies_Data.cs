@@ -17,7 +17,7 @@ public class Enemy_Data : MonoBehaviour
             new EnemyStatsData 
             { 
                 maxHealth = 100, 
-                damage = 10, 
+                damage = 12, 
                 speed = 6,
                 detectionRange = 25,
                 attackRange = 11,

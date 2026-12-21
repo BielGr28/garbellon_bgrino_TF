@@ -17,6 +17,8 @@ TagManager:
   - EventTrigger
   - DefenseObjective
   - loot
+  - HealthBox
+  - ShieldBox
   layers:
   - Default
   - TransparentFX
@@ -26,7 +28,7 @@ TagManager:
   - UI
   - Interactable
   - EnemyHead
-  - 
+  - NotJumpable
   - 
   - 
   - 

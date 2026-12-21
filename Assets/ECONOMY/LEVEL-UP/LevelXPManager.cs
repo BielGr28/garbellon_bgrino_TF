@@ -24,11 +24,14 @@ public class LevelXPManager : MonoBehaviour
     [SerializeField] private Slider gameXPSlider;
     [SerializeField] private GameObject crosshair;
     [SerializeField] private GameObject sniperZoom;
+    [Header("General Refs")]
+    private GameObject player;
 
 
     void Awake()
     {
         levelMenu.SetActive(false);
+        player = GameObject.FindGameObjectWithTag("Player");
     }
     void Update()
     {
@@ -44,6 +47,10 @@ public class LevelXPManager : MonoBehaviour
             resourceManager.ResetXP(xpToLevelUp); //resets current xp based on lvl
             xpToLevelUp = Mathf.RoundToInt(xpToLevelUp * xpLvlMultiplier); //xp to lvl multiplier
             
+            player.GetComponent<PlayerHealth>().maxHealth += 5;
+            player.GetComponent<PlayerHealth>().currentHealth += 5;
+            player.GetComponent<PlayerHealth>().UpdateUI();
+
             upgradesManager.SetRandomUpgrade();
             StartCoroutine(OpenLvlUpMenu());
         }
@@ -68,27 +75,28 @@ public class LevelXPManager : MonoBehaviour
         playerCoinBanner.SetActive(false); 
         playerXPBanner.SetActive(false);
 
-        Image[] images =  crosshair.GetComponentsInParent<Image>();
-        foreach (Image img in images)
+        if(!player.GetComponentInChildren<WeaponController>().isAimming)
         {
-            img.enabled = false;
-        }    
-        //crosshair.enabled = false;
+            Image[] images =  crosshair.GetComponentsInParent<Image>();
+            foreach (Image img in images)
+            {
+                img.enabled = false;
+            }     
+        }
+  
         playerHpBanner.SetActive(false); 
-        playerWeaponBanner.SetActive(false);
-        // /sniperZoom.SetActive(false); 
+        playerWeaponBanner.SetActive(false); 
 
         //Logic
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-
-        GameObject.FindGameObjectWithTag("Player").GetComponent<AudioSource>().Pause();
-        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = false;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerUI_Controller>().enabled = false;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = false;
-        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().weapon._audioSource.Pause();
-        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = false;
+        player.GetComponent<AudioSource>().Pause();
+        player.GetComponent<PlayerController>().enabled = false;
+        player.GetComponent<PlayerUI_Controller>().enabled = false;
+        player.GetComponent<CameraController>().enabled = false;
+        player.GetComponentInChildren<WeaponController>().weapon._audioSource.Pause();
+        player.GetComponentInChildren<WeaponController>().enabled = false;
         
     }
 
@@ -100,26 +108,26 @@ public class LevelXPManager : MonoBehaviour
         playerCoinBanner.SetActive(true);
         playerXPBanner.SetActive(true);
 
-        Image[] images =  crosshair.GetComponentsInParent<Image>();
-        foreach (Image img in images)
+        if(!player.GetComponentInChildren<WeaponController>().isAimming)
         {
-            img.enabled = true;
+            Image[] images =  crosshair.GetComponentsInParent<Image>();
+            foreach (Image img in images)
+            {
+                img.enabled = true;
+            }     
         }
-       // crosshair.enabled = true;
         playerHpBanner.SetActive(true); 
         playerWeaponBanner.SetActive(true);
-        //sniperZoom.SetActive(true); 
 
         //Logic
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-
-        GameObject.FindGameObjectWithTag("Player").GetComponent<AudioSource>().UnPause();
-        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = true;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerUI_Controller>().enabled = true;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = true;
-        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = true;
-        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().weapon._audioSource.UnPause();
+        player.GetComponent<AudioSource>().UnPause();
+        player.GetComponent<PlayerController>().enabled = true;
+        player.GetComponent<PlayerUI_Controller>().enabled = true;
+        player.GetComponent<CameraController>().enabled = true;
+        player.GetComponentInChildren<WeaponController>().enabled = true;
+        player.GetComponentInChildren<WeaponController>().weapon._audioSource.UnPause();
     }
 }

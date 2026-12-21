@@ -180,8 +180,6 @@ public class EnemyLogic_Dron : EnemyLogic
         Collider[] hits = Physics.OverlapSphere(transform.position, stats.attackRange); 
         foreach(Collider hit in hits)
         {
-            Debug.Log("Player Hitted!");
-
             PlayerHealth playerHealth = hit.GetComponent<PlayerHealth>();
             playerHealth?.TakeDamage(stats.damage);
         }

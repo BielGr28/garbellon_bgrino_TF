@@ -15,6 +15,7 @@ public class StoreManager : MonoBehaviour
     [SerializeField] private GameObject playerHpBanner;
     [SerializeField] private GameObject playerWeaponBanner;
     [SerializeField] private GameObject sniperZoom;
+    private GameObject player;
 
     [Header("Economy")]
     [SerializeField] private ResourceManager resourceManager;
@@ -27,6 +28,7 @@ public class StoreManager : MonoBehaviour
     {
         storeMenu.SetActive(false);
         isStoreOpened = false;
+        player = GameObject.FindGameObjectWithTag("Player");
     }
 
     void Update()
@@ -53,21 +55,18 @@ public class StoreManager : MonoBehaviour
             img.enabled = false;
         } 
         sniperZoom.GetComponent<Image>().enabled = false;   
-        //sniperZoom.SetActive(false);
-        //crosshair.enabled = false;
         playerHpBanner.SetActive(false); 
         playerWeaponBanner.SetActive(false); 
-
 
         //Logic
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<AudioSource>().Pause();
-        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = false;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerUI_Controller>().enabled = false;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = false;
-        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = false;
+        player.GetComponent<AudioSource>().Pause();
+        player.GetComponent<PlayerController>().enabled = false;
+        player.GetComponent<PlayerUI_Controller>().enabled = false;
+        player.GetComponent<CameraController>().enabled = false;
+        player.GetComponentInChildren<WeaponController>().enabled = false;
     }
 
     public void CloseStore()
@@ -85,21 +84,18 @@ public class StoreManager : MonoBehaviour
         {
             img.enabled = true;
         }   
-        //sniperZoom.GetComponent<Image>().enabled = true;//SetActive(true);
-        //crosshair.enabled = true;
         playerHpBanner.SetActive(true); 
         playerWeaponBanner.SetActive(true); 
-
 
         //Logic
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<AudioSource>().UnPause();
-        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().enabled = true;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerUI_Controller>().enabled = true;
-        GameObject.FindGameObjectWithTag("Player").GetComponent<CameraController>().enabled = true;
-        GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<WeaponController>().enabled = true;
+        player.GetComponent<AudioSource>().UnPause();
+        player.GetComponent<PlayerController>().enabled = true;
+        player.GetComponent<PlayerUI_Controller>().enabled = true;
+        player.GetComponent<CameraController>().enabled = true;
+        player.GetComponentInChildren<WeaponController>().enabled = true;
 
     }
 

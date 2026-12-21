@@ -19,6 +19,7 @@ public class Event_Combat : GameEvent
         base.StartEvent();
         
         hasTimeExpired = false;
+        awarenessTriggered = false;
 
         //UI
         timerText.gameObject.SetActive(true);
@@ -75,7 +76,6 @@ public class Event_Combat : GameEvent
                 yield return null;
             }
 
-            //yield return new WaitForSeconds(wave.delayBeforeNextWave);
             float elapsed = 0f;
             while(elapsed < wave.delayBeforeNextWave)
             {
@@ -90,6 +90,7 @@ public class Event_Combat : GameEvent
             }
         }
         StopCoroutine(CombatTimerRoutine()); //Prevents timer to keep running
+        timerText.gameObject.SetActive(false);
 
         CompleteEvent();
     }
