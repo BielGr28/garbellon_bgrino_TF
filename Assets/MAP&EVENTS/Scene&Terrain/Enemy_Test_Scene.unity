@@ -6428,7 +6428,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2679254945481908637, guid: d63e635102fc56b40b1563f555bc430e, type: 3}
       propertyPath: waves.Array.data[0].enemyCount
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2679254945481908637, guid: d63e635102fc56b40b1563f555bc430e, type: 3}
       propertyPath: waves.Array.data[0].spawnDelay
@@ -6436,7 +6436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2679254945481908637, guid: d63e635102fc56b40b1563f555bc430e, type: 3}
       propertyPath: waves.Array.data[1].enemyCount
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2679254945481908637, guid: d63e635102fc56b40b1563f555bc430e, type: 3}
       propertyPath: waves.Array.data[1].spawnDelay
@@ -6444,7 +6444,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2679254945481908637, guid: d63e635102fc56b40b1563f555bc430e, type: 3}
       propertyPath: waves.Array.data[2].enemyCount
-      value: 8
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 2679254945481908637, guid: d63e635102fc56b40b1563f555bc430e, type: 3}
       propertyPath: waves.Array.data[2].spawnDelay
@@ -6452,7 +6452,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2679254945481908637, guid: d63e635102fc56b40b1563f555bc430e, type: 3}
       propertyPath: waves.Array.data[3].enemyCount
-      value: 9
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2679254945481908637, guid: d63e635102fc56b40b1563f555bc430e, type: 3}
       propertyPath: waves.Array.data[3].spawnDelay
@@ -62652,10 +62652,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 600672218639223330, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1151918936671220185, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -62663,10 +62659,6 @@ PrefabInstance:
     - target: {fileID: 1228705910800044786, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2324110441456839727, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
-      propertyPath: m_Enabled
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2910400197716501150, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -62752,10 +62744,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3386643732030433432, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4944405416741533258, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -62764,17 +62752,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player UI_Def
       objectReference: {fileID: 0}
-    - target: {fileID: 5659245813804813005, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
+    - target: {fileID: 7202405597872836037, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6230502291480107125, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6674995773410557627, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
-      propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7585395103574598367, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -62793,8 +62773,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1013638021}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 3692525409078283804, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
@@ -68006,7 +67985,7 @@ PrefabInstance:
       objectReference: {fileID: 1703384135}
     - target: {fileID: 9028752271092500912, guid: 6aec9714fa11c1d48afb7d71d37f3470, type: 3}
       propertyPath: endMaxEnemies
-      value: 9
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 9028752271092500912, guid: 6aec9714fa11c1d48afb7d71d37f3470, type: 3}
       propertyPath: playerRespawn
@@ -89657,6 +89636,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1538363993}
   m_Mesh: {fileID: -3942242966779429650, guid: 4991e36779542624ea5e345d3fe2052a, type: 3}
+--- !u!114 &1539759201 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3989188643357504195, guid: acda49e7428b14142829e3a6dd0ebc88, type: 3}
+  m_PrefabInstance: {fileID: 1133997551}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1539812131
 GameObject:
   m_ObjectHideFlags: 0
@@ -126673,10 +126663,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce58b3312d842fe4fa8dbe0596d6fe31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceManager
+  maxCoins: 30
   resourceFlowPrefab:
   - {fileID: 1310613887776707747, guid: 5d05aee8e8aa07246aa4e285b9b4a489, type: 3}
   - {fileID: 5091312960266579740, guid: fab9a63cfb2264e42bf98707da693503, type: 3}
   gameCoinText: {fileID: 1286989967}
+  maxCoinText: {fileID: 1539759201}
 --- !u!1 &8819687941789249131
 GameObject:
   m_ObjectHideFlags: 0

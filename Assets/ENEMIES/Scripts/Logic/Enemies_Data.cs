@@ -37,7 +37,7 @@ public class Enemy_Data : MonoBehaviour
                 speed = 4, 
                 detectionRange = 25,
                 attackRange = 2.5f,
-                XP = 10,
+                XP = 8,
                 Coins = 4
             }
         },
