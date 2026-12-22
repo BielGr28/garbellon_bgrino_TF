@@ -35,6 +35,7 @@ public class ResourceManager : MonoBehaviour
     public void AddCoins(int amount) //Called when player loot coins
     {
         playerCoins += amount;
+        playerCoins = Mathf.Clamp(playerCoins, 0, 30);
     }
 
 
@@ -58,14 +59,11 @@ public class ResourceManager : MonoBehaviour
     }
     
 
-    /*public void EventResetXP(int amount)
-    {
-        
-    }*/
     public void EventResetCoins(int amount) //Called on event failed, used to reset previous coins
     {
         playerCoins = amount;
     }
+
 
     public void XpFlowDisplayer(int income) //Displays xp gained by player in text
     {

@@ -60,7 +60,7 @@ public class Enemy_Data : MonoBehaviour
             EnemyType.RangedObjective,
             new EnemyStatsData 
             { 
-                maxHealth = 75, 
+                maxHealth = 70, 
                 damage = 10, 
                 speed = 5,
                 detectionRange = 0,
@@ -74,7 +74,7 @@ public class Enemy_Data : MonoBehaviour
             EnemyType.TankObjective,
             new EnemyStatsData 
             { 
-                maxHealth = 125, 
+                maxHealth = 140, 
                 damage = 10, 
                 speed = 4, 
                 detectionRange = 0,
