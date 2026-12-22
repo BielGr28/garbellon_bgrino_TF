@@ -440,7 +440,7 @@ public class WeaponGeneralUpgrades : MonoBehaviour
     #region WEAPONS BASED
     public float Damage_Shotguns(float baseDamage, WeaponType weaponType)
     {
-        if(weaponType.Equals("Shotgun"))
+        if(weaponType == WeaponType.SHOTGUN)
         {
             float outdamage = baseDamage * 1.15f;
             return outdamage;
@@ -454,7 +454,7 @@ public class WeaponGeneralUpgrades : MonoBehaviour
 
     public float Damage_Snipers(float baseDamage, WeaponType weaponType)
     {
-        if(weaponType.Equals("Sniper"))
+        if(weaponType == WeaponType.SNIPER_RIFLE)
         {
             float outdamage = baseDamage * 1.15f;
             return outdamage;
@@ -467,7 +467,7 @@ public class WeaponGeneralUpgrades : MonoBehaviour
 
     public float Damage_Pistols(float baseDamage, WeaponType weaponType)
     {
-        if(weaponType.Equals("Pistol"))
+        if(weaponType == WeaponType.PISTOL)
         {
             float outdamage = baseDamage * 1.15f;
             return outdamage;
@@ -480,7 +480,7 @@ public class WeaponGeneralUpgrades : MonoBehaviour
 
     public float Damage_Rifles(float baseDamage, WeaponType weaponType)
     {
-        if(weaponType.Equals("Rifle"))
+        if(weaponType == WeaponType.ASSAULT_RIFLE)
         {
             float outdamage = baseDamage * 1.15f;
             return outdamage;
