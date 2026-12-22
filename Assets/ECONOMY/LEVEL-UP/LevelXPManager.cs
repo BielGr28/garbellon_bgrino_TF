@@ -31,14 +31,11 @@ public class LevelXPManager : MonoBehaviour
     void Awake()
     {
         levelMenu.SetActive(false);
-        //player = GameObject.FindGameObjectWithTag("Player");
     }
     void Update()
     {
         LevelUp();
         DisplayLvlUI();
-
-        Debug.Log("Cursor: " + Cursor.lockState);
     }
 
     void LevelUp()
@@ -49,9 +46,12 @@ public class LevelXPManager : MonoBehaviour
             resourceManager.ResetXP(xpToLevelUp); //resets current xp based on lvl
             xpToLevelUp = Mathf.RoundToInt(xpToLevelUp * xpLvlMultiplier); //xp to lvl multiplier
             
-            player.GetComponent<PlayerHealth>().maxHealth += 5;
-            player.GetComponent<PlayerHealth>().currentHealth += 5;
-            player.GetComponent<PlayerHealth>().UpdateUI();
+            if(currentLevel <= 10)
+            {
+                player.GetComponent<PlayerHealth>().maxHealth += 5;
+                player.GetComponent<PlayerHealth>().currentHealth += 5;
+                player.GetComponent<PlayerHealth>().UpdateUI();
+            }
 
             upgradesManager.SetRandomUpgrade();
             StartCoroutine(OpenLvlUpMenu());

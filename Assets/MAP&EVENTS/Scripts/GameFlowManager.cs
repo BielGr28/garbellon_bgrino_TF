@@ -57,5 +57,6 @@ public class GameFlowManager : MonoBehaviour
         player.GetComponent<PlayerUI_Controller>().enabled = false;
         player.GetComponent<CameraController>().enabled = false;
         player.GetComponentInChildren<WeaponController>().enabled = false;
+        player.GetComponentInChildren<WeaponController>().weapon._audioSource.Pause();
     }
 }

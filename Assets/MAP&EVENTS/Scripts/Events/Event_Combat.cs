@@ -99,7 +99,7 @@ public class Event_Combat : GameEvent
     {
         float timer = combatTimer;
 
-        while(timer > 0)
+        while(timer > 0 && !isCompleted)
         {
             timer -= Time.deltaTime;
             timer = Mathf.Max(0f, timer);
