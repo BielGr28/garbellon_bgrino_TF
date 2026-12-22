@@ -20,4 +20,4 @@ MonoBehaviour:
   unlockLevel: 0
   shopCost: 7
   ShieldToGain: 50
-  LoseHealth: 0.85
+  LoseHealth: 0.15
