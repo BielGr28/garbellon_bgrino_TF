@@ -38,7 +38,7 @@ public class Enemy_Data : MonoBehaviour
                 detectionRange = 25,
                 attackRange = 2.5f,
                 XP = 10,
-                Coins = 3
+                Coins = 4
             }
         },
 
@@ -65,7 +65,7 @@ public class Enemy_Data : MonoBehaviour
                 speed = 5,
                 detectionRange = 0,
                 attackRange = 8,
-                XP = 6,
+                XP = 5,
                 Coins = 2
             }
         },
@@ -74,12 +74,12 @@ public class Enemy_Data : MonoBehaviour
             EnemyType.TankObjective,
             new EnemyStatsData 
             { 
-                maxHealth = 150, 
+                maxHealth = 125, 
                 damage = 10, 
                 speed = 4, 
                 detectionRange = 0,
                 attackRange = 3,
-                XP = 10,
+                XP = 8,
                 Coins = 3
             }
         },
