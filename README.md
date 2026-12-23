@@ -1,19 +1,19 @@
+<<<<<<< HEAD
 # TFM 
 
-## PEC3
+## Disseny i implementació d’enemics, esdeveniments i economia envers la progressió i generació de reptes en un FPS d’acció 3D.
 
->Versió del projecte: 6000.3.6f1 
+>Aquest treball aborda el disseny i la implementació dels sistemes principals que conformen l'experiència jugable d'un videojoc FPS d'acció en 3D amb elements del gènere roguelike. El projecte s'ha centrat en el desenvolupament de mecàniques que afavoreixin la varietat dels enfrontaments, la progressió del jugador i l'obtenció de recompenses, integrant aquests elements dins d'un entorn jugable.
 
->Per aquesta entrega s'ha afegit una versió alpha del sistema de moviment, armament  i millores. Els punts ha destacar de cada sistema són els següents: 
+La contribució principal del treball ha consistit en el desenvolupament de tres arquetips d'enemic amb comportaments diferenciats, gestionats mitjançant una arquitectura comuna i un sistema d'intel·ligència artificial basat en màquines d'estats finits. Paral·lelament, s'han implementat tres modalitats d'esdeveniment: combat per onades, defensa d'objectiu i captura de zona, cadascuna amb condicions específiques de victòria, fallada i reinici. També s'ha desenvolupat un sistema d'economia i recompenses basat en monedes, experiència i objectes consumibles, integrat amb les botigues i les millores del personatge.
 
-- Moviment: Millores en el control de camera i feedback.
+El desenvolupament s'ha dut a terme mitjançant una metodologia iterativa i incremental, combinant fases d'anàlisi, disseny, implementació i proves. Aquest enfocament ha facilitat la validació progressiva dels sistemes i la seva integració dins d'un nivell dissenyat manualment.
 
-- Armament: Afegit les 4 armes finals del projecte,la possibilitat de canviar entre aquestes, animacions i efectes de soroll.
-
-- Sistema de Millores: Afegida la lògica de les millores tant de nivell com per la botiga, implementades millores especials que afecten la jugabilitat segons condicions especifiques.
+Com a resultat, s'ha obtingut un videojoc funcional que integra els sistemes desenvolupats i permet reproduir el bucle principal de combat, recompenses i progressió.
 
 
->En aquesta versió s'han implementat els avenços del company German Arbellon.
+>Versió de Unity: 6000.3.6f1 
 
->En la proxima entrega es millorara qualsevol error o bug present en aquesta i s'expandira el sistema de millores per a que afectin en més mesura l'experiencia de joc.
+>Enllaç Tràiler - Robot Hunter: https://youtu.be/yanze0mW4EA 
 
+©Germán Arbellón Aranda
